@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import FaqBlock from '../FaqBlock.astro';
 import PageFreshness from './PageFreshness.astro';
-import { MARQUES } from '../../content/marques';
+import { marquesFor } from '../../content/marques';
 import { activePromos } from '../../content/promos';
 import { HUB_BRANDS, hubBrandPrefix, type HubLang } from '../../content/hub-pages-i18n';
 
@@ -11,27 +11,35 @@ const { lang, pathname } = Astro.props;
 const t = HUB_BRANDS[lang];
 const mids = new Set(activePromos().map((p) => p.mid));
 const base = hubBrandPrefix(lang);
-const brandsListed = MARQUES.filter((m) => m.slug !== 'imalent' || lang === 'fr' || lang === 'en' || lang === 'uk' || lang === 'ca');
-const faq = [
-  {
-    q: lang === 'fr' ? 'Quelle garantie sur une ampoule LED achetée en France ?' : lang === 'de' ? 'Welche Garantie gilt für LED-Lampen in der EU?' : 'What warranty applies to LED bulbs in the EU?',
-    a: lang === 'fr'
-      ? 'Deux ans de garantie légale de conformité auprès du vendeur, plus la garantie commerciale fabricant indiquée sur la fiche ou l’emballage.'
-      : 'Two-year legal conformity against the seller in the EU, plus any manufacturer warranty stated on the pack.',
-  },
-  {
-    q: lang === 'fr' ? 'OSRAM LEDVANCE a-t-il un code promo en cours ?' : 'Is there an active OSRAM promo code?',
-    a: lang === 'fr'
-      ? 'Les offres datées figurent sur la page codes promo. Une remise ne compte que si elle apparaît au panier avant paiement.'
-      : 'Dated offers are listed on the promo codes hub. A discount only counts if it appears in the basket before checkout.',
-  },
-  {
-    q: lang === 'fr' ? 'Hue ou Tapo pour débuter ?' : lang === 'de' ? 'Hue oder Tapo zum Einstieg?' : 'Hue or Tapo to start?',
-    a: lang === 'fr'
-      ? 'Tapo (Wi-Fi) pour une ou deux ampoules sans pont ; Hue (Zigbee) pour une maison entière et des blancs plus fiables.'
-      : 'Tapo (Wi-Fi) for one or two bulbs without a hub; Hue (Zigbee) for a whole home and more reliable whites.',
-  },
-];
+const brandsListed = marquesFor(lang).filter((m) => m.slug !== 'imalent' || lang === 'fr' || lang === 'en' || lang === 'uk' || lang === 'ca');
+const faqTx = {
+  fr: [
+    ['Quelle garantie sur une ampoule LED achetée en France ?', 'Deux ans de garantie légale de conformité auprès du vendeur, plus la garantie commerciale fabricant indiquée sur la fiche ou l’emballage.'],
+    ['OSRAM LEDVANCE a-t-il un code promo en cours ?', 'Les offres datées figurent sur la page codes promo. Une remise ne compte que si elle apparaît au panier avant paiement.'],
+    ['Hue ou Tapo pour débuter ?', 'Tapo (Wi-Fi) pour une ou deux ampoules sans pont ; Hue (Zigbee) pour une maison entière et des blancs plus fiables.'],
+  ],
+  en: [
+    ['What warranty applies to LED bulbs in the EU?', 'Two-year legal conformity against the seller in the EU, plus any manufacturer warranty stated on the pack.'],
+    ['Is there an active OSRAM promo code?', 'Dated offers are listed on the promo codes hub. A discount only counts if it appears in the basket before checkout.'],
+    ['Hue or Tapo to start?', 'Tapo (Wi-Fi) for one or two bulbs without a hub; Hue (Zigbee) for a whole home and more reliable whites.'],
+  ],
+  de: [
+    ['Welche Garantie gilt für LED-Lampen in der EU?', 'Zwei Jahre gesetzliche Gewährleistung gegenüber dem Verkäufer in der EU, zuzüglich einer etwaigen Herstellergarantie laut Verpackung oder Datenblatt.'],
+    ['Gibt es aktuell einen OSRAM-Rabattcode?', 'Datierte Angebote stehen auf der Seite mit den Rabattcodes. Ein Rabatt zählt nur, wenn er vor der Zahlung im Warenkorb erscheint.'],
+    ['Hue oder Tapo zum Einstieg?', 'Tapo (WLAN) für ein bis zwei Lampen ohne Bridge; Hue (Zigbee) für ein ganzes Zuhause und zuverlässigere Weißtöne.'],
+  ],
+  es: [
+    ['¿Qué garantía tienen las bombillas LED en la UE?', 'Dos años de garantía legal de conformidad frente al vendedor en la UE, más la garantía comercial del fabricante indicada en la ficha o el embalaje.'],
+    ['¿Hay algún código promocional de OSRAM activo?', 'Las ofertas con fecha figuran en la página de códigos promocionales. Un descuento solo cuenta si aparece en la cesta antes de pagar.'],
+    ['¿Hue o Tapo para empezar?', 'Tapo (Wi-Fi) para una o dos bombillas sin puente; Hue (Zigbee) para toda la casa y blancos más fiables.'],
+  ],
+  it: [
+    ['Che garanzia hanno le lampadine LED nell’UE?', 'Due anni di garanzia legale di conformità nei confronti del venditore nell’UE, più l’eventuale garanzia commerciale del produttore indicata sulla scheda o sulla confezione.'],
+    ['C’è un codice promozionale OSRAM attivo?', 'Le offerte con data sono elencate nella pagina dei codici promozionali. Uno sconto conta solo se compare nel carrello prima del pagamento.'],
+    ['Hue o Tapo per iniziare?', 'Tapo (Wi-Fi) per una o due lampadine senza bridge; Hue (Zigbee) per tutta la casa e bianchi più affidabili.'],
+  ],
+} as Record<string, string[][]>;
+const faq = (faqTx[lang] ?? faqTx.en).map(([q, a]) => ({ q, a }));
 ---
 <Layout title={t.title} description={t.description}>
   <section class="mt-10 rounded-3xl border border-stone-200 bg-white shadow-sm p-8">
