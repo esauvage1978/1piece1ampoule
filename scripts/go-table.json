@@ -1,7 +1,7 @@
 {
  "site": "1piece1ampoule.fr",
- "updated": "2026-11-25T07:31:02.355Z",
- "count": 1554,
+ "updated": "2026-11-29T17:02:53.967Z",
+ "count": 1556,
  "links": {
   "aw-10152-0e87c51e57": {
    "url": "https://www.awin1.com/cread.php?awinmid=10152&awinaffid=3127458",
@@ -387,8 +387,24 @@
    "dest": "",
    "affid": ""
   },
+  "aw-121796-071d912d2e": {
+   "url": "https://www.awin1.com/cread.php?awinmid=121796&awinaffid=3127458&ued=https%3A%2F%2Fwww.shelly.com%2Fproducts%2Fshelly-dimmer2-1",
+   "merchant": "awin",
+   "country": "",
+   "mid": "121796",
+   "dest": "www.shelly.com",
+   "affid": "3127458"
+  },
   "aw-121796-1a26272455": {
    "url": "https://www.awin1.com/cread.php?awinmid=121796&awinaffid=3127458&ued=https%3A%2F%2Fwww.shelly.com%2F",
+   "merchant": "awin",
+   "country": "",
+   "mid": "121796",
+   "dest": "www.shelly.com",
+   "affid": "3127458"
+  },
+  "aw-121796-3c7b8f2bac": {
+   "url": "https://www.awin1.com/cread.php?awinmid=121796&awinaffid=3127458&ued=https%3A%2F%2Fwww.shelly.com%2Fproducts%2Fshelly-1pm-gen3-2",
    "merchant": "awin",
    "country": "",
    "mid": "121796",

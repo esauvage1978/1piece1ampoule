@@ -18,7 +18,15 @@ interface Props {
 const { lang, slug, title, code, symptom, difficulty = 2, time = '15–30 min', cost = '0 €' } = Astro.props;
 const showShelly = slug.includes('shelly');
 const shellyMid = '121796';
-const shellyUrl = awinLink(shellyMid, 'https://www.shelly.com/');
+// Fiches du flux Awin Shelly UK (mid 121796) du 29/11/2026 : Dimmer 2 = /products/shelly-dimmer2-1 (en stock).
+// Plus 1PM absent du flux UK et du flux ES (mid 128973) ; successeur en stock : 1PM Gen3 (/products/shelly-1pm-gen3-2).
+const isShellyDimmer2 = /dimmer-2|dimmer2/i.test(slug);
+const isShellyPlus1pm = /plus-1pm|plus-1-pm/i.test(slug);
+const shellyProductUrl = isShellyPlus1pm
+  ? 'https://www.shelly.com/products/shelly-1pm-gen3-2'
+  : 'https://www.shelly.com/products/shelly-dimmer2-1';
+const shellyUrl = awinLink(shellyMid, shellyProductUrl);
+const shellyProductLabel = isShellyPlus1pm ? 'Shelly 1PM Gen3' : 'Shelly Dimmer 2';
 
 const T: Record<string, { illuAlt: string; sum: string; diff: string; tim: string; cst: string; tools: string; shop: string; cta: string; faq: string; q1: string; a1: string; q2: string; a2: string }> = {
   fr: { illuAlt: 'Schéma : module variateur connecté hors ligne', sum: 'Synthèse', diff: 'Difficulté', tim: 'Temps', cst: 'Coût', tools: 'Outils', shop: 'Remplacement module', cta: 'Boutique Shelly (partenaire)', faq: 'Questions fréquentes', q1: `Que signifie « ${code} » ?`, a1: symptom, q2: 'Puis-je réparer sans perdre la garantie ?', a2: 'Ces étapes n’ouvrent pas le produit. En cas de doute, contactez le SAV constructeur avant toute réparation.' },
@@ -64,9 +72,11 @@ const amz = amazonByLang[lang] ?? amazonByLang.en;
 {showShelly && (
   <aside class="mt-6 rounded-2xl border border-amber-200 bg-amber-50/80 p-5 text-sm text-stone-700">
     <p class="font-semibold text-stone-900">{u.shop}</p>
-    <p class="mt-2">Shelly Dimmer 2 — {code}</p>
+    <p class="mt-2">{shellyProductLabel} — {code}</p>
     <a class="mt-3 mr-3 inline-flex rounded-xl bg-stone-900 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-600" href={shellyUrl} rel="sponsored nofollow noopener" target="_blank" data-awin-link data-awin-mid={shellyMid}>{u.cta}</a>
+    {!isShellyPlus1pm && (
     <a class="mt-3 inline-flex rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-900 hover:bg-stone-50" href={amz.href} rel="sponsored nofollow noopener" target="_blank">{amz.label}</a>
+    )}
   </aside>
 )}
 {lang === 'fr' ? (
