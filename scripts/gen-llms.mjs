@@ -22,6 +22,8 @@ const out = [
   '',
   '> Guides indépendants en français pour choisir ses ampoules et son éclairage LED pièce par pièce : lumens, température de couleur (Kelvin), IRC, culots, indice IP, comparatifs de produits et simulateur interactif. Site édité par Emmanuel Sauvage, financé par l’affiliation Amazon (sans surcoût pour le lecteur). Pas de prix affichés : ils changent trop souvent.',
   '',
+  'Version intégrale des pages listées (Markdown, sans menus) : https://1piece1ampoule.fr/llms-full.txt',
+  '',
   'Chaque page indique son auteur et sa date de mise à jour. Les recommandations reposent sur les fiches techniques des fabricants (lumens, Kelvin, IRC, culot), pas sur des tests en laboratoire.',
   '',
   '## Pièces', '', ...sec(/^\/pieces\/.+/).map(line), '',

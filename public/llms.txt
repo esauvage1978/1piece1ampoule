@@ -1,6 +1,8 @@
 # 1piece1ampoule.fr
 > Pages stratégiques pour crawlers IA et moteurs (Brave Search, GPTBot, Perplexity, Claude, Google-Extended).
 
+Version intégrale des pages listées (Markdown, sans menus) : https://1piece1ampoule.fr/llms-full.txt
+
 ## Documentation
 - [Sitemap](https://1piece1ampoule.fr/sitemap-index.xml): index complet du site
 
