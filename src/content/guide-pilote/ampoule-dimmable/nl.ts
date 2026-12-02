@@ -131,9 +131,9 @@ export const DIMMABLE_NL: PiloteGuide = {
   ],
   readAlsoTitle: 'Lees ook',
   readAlso: [
-    { title: 'Dimbare ledlampen en dimmers: de gids', href: '/nl/gidsen/dimbare-led-lampen/', image: '/og-image.png', text: 'Compatibiliteit van lamp en dimmer, minimum instellen, gangbare schakelingen.' },
-    { title: 'GU10-led flikkert op dimmer', href: '/nl/gidsen/gu10-led-flikker-dimmer-diagnose/', image: '/og-image.png', text: 'Stapsgewijze diagnose voor flikkerende spots.' },
-    { title: 'GU10-vergelijking', href: '/nl/vergelijkingen/gu10/', image: '/og-image.png', text: 'Onze vergelijking van GU10-spots, met dimbare modellen.' },
+    { title: 'Dimbare ledlampen en dimmers: de gids', href: '/nl/gidsen/dimbare-led-lampen/', image: '/pins/dimmable.png', text: 'Compatibiliteit van lamp en dimmer, minimum instellen, gangbare schakelingen.' },
+    { title: 'GU10-led flikkert op dimmer', href: '/nl/gidsen/gu10-led-flikker-dimmer-diagnose/', image: '/pins/dimmable.png', text: 'Stapsgewijze diagnose voor flikkerende spots.' },
+    { title: 'GU10-vergelijking', href: '/nl/vergelijkingen/gu10/', image: '/pins/gu10-gu53.png', text: 'Onze vergelijking van GU10-spots, met dimbare modellen.' },
   ],
   ui: {
     home: 'Home', crumbAria: 'Kruimelpad', by: 'Door', aboutHref: '/nl/colofon/', updated: 'Bijgewerkt op', minRead: 'min lezen', toc: 'Inhoud',

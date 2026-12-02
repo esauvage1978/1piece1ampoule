@@ -131,9 +131,9 @@ export const DIMMABLE_DE: PiloteGuide = {
   ],
   readAlsoTitle: 'Weiterlesen',
   readAlso: [
-    { title: 'Dimmbare LED-Lampen und Dimmer: der Ratgeber', href: '/de/ratgeber/dimmbare-led-lampen/', image: '/og-image.png', text: 'Verträglichkeit von Lampe und Dimmer, Grundhelligkeit, typische Schaltungen.' },
-    { title: 'GU10-LED flackert am Dimmer', href: '/de/ratgeber/gu10-led-flackern-dimmer-diagnose/', image: '/og-image.png', text: 'Schritt-für-Schritt-Diagnose für flackernde Spots.' },
-    { title: 'GU10-Vergleich', href: '/de/vergleiche/gu10/', image: '/og-image.png', text: 'Unser Vergleich von GU10-Spots, mit dimmbaren Modellen.' },
+    { title: 'Dimmbare LED-Lampen und Dimmer: der Ratgeber', href: '/de/ratgeber/dimmbare-led-lampen/', image: '/pins/dimmable.png', text: 'Verträglichkeit von Lampe und Dimmer, Grundhelligkeit, typische Schaltungen.' },
+    { title: 'GU10-LED flackert am Dimmer', href: '/de/ratgeber/gu10-led-flackern-dimmer-diagnose/', image: '/pins/led-clignote.png', text: 'Schritt-für-Schritt-Diagnose für flackernde Spots.' },
+    { title: 'GU10-Vergleich', href: '/de/vergleiche/gu10/', image: '/pins/gu10-gu53.png', text: 'Unser Vergleich von GU10-Spots, mit dimmbaren Modellen.' },
   ],
   ui: {
     home: 'Startseite', crumbAria: 'Brotkrümelnavigation', by: 'Von', aboutHref: '/de/impressum/', updated: 'Aktualisiert am', minRead: 'Min. Lesezeit', toc: 'Inhalt',
