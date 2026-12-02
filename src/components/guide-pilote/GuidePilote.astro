@@ -11,6 +11,7 @@
  * seulement si le relevé a moins de 24 h au moment du build, avec sa date. Sinon : bouton sans prix.
  */
 import prixAmazon from '../../data/prix-amazon.json';
+import ShareBarVisuel from '../ShareBarVisuel.astro';
 import { amazonProductUrl } from '../../lib/amazon';
 import type { PiloteGuide, PiloteMarket } from '../../content/guide-pilote/types';
 
@@ -113,15 +114,6 @@ const svg = (name: string, size = 22) =>
   </div>
 
   <div class="gp1-body">
-    <nav class="gp1-toc article-toc" aria-label={ui.toc}>
-      <details class="gp1-toc__box" open>
-        <summary>{ui.toc}</summary>
-        <ol>
-          {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
-        </ol>
-      </details>
-    </nav>
-
     <div class="gp1-main">
       <section class="gp1-answer" id="reponse" aria-labelledby="gp1-answer-title">
         <span class="gp1-answer__icon" set:html={svg('bolt', 26)} />
@@ -194,7 +186,7 @@ const svg = (name: string, size = 22) =>
                 >{p.offer.price ? ui.seeOffer : ui.seePrice} <Fragment set:html={svg('arrow', 18)} /></a>
                 <p class="gp1-card__aff">{ui.affiliate}</p>
               </div>
-            </article>
+		</article>
           ))}
         </div>
       </section>
@@ -250,11 +242,12 @@ const svg = (name: string, size = 22) =>
         </div>
       </section>
 
+      <ShareBarVisuel url={Astro.url.href} title={guide.h1} lang={["de","it","es","nl","en"].includes(market) ? market : "fr"} />
       <section class="gp1-readalso" aria-labelledby="gp1-readalso-title">
         <h2 id="gp1-readalso-title" class="gp1-h2">{guide.readAlsoTitle}</h2>
         <ul class="gp1-readalso__grid">
           {guide.readAlso.map((r) => (
-            <li><a class="gp1-readalso__card" href={r.href}><span class="gp1-readalso__title">{r.title}</span><span class="gp1-readalso__text">{r.text}</span></a></li>
+            <li><a class="gp1-readalso__card" href={r.href}>{r.image && <img class="gp1-readalso__img" src={r.image} alt="" width="400" height="210" loading="lazy" decoding="async" />}<span class="gp1-readalso__title">{r.title}</span><span class="gp1-readalso__text">{r.text}</span></a></li>
           ))}
         </ul>
       </section>
@@ -284,8 +277,8 @@ const svg = (name: string, size = 22) =>
   .gp1-hero__media img { width: 100%; height: auto; border-radius: 1.25rem; box-shadow: 0 10px 30px -12px rgba(120, 53, 15, .35); }
   .gp1-hero__media figcaption { margin-top: .5rem; font-size: .8rem; color: var(--gp1-muted); }
   .gp1-body { display: grid; gap: 1.5rem; margin-top: 2rem; }
-  @media (min-width: 1100px) { .gp1-body { grid-template-columns: 240px minmax(0, 1fr); gap: 2.5rem; align-items: start; } .gp1-toc { position: sticky; top: 6rem; } }
-  .gp1-main { min-width: 0; max-width: 48rem; }
+  @media (min-width: 1100px) { .gp1-body { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: start; } .gp1-toc { position: sticky; top: 6rem; } }
+  .gp1-main { min-width: 0; max-width: none; width: 100%; }
   .gp1-toc__box { border: 1px solid var(--gp1-line); border-radius: 1rem; background: #fafaf9; padding: .85rem 1rem; }
   .gp1-toc__box summary { cursor: pointer; font-weight: 700; color: var(--gp1-ink); }
   .gp1-toc ol { margin: .6rem 0 0; padding-left: 1.1rem; font-size: .9rem; line-height: 1.5; }
@@ -354,6 +347,7 @@ const svg = (name: string, size = 22) =>
   .gp1-faq__list .gp1-fold summary { font-weight: 650; }
   .gp1-readalso__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
   @media (min-width: 700px) { .gp1-readalso__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .gp1-readalso__img { width:100%; height:140px; object-fit:cover; border-radius:12px 12px 0 0; display:block; }
   .gp1-readalso__card { display: block; height: 100%; border: 1px solid var(--gp1-line); border-radius: 1rem; background: #fff; padding: 1rem; text-decoration: none; transition: border-color .15s, transform .15s; }
   .gp1-readalso__card:hover { border-color: #fcd34d; transform: translateY(-2px); }
   .gp1-readalso__title { display: block; font-weight: 700; color: var(--gp1-ink); }
