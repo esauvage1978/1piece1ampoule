@@ -46,6 +46,7 @@ export interface PiloteReadAlso {
   title: string;
   href: string;
   text: string;
+  image?: string;
 }
 
 export interface PiloteUi {

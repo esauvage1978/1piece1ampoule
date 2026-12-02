@@ -136,9 +136,9 @@ export const DIMMABLE_FR: PiloteGuide = {
   ],
   readAlsoTitle: 'À lire aussi',
   readAlso: [
-    { title: 'Ampoules dimmables et variateurs : le guide complet', href: '/guides/ampoules-dimmables-variateur/', text: 'Compatibilité ampoule et variateur, réglage du minimum, montages courants.' },
-    { title: 'Ampoule LED qui clignote', href: '/articles/ampoule-led-qui-clignote/', text: 'Diagnostic pas à pas : douille, variateur, interrupteur ou ampoule.' },
-    { title: 'Meilleurs spots GU10', href: '/meilleur/meilleur-spot-gu10/', text: 'Notre comparatif de spots GU10, dont des modèles dimmables.' },
+    { title: 'Ampoules dimmables et variateurs : le guide complet', href: '/guides/ampoules-dimmables-variateur/', image: '/og-image.png', text: 'Compatibilité ampoule et variateur, réglage du minimum, montages courants.' },
+    { title: 'Ampoule LED qui clignote', href: '/articles/ampoule-led-qui-clignote/', image: '/og-image.png', text: 'Diagnostic pas à pas : douille, variateur, interrupteur ou ampoule.' },
+    { title: 'Meilleurs spots GU10', href: '/meilleur/meilleur-spot-gu10/', image: '/og-image.png', text: 'Notre comparatif de spots GU10, dont des modèles dimmables.' },
   ],
   ui: {
     home: 'Accueil',

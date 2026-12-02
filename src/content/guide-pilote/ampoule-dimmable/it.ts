@@ -131,9 +131,9 @@ export const DIMMABLE_IT: PiloteGuide = {
   ],
   readAlsoTitle: 'Da leggere anche',
   readAlso: [
-    { title: 'Lampadine LED dimmerabili e dimmer: la guida', href: '/it/guide/lampadine-led-dimmerabili/', text: 'Compatibilità tra lampadina e dimmer, regolazione del minimo, collegamenti tipici.' },
-    { title: 'Sfarfallio GU10 LED con dimmer', href: '/it/guide/sfarfallio-gu10-led-dimmer-diagnosi/', text: 'Diagnosi passo passo dei faretti che sfarfallano.' },
-    { title: 'Confronto GU10', href: '/it/confronti/gu10/', text: 'Il nostro confronto di faretti GU10, con modelli dimmerabili.' },
+    { title: 'Lampadine LED dimmerabili e dimmer: la guida', href: '/it/guide/lampadine-led-dimmerabili/', image: '/og-image.png', text: 'Compatibilità tra lampadina e dimmer, regolazione del minimo, collegamenti tipici.' },
+    { title: 'Sfarfallio GU10 LED con dimmer', href: '/it/guide/sfarfallio-gu10-led-dimmer-diagnosi/', image: '/og-image.png', text: 'Diagnosi passo passo dei faretti che sfarfallano.' },
+    { title: 'Confronto GU10', href: '/it/confronti/gu10/', image: '/og-image.png', text: 'Il nostro confronto di faretti GU10, con modelli dimmerabili.' },
   ],
   ui: {
     home: 'Home', crumbAria: 'Percorso', by: 'Di', aboutHref: '/it/note-legali/', updated: 'Aggiornato il', minRead: 'min di lettura', toc: 'Indice',

@@ -139,9 +139,9 @@ export const DIMMABLE_EN: PiloteGuide = {
   ],
   readAlsoTitle: 'Read next',
   readAlso: [
-    { title: 'Dimmable LED bulbs and dimmers: the full guide', href: '/en/guides/dimmable-led-bulbs/', text: 'Bulb and dimmer compatibility, minimum-level setting, common setups.' },
-    { title: 'LED bulb flickering', href: '/en/articles/led-bulb-flickering/', text: 'Step-by-step diagnosis: socket, dimmer, switch or bulb.' },
-    { title: 'Best GU10 LED bulbs', href: '/en/best/gu10-led-bulb/', text: 'Our GU10 comparison, including dimmable models.' },
+    { title: 'Dimmable LED bulbs and dimmers: the full guide', href: '/en/guides/dimmable-led-bulbs/', image: '/og-image.png', text: 'Bulb and dimmer compatibility, minimum-level setting, common setups.' },
+    { title: 'LED bulb flickering', href: '/en/articles/led-bulb-flickering/', image: '/og-image.png', text: 'Step-by-step diagnosis: socket, dimmer, switch or bulb.' },
+    { title: 'Best GU10 LED bulbs', href: '/en/best/gu10-led-bulb/', image: '/og-image.png', text: 'Our GU10 comparison, including dimmable models.' },
   ],
   ui: {
     home: 'Home', crumbAria: 'Breadcrumb', by: 'By', aboutHref: '/en/legal-notice/', updated: 'Updated', minRead: 'min read', toc: 'Contents',
