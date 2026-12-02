@@ -221,8 +221,16 @@ export const LOT2_GROUPS: Group[] = [
     es: es('articulos/bombilla-inteligente-wifi-o-zigbee'),
     it: it('articoli/lampadina-smart-wifi-o-zigbee'),
   },
-  // Traductions présentes dans le dépôt mais non publiées en ligne : hreflang FR seul.
-  { fr: '/articles/ampoule-dimmable-ou-non/' },
+  {
+    fr: '/articles/ampoule-dimmable-ou-non/',
+    en: en('articles/dimmable-or-non-dimmable-bulb'),
+    uk: uk('articles/dimmable-or-non-dimmable-bulb'),
+    ca: ca('articles/dimmable-or-non-dimmable-bulb'),
+    de: de('artikel/dimmbare-oder-nicht-dimmbare-lampe'),
+    nl: nl('artikelen/dimbare-of-niet-dimbare-lamp'),
+    es: es('articulos/bombilla-regulable-o-no'),
+    it: it('articoli/lampadina-dimmerabile-o-no'),
+  },
   {
     fr: '/articles/ampoule-filament-vintage/',
     en: en('articles/vintage-filament-bulb'),

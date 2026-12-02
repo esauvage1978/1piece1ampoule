@@ -5,6 +5,14 @@
 // Pense à mettre à jour SITE_MODIFIED (ou MODIFIED_BY_PATH) quand tu révises une page.
 export const SITE_MODIFIED = '2026-10-18';
 export const MODIFIED_BY_PATH = {
+  // 02/12/2026 : refonte « ampoule dimmable ou non » au gabarit guide pilote (8 langues)
+  '/ca/articles/dimmable-or-non-dimmable-bulb/': '2026-12-02',
+  '/de/artikel/dimmbare-oder-nicht-dimmbare-lampe/': '2026-12-02',
+  '/en/articles/dimmable-or-non-dimmable-bulb/': '2026-12-02',
+  '/es/articulos/bombilla-regulable-o-no/': '2026-12-02',
+  '/it/articoli/lampadina-dimmerabile-o-no/': '2026-12-02',
+  '/nl/artikelen/dimbare-of-niet-dimbare-lamp/': '2026-12-02',
+  '/uk/articles/dimmable-or-non-dimmable-bulb/': '2026-12-02',
   // 18/11/2026 : enrichissement E27 vs B22 + diagnostic flicker GU10 (8 langues)
   '/articles/e27-ou-b22/': '2026-11-18',
   '/guides/diagnostic-flicker-gu10-variateur-led/': '2026-11-18',
@@ -111,7 +119,7 @@ export const MODIFIED_BY_PATH = {
   // 19/10/2026 : remplacement de 14 produits Amazon devenus indisponibles
   '/': '2026-10-19',
   '/articles/ampoule-connectee-wifi-ou-zigbee/': '2026-11-09',
-  '/articles/ampoule-dimmable-ou-non/': '2026-10-19',
+  '/articles/ampoule-dimmable-ou-non/': '2026-12-02',
   '/articles/ampoule-led-gresille-bourdonne/': '2026-10-19',
   '/articles/ampoule-led-qui-clignote/': '2026-10-19',
   '/articles/eclairage-terrasse/': '2026-10-19',

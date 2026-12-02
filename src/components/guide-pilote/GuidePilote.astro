@@ -1,0 +1,361 @@
+---
+/**
+ * Gabarit « guide pilote » de 1piece1ampoule.fr (nouveau visuel du 02/12/2026).
+ * Structure reprise du guide d'achat robot-educatif.info « Quel robot choisir pour un enfant de 5 ans » :
+ * fil d'Ariane, titre + chapeau + auteur, illustration, sommaire, « La réponse en 30 secondes »,
+ * points à vérifier (cartes sur ordinateur, liste repliable sur mobile), fiches produits,
+ * tableau comparatif avec prix Amazon relevés, boutiques partenaires (slot « partners »),
+ * guide détaillé (slot par défaut ou proseHtml), FAQ en accordéon, « À lire aussi ».
+ * La notation de page et le formulaire de question restent ceux du Layout (aucune régression).
+ * Prix : uniquement src/data/prix-amazon.json (relevé automatique « Prix central »), affichés
+ * seulement si le relevé a moins de 24 h au moment du build, avec sa date. Sinon : bouton sans prix.
+ */
+import prixAmazon from '../../data/prix-amazon.json';
+import { amazonProductUrl } from '../../lib/amazon';
+import type { PiloteGuide, PiloteMarket } from '../../content/guide-pilote/types';
+
+interface Props {
+  guide: PiloteGuide;
+  market: PiloteMarket;
+  /** Date de mise à jour (AAAA-MM-JJ), lue dans dates.mjs par la route. */
+  modified: string;
+  minutes: number;
+  /** Titres h2 du texte long quand il vient du Markdown (français). */
+  headings?: { slug: string; text: string }[];
+  placement: string;
+}
+
+const { guide, market, modified, minutes, headings, placement } = Astro.props;
+const ui = guide.ui;
+const PRICE_MARKETS = new Set(['fr', 'uk', 'de', 'it', 'es', 'nl']);
+const DAY_MS = 24 * 60 * 60 * 1000;
+type Fiche = { prix?: string; releve?: string; releveIso?: string; url?: string };
+const items = (prixAmazon as { items: Record<string, { marches?: Record<string, Fiche> }> }).items;
+const fmtDate = (iso: string) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(iso)
+    ? new Intl.DateTimeFormat(ui.dateLocale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`))
+    : '';
+function offerOf(asin: string) {
+  const fiche = PRICE_MARKETS.has(market) ? items[asin]?.marches?.[market] : undefined;
+  const url = fiche?.url && /\/dp\/[A-Z0-9]{10}/.test(fiche.url) ? fiche.url : amazonProductUrl(asin, market);
+  if (!fiche?.prix) return { url, price: '', date: '' };
+  const iso = fiche.releveIso || (fiche.releve ? `${fiche.releve}T05:10:00Z` : '');
+  const age = Date.now() - Date.parse(iso);
+  if (!Number.isFinite(age) || age < 0 || age > DAY_MS) return { url, price: '', date: '' };
+  return { url, price: fiche.prix, date: fmtDate(fiche.releve || iso.slice(0, 10)) };
+}
+const products = guide.products
+  .filter((p) => p.markets.includes(market))
+  .map((p) => ({ ...p, offer: offerOf(p.asin) }));
+const priceDates = [...new Set(products.map((p) => p.offer.date).filter(Boolean))];
+const proseToc = headings ? headings.map((h) => ({ id: h.slug, label: h.text })) : guide.proseToc ?? [];
+const hasProducts = products.length > 0;
+const toc = [
+  { id: 'reponse', label: guide.answer.title },
+  { id: 'points', label: guide.pointsTitle },
+  ...(hasProducts ? [{ id: 'modeles', label: guide.productsTitle }, { id: 'comparatif', label: guide.compareTitle }] : []),
+  ...proseToc,
+  { id: 'faq', label: guide.faqTitle },
+];
+const updatedLabel = fmtDate(modified);
+const icons: Record<string, string> = {
+  logo: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/>',
+  dimmer: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="4"/><path d="M12 8v2"/>',
+  load: '<path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/><path d="M4 20h16"/>',
+  need: '<path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>',
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+};
+const svg = (name: string, size = 22) =>
+  `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] ?? ''}</svg>`;
+---
+
+<div class="gp1" data-guide-pilote="v1">
+  <nav class="gp1-crumb" aria-label={ui.crumbAria}>
+    <ol>
+      {guide.breadcrumb.map((c, i) => (
+        <li>{c.href && i < guide.breadcrumb.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+      ))}
+    </ol>
+  </nav>
+
+  <div class="gp1-hero">
+    <div class="gp1-hero__text">
+      <p class="gp1-kicker">{guide.kicker}</p>
+      <h1 class="gp1-title">{guide.h1}</h1>
+      <p class="gp1-lede">{guide.lede}</p>
+      <div class="gp1-author">
+        <span class="gp1-author__badge" aria-hidden="true">ES</span>
+        <div>
+          <p class="gp1-author__name">{ui.by} <a href={ui.aboutHref} rel="author">Emmanuel Sauvage</a></p>
+          <p class="gp1-author__role">{guide.authorRole}</p>
+          <p class="gp1-author__meta">{ui.updated} <time datetime={modified}>{updatedLabel}</time> · {minutes} {ui.minRead}</p>
+        </div>
+      </div>
+    </div>
+    <figure class="gp1-hero__media">
+      <img
+        src={guide.illustration.src}
+        srcset={`${guide.illustration.srcSmall} 720w, ${guide.illustration.src} 1200w`}
+        sizes="(max-width: 900px) 100vw, 540px"
+        width={guide.illustration.width}
+        height={guide.illustration.height}
+        alt={guide.illustration.alt}
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption>{guide.illustration.caption}</figcaption>
+    </figure>
+  </div>
+
+  <div class="gp1-body">
+    <nav class="gp1-toc article-toc" aria-label={ui.toc}>
+      <details class="gp1-toc__box" open>
+        <summary>{ui.toc}</summary>
+        <ol>
+          {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+        </ol>
+      </details>
+    </nav>
+
+    <div class="gp1-main">
+      <section class="gp1-answer" id="reponse" aria-labelledby="gp1-answer-title">
+        <span class="gp1-answer__icon" set:html={svg('bolt', 26)} />
+        <div class="gp1-answer__body">
+          <h2 id="gp1-answer-title" class="gp1-answer__title">{guide.answer.title}</h2>
+          <p set:html={guide.answer.html} />
+          {hasProducts && <a class="gp1-btn gp1-btn--primary" href="#modeles">{guide.answer.ctaLabel} <Fragment set:html={svg('arrow', 18)} /></a>}
+        </div>
+      </section>
+
+      <section class="gp1-points" id="points" aria-labelledby="gp1-points-title">
+        <h2 id="gp1-points-title" class="gp1-h2">{guide.pointsTitle}</h2>
+        <p class="gp1-intro">{guide.pointsIntro}</p>
+        <div class="gp1-points__grid">
+          {guide.points.map((p) => (
+            <div class="gp1-point">
+              <span class="gp1-point__icon" set:html={svg(p.icon, 26)} />
+              <h3 class="gp1-point__title">{p.title}</h3>
+              <p class="gp1-point__text" set:html={p.text} />
+            </div>
+          ))}
+        </div>
+        <div class="gp1-points__list">
+          {guide.points.map((p) => (
+            <details class="gp1-fold">
+              <summary>
+                <span class="gp1-point__icon" set:html={svg(p.icon, 22)} />
+                <span class="gp1-fold__label">{p.title}</span>
+                <span class="gp1-fold__chev" set:html={svg('chevron', 20)} />
+              </summary>
+              <p set:html={p.text} />
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {hasProducts ? (<>
+      <section class="gp1-products" id="modeles" aria-labelledby="gp1-products-title">
+        <h2 id="gp1-products-title" class="gp1-h2">{guide.productsTitle}</h2>
+        <p class="gp1-intro">{guide.productsIntro}</p>
+        <p class="gp1-disclosure" set:html={ui.disclosureHtml} />
+        <div class="gp1-products__list">
+          {products.map((p) => (
+            <article class="gp1-card" id={p.id} aria-labelledby={`${p.id}-title`}>
+              <div class="gp1-card__media">
+                <img src={p.image} alt={p.imageAlt} width={p.imageWidth} height={p.imageHeight} loading="lazy" decoding="async" />
+              </div>
+              <div class="gp1-card__body">
+                <p class="gp1-card__kicker">{p.kicker}</p>
+                <h3 class="gp1-card__title" id={`${p.id}-title`}>{p.name}</h3>
+                <dl class="gp1-card__facts">
+                  <div><dt><Fragment set:html={svg('user', 18)} /> {ui.forWho}</dt><dd>{p.forWho}</dd></div>
+                  <div><dt><Fragment set:html={svg('star', 18)} /> {ui.strengths}</dt><dd>{p.strengths}</dd></div>
+                  <div><dt><Fragment set:html={svg('info', 18)} /> {ui.toKnow}</dt><dd>{p.toKnow}</dd></div>
+                </dl>
+              </div>
+              <div class="gp1-card__cta">
+                {p.offer.price && (
+                  <p class="gp1-card__price"><strong>{p.offer.price}</strong> {ui.on} Amazon<span class="gp1-card__date">{ui.checked} {p.offer.date}</span></p>
+                )}
+                <a
+                  class="gp1-btn gp1-btn--primary"
+                  href={p.offer.url}
+                  target="_blank"
+                  rel="sponsored nofollow noopener"
+                  data-amazon-link
+                  data-asin={p.asin}
+                  data-placement={`${placement}-carte`}
+                  data-product={p.name}
+                >{p.offer.price ? ui.seeOffer : ui.seePrice} <Fragment set:html={svg('arrow', 18)} /></a>
+                <p class="gp1-card__aff">{ui.affiliate}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="gp1-compare" id="comparatif" aria-labelledby="gp1-compare-title">
+        <h2 id="gp1-compare-title" class="gp1-h2">{guide.compareTitle}</h2>
+        <p class="gp1-intro">{guide.compareIntro}</p>
+        <div class="gp1-table-wrap">
+          <table class="gp1-table">
+            <thead>
+              <tr><th scope="col">{ui.colProduct}</th><th scope="col">{ui.colType}</th><th scope="col">{ui.colSpecs}</th><th scope="col">{ui.colUse}</th><th scope="col">{ui.colPrice}</th></tr>
+            </thead>
+            <tbody>
+              {products.map((p) => (
+                <tr>
+                  <th scope="row"><a href={`#${p.id}`}>{p.name}</a></th>
+                  <td>{p.type}</td>
+                  <td>{p.specs}</td>
+                  <td>{p.use}</td>
+                  <td>
+                    <a href={p.offer.url} target="_blank" rel="sponsored nofollow noopener" data-amazon-link data-asin={p.asin} data-placement={`${placement}-tableau`} data-product={p.name}>
+                      {p.offer.price ? p.offer.price : ui.seePrice}
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {priceDates.length > 0 && <p class="gp1-note">{ui.priceNote} {priceDates.join(', ')}.</p>}
+        <div class="gp1-partners"><slot name="partners" /></div>
+      </section>
+      </>) : (
+        <div class="gp1-partners">
+          {guide.noProductsHtml && <p class="gp1-callout-np" set:html={guide.noProductsHtml} />}
+          <slot name="partners" />
+        </div>
+      )}
+
+      <div class="gp1-prose prose-article">
+        {guide.proseHtml ? <Fragment set:html={guide.proseHtml} /> : <slot />}
+      </div>
+
+      <section class="gp1-faq" id="faq" aria-labelledby="gp1-faq-title">
+        <h2 id="gp1-faq-title" class="gp1-h2">{guide.faqTitle}</h2>
+        <div class="gp1-faq__list">
+          {guide.faq.map((f) => (
+            <details class="gp1-fold gp1-fold--faq">
+              <summary><span class="gp1-fold__label">{f.q}</span><span class="gp1-fold__chev" set:html={svg('chevron', 20)} /></summary>
+              <p set:html={f.aHtml} />
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="gp1-readalso" aria-labelledby="gp1-readalso-title">
+        <h2 id="gp1-readalso-title" class="gp1-h2">{guide.readAlsoTitle}</h2>
+        <ul class="gp1-readalso__grid">
+          {guide.readAlso.map((r) => (
+            <li><a class="gp1-readalso__card" href={r.href}><span class="gp1-readalso__title">{r.title}</span><span class="gp1-readalso__text">{r.text}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .gp1 { --gp1-amber: #f59e0b; --gp1-amber-d: #b45309; --gp1-amber-l: #fffbeb; --gp1-ink: #1c1917; --gp1-text: #44403c; --gp1-muted: #78716c; --gp1-line: #e7e5e4; margin-top: 1.25rem; color: var(--gp1-text); }
+  .gp1 a { color: var(--gp1-amber-d); }
+  .gp1-crumb ol { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0; padding: 0; font-size: .85rem; color: var(--gp1-muted); }
+  .gp1-crumb li + li::before { content: '›'; margin-right: .35rem; color: #a8a29e; }
+  .gp1-crumb a { color: var(--gp1-muted); text-decoration: none; }
+  .gp1-crumb a:hover { color: var(--gp1-amber-d); text-decoration: underline; }
+  .gp1-hero { display: grid; gap: 1.5rem; margin-top: 1.25rem; align-items: center; }
+  @media (min-width: 900px) { .gp1-hero { grid-template-columns: 1.1fr 1fr; gap: 2.5rem; } }
+  .gp1-kicker { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gp1-amber-d); margin: 0; }
+  .gp1-title { margin: .4rem 0 0; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.12; color: var(--gp1-ink); }
+  .gp1-lede { margin: 1rem 0 0; font-size: 1.12rem; line-height: 1.65; color: #57534e; }
+  .gp1-author { display: flex; gap: .85rem; align-items: center; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--gp1-line); }
+  .gp1-author__badge { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; background: linear-gradient(135deg, #fbbf24, #f97316); color: #fff; font-weight: 800; flex-shrink: 0; }
+  .gp1-author p { margin: 0; }
+  .gp1-author__name { font-size: .95rem; color: var(--gp1-ink); }
+  .gp1-author__name a { font-weight: 700; color: var(--gp1-ink); text-decoration: none; }
+  .gp1-author__role, .gp1-author__meta { font-size: .85rem; color: var(--gp1-muted); }
+  .gp1-hero__media { margin: 0; }
+  .gp1-hero__media img { width: 100%; height: auto; border-radius: 1.25rem; box-shadow: 0 10px 30px -12px rgba(120, 53, 15, .35); }
+  .gp1-hero__media figcaption { margin-top: .5rem; font-size: .8rem; color: var(--gp1-muted); }
+  .gp1-body { display: grid; gap: 1.5rem; margin-top: 2rem; }
+  @media (min-width: 1100px) { .gp1-body { grid-template-columns: 240px minmax(0, 1fr); gap: 2.5rem; align-items: start; } .gp1-toc { position: sticky; top: 6rem; } }
+  .gp1-main { min-width: 0; max-width: 48rem; }
+  .gp1-toc__box { border: 1px solid var(--gp1-line); border-radius: 1rem; background: #fafaf9; padding: .85rem 1rem; }
+  .gp1-toc__box summary { cursor: pointer; font-weight: 700; color: var(--gp1-ink); }
+  .gp1-toc ol { margin: .6rem 0 0; padding-left: 1.1rem; font-size: .9rem; line-height: 1.5; }
+  .gp1-toc li { margin: .3rem 0; }
+  .gp1-toc a { color: #57534e; text-decoration: none; }
+  .gp1-toc a:hover { color: var(--gp1-amber-d); text-decoration: underline; }
+  .gp1-h2 { font-size: 1.6rem; color: var(--gp1-ink); margin: 0 0 .5rem; scroll-margin-top: 6rem; }
+  .gp1 section { scroll-margin-top: 6rem; }
+  .gp1-intro { margin: 0 0 1rem; color: #57534e; }
+  .gp1-answer { display: flex; gap: 1rem; padding: 1.25rem 1.35rem; border-radius: 1.25rem; background: linear-gradient(135deg, #fffbeb, #fff7ed); border: 1px solid #fcd34d; }
+  .gp1-answer__icon { flex-shrink: 0; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; background: var(--gp1-amber); color: #fff; }
+  .gp1-answer__title { margin: 0; font-size: 1.3rem; color: var(--gp1-ink); }
+  .gp1-answer__body p { margin: .5rem 0 1rem; line-height: 1.65; }
+  .gp1-btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.75rem; padding: .6rem 1.1rem; border-radius: .8rem; font-weight: 700; font-size: .95rem; text-decoration: none; }
+  .gp1 .gp1-btn--primary { background: var(--gp1-amber); color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .gp1 .gp1-btn--primary:hover { background: #d97706; color: #fff; }
+  .gp1-points, .gp1-products, .gp1-compare, .gp1-faq, .gp1-readalso { margin-top: 2.5rem; }
+  .gp1-points__grid { display: none; }
+  @media (min-width: 700px) { .gp1-points__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } .gp1-points__list { display: none; } }
+  .gp1-point { border: 1px solid var(--gp1-line); border-radius: 1.1rem; background: #fff; padding: 1.1rem 1.2rem; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .gp1-point__icon { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: .8rem; background: var(--gp1-amber-l); color: var(--gp1-amber-d); flex-shrink: 0; }
+  .gp1-point__title { margin: .7rem 0 .3rem; font-size: 1.05rem; font-weight: 700; color: var(--gp1-ink); }
+  .gp1-point__text { margin: 0; font-size: .97rem; line-height: 1.6; }
+  .gp1-fold { border: 1px solid var(--gp1-line); border-radius: 1rem; background: #fff; margin: .6rem 0; }
+  .gp1-fold summary { display: flex; align-items: center; gap: .75rem; padding: .85rem 1rem; cursor: pointer; list-style: none; font-weight: 650; color: var(--gp1-ink); }
+  .gp1-fold summary::-webkit-details-marker { display: none; }
+  .gp1-fold__label { flex: 1; }
+  .gp1-fold__chev { color: var(--gp1-muted); transition: transform .2s; display: inline-flex; }
+  .gp1-fold[open] .gp1-fold__chev { transform: rotate(180deg); }
+  .gp1-fold > p { margin: 0; padding: 0 1rem 1rem; line-height: 1.65; }
+  .gp1-disclosure { font-size: .85rem; color: var(--gp1-muted); margin: 0 0 1rem; }
+  .gp1-products__list { display: grid; gap: 1.25rem; }
+  .gp1-card { display: grid; gap: 1rem; border: 1px solid var(--gp1-line); border-left: 4px solid var(--gp1-amber); border-radius: 1.1rem; background: #fff; padding: 1.1rem; box-shadow: 0 1px 2px rgba(0,0,0,.04); scroll-margin-top: 6rem; }
+  @media (min-width: 760px) { .gp1-card { grid-template-columns: 150px minmax(0, 1fr) 200px; align-items: start; } }
+  .gp1-card__media { display: grid; place-items: center; background: #fff; border-radius: .8rem; border: 1px solid #f5f5f4; padding: .5rem; }
+  .gp1-card__media img { max-height: 150px; width: auto; height: auto; object-fit: contain; }
+  .gp1-card__kicker { margin: 0; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gp1-amber-d); }
+  .gp1-card__title { margin: .25rem 0 .6rem; font-size: 1.15rem; font-weight: 700; color: var(--gp1-ink); }
+  .gp1-card__facts { margin: 0; display: grid; gap: .55rem; }
+  .gp1-card__facts dt { display: flex; align-items: center; gap: .35rem; font-size: .85rem; font-weight: 700; color: var(--gp1-ink); }
+  .gp1-card__facts dt svg { color: var(--gp1-amber-d); }
+  .gp1-card__facts dd { margin: .15rem 0 0; font-size: .95rem; line-height: 1.55; }
+  .gp1-card__cta { display: flex; flex-direction: column; gap: .45rem; }
+  .gp1-card__price { margin: 0; font-size: .95rem; color: var(--gp1-ink); }
+  .gp1-card__price strong { font-size: 1.25rem; }
+  .gp1-card__date { display: block; font-size: .78rem; color: var(--gp1-muted); }
+  .gp1-card__aff { margin: 0; font-size: .75rem; color: #a8a29e; }
+  .gp1-table-wrap { overflow-x: auto; border: 1px solid var(--gp1-line); border-radius: 1rem; background: #fff; }
+  .gp1-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .92rem; }
+  .gp1-table th, .gp1-table td { padding: .7rem .8rem; text-align: left; vertical-align: top; border-top: 1px solid #f5f5f4; }
+  .gp1-table thead th { background: #fef3c7; color: var(--gp1-ink); border-top: 0; font-size: .85rem; }
+  .gp1-table tbody th a { color: var(--gp1-ink); font-weight: 700; text-decoration: none; }
+  .gp1-table td a { font-weight: 700; white-space: nowrap; }
+  .gp1-note { margin: .6rem 0 0; font-size: .8rem; color: var(--gp1-muted); }
+  .gp1-partners > aside { margin-left: 0; margin-right: 0; max-width: none; }
+  .gp1-partners section { max-width: none; }
+  .gp1-callout-np { margin: 2rem 0 0; border-left: 4px solid var(--gp1-amber); background: var(--gp1-amber-l); border-radius: .6rem; padding: .8rem 1rem; }
+  .gp1-prose { margin-top: 2.5rem; }
+  .gp1-prose h2 { scroll-margin-top: 6rem; }
+  .gp1-prose table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 1rem 0; }
+  .gp1-prose th, .gp1-prose td { border: 1px solid var(--gp1-line); padding: .5rem .65rem; text-align: left; vertical-align: top; }
+  .gp1-prose th { background: #fef3c7; color: var(--gp1-ink); }
+  .gp1-prose .gp1-tablebox { overflow-x: auto; }
+  .gp1-prose .gp1-callout { border-left: 4px solid var(--gp1-amber); background: var(--gp1-amber-l); border-radius: .6rem; padding: .8rem 1rem; margin: 1.2rem 0; }
+  .gp1-prose a { color: var(--gp1-amber-d); font-weight: 600; }
+  .gp1-faq__list .gp1-fold summary { font-weight: 650; }
+  .gp1-readalso__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+  @media (min-width: 700px) { .gp1-readalso__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .gp1-readalso__card { display: block; height: 100%; border: 1px solid var(--gp1-line); border-radius: 1rem; background: #fff; padding: 1rem; text-decoration: none; transition: border-color .15s, transform .15s; }
+  .gp1-readalso__card:hover { border-color: #fcd34d; transform: translateY(-2px); }
+  .gp1-readalso__title { display: block; font-weight: 700; color: var(--gp1-ink); }
+  .gp1-readalso__text { display: block; margin-top: .3rem; font-size: .9rem; color: #57534e; }
+</style>

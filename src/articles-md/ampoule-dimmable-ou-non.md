@@ -1,44 +1,77 @@
-« Dimmable » signifie que l’ampoule peut être pilotée par un **variateur** pour faire varier son intensité. Ça paraît simple, et pourtant c’est la source n°1 de retours et de clignotements. Voici ce qu’il faut savoir avant d’acheter.
+## Ce que « dimmable » veut dire exactement
 
-## Dimmable : la définition
+Un variateur ne baisse pas la tension comme on tournerait un robinet : il **découpe** l’onde du courant à chaque alternance, et l’ampoule reçoit des morceaux de courant plus ou moins longs. Une ampoule à incandescence s’en moquait, son filament chauffait simplement moins. Une LED, elle, est alimentée par un petit circuit électronique caché dans le culot, le **driver**.
 
-Une ampoule LED dimmable contient un driver capable d’interpréter la tension « hachée » par un variateur et de baisser son intensité en douceur. Une ampoule **non dimmable** ne sait pas faire ça : sur un variateur, elle clignote, grésille, s’éteint d’un coup à mi-course, ou meurt prématurément.
+Dans une ampoule **dimmable**, ce driver sait lire ce courant découpé et baisser la lumière en douceur. Dans une ampoule **non dimmable**, il ne sait pas le faire : sur un variateur, elle clignote, grésille, s’éteint d’un coup à mi-course ou vieillit trop vite. Sur un interrupteur marche/arrêt, en revanche, les deux types se comportent exactement de la même façon.
 
-## Tu as besoin d’une ampoule dimmable si…
+Pour le cadrage complet (montages, réglages, compatibilités), notre [guide des ampoules dimmables et des variateurs](/guides/ampoules-dimmables-variateur/) détaille chaque cas.
 
-- ton interrupteur est un **variateur** (molette, bouton rotatif, appui long qui fait varier) ;
-- tu veux une ambiance tamisée le soir au salon ou dans la salle à manger ;
-- tu installes un variateur à la place d’un interrupteur.
+## Comment savoir si une ampoule est dimmable
 
-## Tu n’en as PAS besoin si…
+Trois endroits suffisent :
 
-- tu as un interrupteur classique marche/arrêt : une dimmable fonctionne aussi, mais elle coûte un peu plus cher pour rien ;
-- tu utilises une **ampoule connectée** (Hue, Tapo) : la variation se fait dans l’ampoule, via l’appli. Il ne faut d’ailleurs **surtout pas** la mettre derrière un variateur classique. Pour choisir un modèle, notre [comparatif ampoules connectées](/meilleur/meilleure-ampoule-connectee/) reprend les références E27 les plus fiables.
+1. **L’emballage** : la mention « dimmable », « à intensité variable » ou « compatible variateur », souvent avec un pictogramme de variateur. Les ampoules non dimmables portent parfois ce même pictogramme barré.
+2. **La fiche produit** du vendeur : le mot « dimmable » apparaît en général dans le titre. S’il n’y figure nulle part, considérez l’ampoule comme non dimmable.
+3. **Le culot ou le verre** de l’ampoule déjà installée : les fabricants y impriment souvent la référence et parfois le pictogramme. La référence permet de retrouver la fiche technique.
 
-## Le piège : ampoule dimmable ET variateur compatible
+<div class="gp1-callout"><strong>Bon réflexe :</strong> pour un même circuit sur variateur, achetez toutes les ampoules du même modèle et de la même marque. Deux drivers différents sur un même variateur réagissent rarement de la même façon.</div>
 
-Une ampoule dimmable sur un vieux variateur halogène reste souvent capricieuse : le variateur attend une charge minimale de 40 à 60 W, alors que tes LED en consomment 7. Il faut donc :
+## Variateur à coupure en début ou en fin de phase
 
-1. une ampoule marquée dimmable (logo de variateur sur la boîte) ;
-2. un **variateur compatible LED**, idéalement avec réglage de la charge minimale ;
-3. respecter la charge mini **et** maxi du variateur (souvent 3 à 10 ampoules LED).
+Les variateurs ne découpent pas tous le courant au même moment :
 
-## Les « dimmables sans variateur » (step dim)
+- **Coupure en début de phase** (on lit aussi « leading edge » ou « TRIAC ») : c’est la technique des variateurs prévus pour l’halogène et l’incandescence. Avec des LED, elle provoque plus souvent du bourdonnement et du clignotement à faible intensité.
+- **Coupure en fin de phase** (« trailing edge ») : c’est celle que la plupart des fabricants d’ampoules LED recommandent dans leur notice.
+- **Variateur « toutes lampes » ou « universel »** : il détecte la charge ou se règle sur l’un des deux modes. C’est le choix le plus simple pour remplacer un ancien variateur.
 
-Certaines ampoules changent d’intensité **avec l’interrupteur normal** : un appui pour 100 %, éteindre et rallumer vite pour 50 %, encore pour 10 %. Pratique pour une chambre sans câbler de variateur. Les Philips « SceneSwitch » font ça.
+La notice du variateur et celle de l’ampoule indiquent le mode attendu. Quand les deux ne concordent pas, aucune ampoule dimmable ne fonctionnera parfaitement.
 
-## Le WarmGlow : la variation « comme à l’ancienne »
+## Calculer la charge minimale et maximale
 
-Les ampoules **WarmGlow** de Philips deviennent plus chaudes (de 2700K à 2200K) quand tu baisses l’intensité, exactement comme une ampoule à incandescence. Pour un salon ou des spots d’ambiance, le rendu est bien plus cosy qu’une LED qui reste « blanche » en baissant.
+Un variateur fonctionne dans une plage de puissance, indiquée dans sa notice, souvent avec une plage spécifique pour les LED. Un ancien variateur d’halogène attend en général plusieurs dizaines de watts au minimum, alors qu’une ampoule LED en consomme quelques-uns : c’est la première cause de clignotement.
 
-## Notre sélection
+Faites l’addition avec la **puissance réelle** des LED, celle écrite en watts sur la boîte, pas l’« équivalent » incandescence. Exemple avec les spots GU10 de 3,8 W de notre sélection :
 
-Pour une douille E27 sur variateur, la Philips éq. 100 W dimmable offre beaucoup de lumière quand il faut et descend bien. Pour des spots, les GU10 WarmGlow sont la référence. Et si ton variateur est d’époque, remplace-le par un Legrand compatible LED.
+<div class="gp1-tablebox">
 
-## Questions à se poser avant d’acheter
+| Nombre de spots GU10 de 3,8 W | Puissance totale du circuit |
+|---|---|
+| 1 | 3,8 W |
+| 3 | 11,4 W |
+| 6 | 22,8 W |
+| 10 | 38 W |
 
-- Combien d’ampoules sur le même variateur ? (charge mini/maxi)
-- Variateur à coupure en début ou en fin de phase ? (la notice de l’ampoule recommande souvent la fin de phase)
-- Veux-tu que la teinte se réchauffe en baissant ? (WarmGlow)
+</div>
 
-Des soucis de clignotement malgré tout ? Lis [ampoule LED qui clignote](/articles/ampoule-led-qui-clignote/).
+Comparez ce total à la plage LED de la notice. Sous le minimum, la lumière tremble ou ne descend pas ; au-dessus du maximum, le variateur chauffe. Si un seul spot pose problème, ajouter une ampoule sur le même circuit ou choisir un variateur avec réglage du minimum règle souvent la question.
+
+## Faire varier la lumière sans variateur
+
+Vous n’avez pas de variateur et ne voulez pas en installer ? Deux solutions existent :
+
+- **Les ampoules à paliers** (« step dim ») : elles changent de niveau quand on éteint puis rallume rapidement avec l’interrupteur habituel. Philips appelle cette fonction SceneSwitch. Pratique dans une chambre, sans aucun câblage.
+- **Les ampoules connectées** : la variation se fait dans l’application, à la voix ou avec une télécommande. Elles se branchent sur un interrupteur classique, **jamais derrière un variateur**. Pour choisir, lisez [ampoule connectée Wi-Fi ou Zigbee](/articles/ampoule-connectee-wifi-ou-zigbee/) puis notre [comparatif des ampoules connectées](/meilleur/meilleure-ampoule-connectee/).
+
+## WarmGlow : la lumière qui se réchauffe en baissant
+
+Une ampoule à incandescence devenait plus orangée quand on la baissait. Une LED classique, elle, garde la même teinte et paraît simplement plus sombre. Les ampoules **WarmGlow** de Philips reproduisent l’effet ancien : leur teinte passe d’environ 2 700 K à 2 200 K quand on baisse l’intensité. Pour un salon ou une salle à manger, le rendu est plus chaleureux. Les modèles décoratifs à filament sont présentés dans notre article [ampoule à filament vintage](/articles/ampoule-filament-vintage/).
+
+## Remplacer un ancien variateur : les étapes
+
+1. **Coupez le disjoncteur** du circuit d’éclairage au tableau électrique, pas seulement l’interrupteur.
+2. **Vérifiez l’absence de tension** avec un vérificateur d’absence de tension (VAT) avant de toucher aux fils.
+3. **Photographiez le câblage** existant, puis repérez les fils : un variateur 2 fils comme le Legrand dooxie de notre sélection n’a pas besoin de neutre.
+4. **Raccordez le nouveau variateur** en suivant sa notice, remettez la plaque, puis le courant.
+5. **Réglez le minimum** si le variateur le permet : baissez jusqu’à la plus faible lumière stable, sans clignotement.
+
+En cas de doute sur les fils ou sur un montage en va-et-vient, faites appel à un électricien. Si vous voulez plutôt piloter l’éclairage à distance, notre tutoriel [interrupteur connecté sans neutre](/tutoriels/interrupteur-connecte-sans-neutre/) décrit cette autre option.
+
+## Si la LED clignote ou grésille encore
+
+Une ampoule dimmable bien choisie peut encore poser problème avec un variateur inadapté. Selon le symptôme :
+
+- elle **clignote** ou tremble : suivez le diagnostic [ampoule LED qui clignote](/articles/ampoule-led-qui-clignote/) ;
+- elle **grésille** ou bourdonne : voir [ampoule LED qui grésille](/articles/ampoule-led-gresille-bourdonne/) ;
+- elle **reste allumée faiblement** une fois éteinte : voir [ampoule LED qui reste allumée faiblement](/articles/ampoule-led-reste-allumee-faiblement/).
+
+Pour des spots, notre [comparatif des spots GU10](/meilleur/meilleur-spot-gu10/) signale les modèles dimmables, et le [comparatif des ampoules E27](/meilleur/meilleure-ampoule-led-e27/) fait de même pour les suspensions et les lampes.
