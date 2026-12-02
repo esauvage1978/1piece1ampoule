@@ -131,9 +131,9 @@ export const DIMMABLE_ES: PiloteGuide = {
   ],
   readAlsoTitle: 'Lea también',
   readAlso: [
-    { title: 'Bombillas LED regulables y reguladores: la guía', href: '/es/guias/bombillas-led-regulables/', image: '/og-image.png', text: 'Compatibilidad bombilla y regulador, ajuste del mínimo, montajes habituales.' },
-    { title: 'Parpadeo GU10 LED con regulador', href: '/es/guias/parpadeo-gu10-led-regulador-diagnostico/', image: '/og-image.png', text: 'Diagnóstico paso a paso de los focos que parpadean.' },
-    { title: 'Comparativa GU10', href: '/es/comparativas/gu10/', image: '/og-image.png', text: 'Nuestra comparativa de focos GU10, con modelos regulables.' },
+    { title: 'Bombillas LED regulables y reguladores: la guía', href: '/es/guias/bombillas-led-regulables/', image: '/pins/dimmable.png', text: 'Compatibilidad bombilla y regulador, ajuste del mínimo, montajes habituales.' },
+    { title: 'Parpadeo GU10 LED con regulador', href: '/es/guias/parpadeo-gu10-led-regulador-diagnostico/', image: '/pins/led-clignote.png', text: 'Diagnóstico paso a paso de los focos que parpadean.' },
+    { title: 'Comparativa GU10', href: '/es/comparativas/gu10/', image: '/pins/gu10-gu53.png', text: 'Nuestra comparativa de focos GU10, con modelos regulables.' },
   ],
   ui: {
     home: 'Inicio', crumbAria: 'Ruta de navegación', by: 'Por', aboutHref: '/es/aviso-legal/', updated: 'Actualizado el', minRead: 'min de lectura', toc: 'Índice',
