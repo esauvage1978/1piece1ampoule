@@ -15,6 +15,7 @@ import { ARTICLES } from '../../content/articles';
 import { PRODUCTS } from '../../content/products';
 import GuidePilote from '../../components/guide-pilote/GuidePilote.astro';
 import { GUIDE_PILOTE_FR } from '../../content/guide-pilote';
+import ShareBarVisuel from '../../components/ShareBarVisuel.astro';
 
 const mods = import.meta.glob('../../articles-md/*.md', { eager: true }) as Record<string, any>;
 export function getStaticPaths() {
@@ -27,6 +28,50 @@ const words = (mod.rawContent?.() ?? '').split(/\s+/).length;
 const minutes = Math.max(3, Math.round(words / 220));
 const products = a.asins.map((x) => PRODUCTS[x]).filter(Boolean);
 const related = a.related.map((s) => ARTICLES.find((x) => x.slug === s)).filter(Boolean) as typeof ARTICLES;
+
+const PIN_BY_SLUG: Record<string, string> = {
+  'ampoule-dimmable-ou-non': '/pins/dimmable.png',
+  'ampoule-led-gresille-bourdonne': '/pins/led-gresille.png',
+  'ampoule-led-qui-clignote': '/pins/led-clignote.png',
+  'ampoule-led-faible': '/pins/led-faible.png',
+  'douille-e27-ou-b22': '/pins/e27-b22.png',
+  'culot-gu10-ou-gu5-3': '/pins/gu10-gu53.png',
+  'ampoule-led-economies': '/pins/economies.png',
+  'spots-led-encastrables': '/pins/spots.png',
+  'ruban-led': '/pins/ruban.png',
+  'eclairage-terrasse': '/pins/terrasse.png',
+  'ampoule-led-lumens': '/pins/lumens.png',
+  'ampoule-led-chauffe-duree-de-vie': '/pins/lumens.png',
+  'eclairage-salon': '/pins/salon.png',
+  'eclairage-cuisine': '/pins/cuisine.png',
+  'eclairage-salle-bain': '/pins/salle-bain.png',
+  'eclairage-jardin': '/pins/jardin.png',
+};
+const PIN_POOL = [
+  '/pins/lumens.png','/pins/economies.png','/pins/spots.png','/pins/ruban.png',
+  '/pins/terrasse.png','/pins/salon.png','/pins/cuisine.png','/pins/salle-bain.png',
+  '/pins/jardin.png','/pins/led-clignote.png','/pins/led-gresille.png','/pins/dimmable.png',
+  '/pins/e27-b22.png','/pins/gu10-gu53.png','/pins/led-faible.png',
+];
+function pinHash(s: string): number {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h;
+}
+const relatedUsed = new Set<string>();
+const relatedCards = related.map((r) => {
+  let pin = PIN_BY_SLUG[r.slug] || PIN_POOL[pinHash(r.slug) % PIN_POOL.length];
+  if (relatedUsed.has(pin)) {
+    const start = pinHash(r.slug) % PIN_POOL.length;
+    for (let i = 0; i < PIN_POOL.length; i++) {
+      const cand = PIN_POOL[(start + i) % PIN_POOL.length];
+      if (!relatedUsed.has(cand)) { pin = cand; break; }
+    }
+  }
+  relatedUsed.add(pin);
+  return { ...r, pin };
+});
+const shareUrl = new URL(Astro.url.pathname, 'https://1piece1ampoule.fr').href;
 // Guide pilote (nouveau visuel du 02/12/2026) : gabarit repris de robot-educatif.info, branché article par article.
 const pilote = GUIDE_PILOTE_FR[a.slug];
 const stripHtml = (s: string) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -81,7 +126,7 @@ const breadcrumbTitle = a.h1.length > 52 ? a.short : a.h1;
     <a class="font-semibold text-amber-800 underline hover:text-amber-900" href={pillar.href}>{pillar.label}</a>.
   </p>
 
-  <article class="mx-auto mt-6 max-w-3xl">
+  <article class="mx-auto mt-6 max-w-5xl">
     <p class="text-sm font-semibold text-amber-700">{a.category}</p>
     <h1 class="mt-2 text-3xl leading-tight text-stone-900 sm:text-[2.6rem]">{a.h1}</h1>
 
@@ -206,7 +251,7 @@ const breadcrumbTitle = a.h1.length > 52 ? a.short : a.h1;
   <BrandLinks brands={products.map((p) => p.brand)} />
   <HouseOfLampsPick />
   <AwinPartner />
-  <div class="mx-auto max-w-3xl">
+  <div class="mx-auto max-w-5xl">
     {a.faq.length > 0 && (
       <section class="mt-10">
         <h2 class="text-2xl text-stone-900">Questions fréquentes</h2>
@@ -220,13 +265,17 @@ const breadcrumbTitle = a.h1.length > 52 ? a.short : a.h1;
         </div>
       </section>
     )}
+    <ShareBarVisuel url={shareUrl} title={a.title} lang="fr" />
     <section class="mt-10">
-      <h2 class="text-2xl text-stone-900">À lire ensuite</h2>
+      <h2 class="text-2xl text-stone-900">À lire aussi</h2>
       <div class="mt-4 grid gap-3 sm:grid-cols-3">
-        {related.map((r) => (
-          <a href={`/articles/${r.slug}/`} class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-amber-300">
-            <p class="text-xs font-semibold uppercase tracking-wide text-amber-700">{r.category}</p>
-            <p class="mt-1 font-semibold leading-snug text-stone-900">{r.short}</p>
+        {relatedCards.map((r) => (
+          <a href={`/articles/${r.slug}/`} class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-amber-300">
+            <img src={r.pin} alt="" width="400" height="210" loading="lazy" decoding="async" class="aspect-video w-full object-cover" />
+            <div class="p-4">
+              <p class="text-xs font-semibold uppercase tracking-wide text-amber-700">{r.category}</p>
+              <p class="mt-1 font-semibold leading-snug text-stone-900">{r.short}</p>
+            </div>
           </a>
         ))}
       </div>
