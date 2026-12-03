@@ -1,5 +1,30 @@
 Tes spots encastrés ont deux petites broches et tu ne sais pas lesquelles racheter ? GU10 et GU5.3 (aussi appelé MR16) ont la même taille de réflecteur, environ 50 mm, mais **pas la même tension**. Se tromper, c’est au mieux une ampoule qui ne rentre pas, au pire une ampoule grillée.
 
+## GU10 ou GU5.3 : le tableau comparatif
+
+<div class="gp1-tablebox">
+
+| | GU10 | GU5.3 (MR16) |
+|---|---|---|
+| Tension | 230 V, directement sur le secteur | 12 V, via un transformateur |
+| Broches | épaisses, avec renflement | fines et droites, espacées de 5,3 mm |
+| Fixation | enfoncer puis tourner d’un quart de tour | enficher tout droit |
+| Transformateur | aucun | obligatoire (alimentation LED 12 V conseillée) |
+| Choix en LED | très large (dimmable, WarmGlow, connecté) | plus restreint |
+| Risque avec des LED | faible | clignotement ou bourdonnement avec un vieux transformateur halogène |
+| Usage idéal | installation neuve ou rénovation | garder une installation 12 V existante |
+
+</div>
+
+## Quelle puissance LED pour remplacer un halogène ?
+
+Oubliez les watts, regardez les **lumens** sur la boîte. Ordres de grandeur pour un éclairage équivalent :
+
+- halogène **35 W** : environ **250 à 350 lm** en LED (3 à 4 W) ;
+- halogène **50 W** : environ **400 à 500 lm** en LED (5 à 6 W).
+
+Pour une cuisine ou un plan de travail, montez plutôt vers 500 lm et plus, en 4000 K. Pour un salon, 2700 K et une version dimmable si le circuit a un variateur ; voir [ampoule dimmable ou non](/articles/ampoule-dimmable-ou-non/).
+
 ## La différence en une image
 
 - **GU10** : deux broches **épaisses terminées par un petit renflement**. Tu enfonces et tu tournes d’un quart de tour. Alimentation directe en **230 V**, sans transformateur.
