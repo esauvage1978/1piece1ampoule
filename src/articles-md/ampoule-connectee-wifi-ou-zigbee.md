@@ -30,3 +30,21 @@ Matter est un standard commun récent qui rend les appareils compatibles entre �
 - **Toute la maison, domotique** : kit de démarrage Philips Hue White & Color Ambiance, puis ampoules White Ambiance pour compléter.
 
 Notre comparatif complet : [meilleure ampoule connectée](/meilleur/meilleure-ampoule-connectee).
+
+## FAQ : ampoule connectée Wi-Fi ou Zigbee
+
+### Une ampoule Wi-Fi a-t-elle besoin d'un pont ?
+
+Non. Une ampoule Wi-Fi se connecte directement à ta box, et tu la pilotes depuis l'appli de la marque. C'est ce qui rend cette solution simple et peu chère pour quelques ampoules.
+
+### Pourquoi choisir Zigbee plutôt que le Wi-Fi ?
+
+Zigbee crée son propre réseau maillé : chaque ampoule relaie les autres, ce qui donne une installation réactive et fiable, même avec beaucoup d'ampoules. En contrepartie, il faut un pont branché à la box, et le coût de départ est plus élevé.
+
+### Une ampoule Zigbee fonctionne-t-elle avec une ampoule Wi-Fi ?
+
+Pas directement entre elles. Chacune dépend de son système (appli, pont). Un standard commun comme Matter facilite la compatibilité entre écosystèmes, mais vérifie la compatibilité sur les fiches des produits avant d'acheter.
+
+### Peut-on piloter une ampoule connectée avec un interrupteur classique ?
+
+Si tu coupes l'interrupteur mural, l'ampoule n'est plus alimentée ni joignable. Pour garder la commande au mur, utilise un interrupteur sans fil compatible avec ton système, ou règle l'ampoule pour qu'elle reste allumée quand le courant revient.
