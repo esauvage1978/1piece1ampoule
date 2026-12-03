@@ -1,18 +1,3 @@
-## En bref : quelle ampoule pour quel interrupteur ?
-
-<div class="gp1-tablebox">
-
-| Votre installation | Ampoule à prendre | Pourquoi |
-|---|---|---|
-| Interrupteur marche/arrêt classique | dimmable **ou** non dimmable | les deux s’allument à 100 % de la même façon |
-| Variateur récent compatible LED | **dimmable** obligatoire | une non dimmable clignote, grésille et vieillit vite |
-| Ancien variateur pour halogène | dimmable **et** changer le variateur | coupure en début de phase et charge minimale trop haute pour des LED |
-| Envie de baisser la lumière sans travaux | ampoule à paliers ou connectée | variation par l’interrupteur ou par l’application |
-
-</div>
-
-Une ampoule dimmable coûte en général à peine plus cher qu’une non dimmable de même marque. Si vous hésitez parce qu’un variateur pourrait être posé plus tard, la dimmable est le choix sans regret.
-
 ## Ce que « dimmable » veut dire exactement
 
 Un variateur ne baisse pas la tension comme on tournerait un robinet : il **découpe** l’onde du courant à chaque alternance, et l’ampoule reçoit des morceaux de courant plus ou moins longs. Une ampoule à incandescence s’en moquait, son filament chauffait simplement moins. Une LED, elle, est alimentée par un petit circuit électronique caché dans le culot, le **driver**.
@@ -59,12 +44,6 @@ Faites l’addition avec la **puissance réelle** des LED, celle écrite en watt
 </div>
 
 Comparez ce total à la plage LED de la notice. Sous le minimum, la lumière tremble ou ne descend pas ; au-dessus du maximum, le variateur chauffe. Si un seul spot pose problème, ajouter une ampoule sur le même circuit ou choisir un variateur avec réglage du minimum règle souvent la question.
-
-## Dimmable sur un interrupteur classique : aucun risque
-
-C’est la question la plus fréquente. Une ampoule dimmable branchée derrière un interrupteur ordinaire fonctionne exactement comme une autre : allumée à 100 %, éteinte à 0, sans clignotement ni usure particulière. Sa consommation est celle écrite sur la boîte. Le seul « inconvénient » est un prix parfois un peu plus élevé.
-
-L’inverse n’est pas vrai : une ampoule **non dimmable** derrière un variateur reste une mauvaise idée, même réglée au maximum, car le variateur découpe quand même le courant.
 
 ## Faire varier la lumière sans variateur
 

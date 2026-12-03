@@ -53,10 +53,6 @@ export const ARTICLES: Article[] = [
     faq: [
       { q: 'Peut-on mettre une ampoule dimmable sans variateur ?', a: 'Oui, elle fonctionne normalement sur un interrupteur classique, toujours à 100 %.' },
       { q: 'Peut-on mettre une ampoule non dimmable sur un variateur ?', a: 'Non : elle clignote, grésille et vieillit prématurément, même variateur à fond.' },
-      { q: 'Qu’est-ce qu’une ampoule dimmable ?', a: 'Une ampoule dont l’électronique (le driver) sait lire le courant découpé par un variateur pour baisser la lumière en douceur. Le mot « dimmable » ou le pictogramme du variateur figure sur l’emballage.' },
-      { q: 'Une ampoule dimmable consomme-t-elle plus ?', a: 'Non. À pleine puissance, elle consomme ce qui est écrit sur la boîte, comme une non dimmable. Baissée, elle consomme moins, à peu près en proportion de la lumière produite.' },
-      { q: 'Pourquoi mon ampoule dimmable clignote sur mon variateur ?', a: 'Le plus souvent, la charge totale est sous le minimum du variateur, ou le variateur est un ancien modèle pour halogène (coupure en début de phase). Additionnez les watts réels des LED et comparez à la plage LED de la notice ; un variateur universel ou « fin de phase » règle souvent le problème.' },
-      { q: 'Peut-on mettre une ampoule connectée sur un variateur ?', a: 'Non. Une ampoule connectée se commande dans l’application ou à la voix ; elle doit rester alimentée en permanence, sur un interrupteur classique laissé allumé.' },
     ] },
   { slug: 'e27-ou-b22', short: 'E27 vs B22', category: 'Comparer',
     title: 'E27 vs B22 : vis ou baïonnette, comment les reconnaître', h1: 'E27 vs B22 : vis ou baïonnette',
@@ -92,6 +88,10 @@ export const ARTICLES: Article[] = [
     asins: ['B07TSKP9JC', 'B0B272H45X', 'B09XMP2CPQ'], related: ['eclairage-terrasse', 'ampoule-filament-vintage'],
     faq: [
       { q: 'Une ampoule crépusculaire marche-t-elle dans un couloir sans fenêtre ?', a: 'Non, le capteur restant dans le noir, elle resterait allumée en permanence.' },
+      { q: 'Faut-il laisser l’interrupteur allumé ?', a: 'Oui. Le capteur ne fonctionne que si l’ampoule est alimentée : l’interrupteur reste en position marche, et c’est l’ampoule qui s’allume et s’éteint seule selon la lumière du jour.' },
+      { q: 'Combien consomme une ampoule crépusculaire ?', a: 'Une LED de 5 W allumée en moyenne 12 h par nuit consomme environ 22 kWh par an, soit environ 4,40 € au tarif réglementé EDF option Base (0,2001 € TTC/kWh depuis le 1er août 2026).' },
+      { q: 'Fonctionne-t-elle dans une lanterne fermée ou derrière un verre dépoli ?', a: 'Seulement si le capteur voit la lumière extérieure. Un verre clair convient ; un verre opaque ou très dépoli trompe le capteur, qui peut rester allumé le jour ou clignoter la nuit.' },
+      { q: 'Crépusculaire ou ampoule connectée avec horaires ?', a: 'La crépusculaire suit seule la saison, sans application ni box. Une ampoule connectée permet des horaires précis et un pilotage à distance, mais demande le Wi-Fi ou une passerelle Zigbee.' },
     ] },
   { slug: 'ampoule-four-frigo', short: 'Ampoule de four et frigo', category: 'Meilleurs choix',
     title: 'Ampoule de four (300 °C) et ampoule de frigo : comment choisir', h1: 'Ampoule de four et de frigo : trouver la bonne référence',
