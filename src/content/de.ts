@@ -182,10 +182,10 @@ body: `<p>1piece1ampoule.fr ist eine unabhängige Website. Als Teilnehmer des Pa
 {
 path: 'impressum', kicker: 'Rechtliches', title: 'Impressum | 1 pièce 1 ampoule', description: 'Angaben zum Anbieter von 1piece1ampoule.fr (deutsche Ausgabe).',
 h1: 'Impressum', lead: 'Angaben zum Diensteanbieter.',
-body: `<h2>Anbieter (§ 5 DDG)</h2><p>Emmanuel SAUVAGE<br>10 rue des Acacias<br>59193 Erquinghem-Lys, Frankreich<br>E-Mail: <a href="mailto:contact@1piece1ampoule.fr">contact@1piece1ampoule.fr</a><br>Website: <a href="https://emmanuelsauvage.fr/">emmanuelsauvage.fr</a></p>
-<p>Der Anbieter hat seinen Sitz in Frankreich; es gilt französisches Recht (LCEN, Art. 6).</p>
-<h2>Hosting</h2><p>o2switch, Clermont-Ferrand, Frankreich.</p>
-<h2>Verantwortlich für den Inhalt</h2><p>Emmanuel Sauvage, Anschrift wie oben.</p>
+body: `<h2>Anbieter (§ 5 DDG)</h2><p><strong>Sauvtek SARL</strong><br>Französische SARL, Stammkapital 1.000 €<br>Sitz: 10 rue des Acacias, 59193 Erquinghem-Lys, Frankreich<br>SIRET: 133 473 710 00019 — USt-IdNr.: FR01133473710<br>Website: <a href="https://sauvtek.com">sauvtek.com</a> — E-Mail der Gesellschaft: <a href="mailto:contact@sauvtek.com">contact@sauvtek.com</a><br>Kontakt der Website: <a href="mailto:contact@1piece1ampoule.fr">contact@1piece1ampoule.fr</a></p>
+<p>Die Gesellschaft hat ihren Sitz in Frankreich; es gilt französisches Recht (LCEN, Art. 6).</p>
+<h2>Hosting</h2><p>o2switch, Chemin des Pardiaux, 63000 Clermont-Ferrand, Frankreich (<a href="https://www.o2switch.fr/">o2switch.fr</a>, Tel. 04 44 44 60 40).</p>
+<h2>Verantwortlich für den Inhalt / Verantwortlicher der Veröffentlichung</h2><p><strong>Emmanuel Sauvage</strong>, Anschrift wie oben.</p>
 <h2>Haftung</h2><p>Wir prüfen Inhalte sorgfältig, Normen und Produkte ändern sich jedoch. Arbeiten an der Elektroinstallation gehören in die Hände eines Elektrofachbetriebs.</p>`},
 {
 path: 'datenschutz', kicker: 'Rechtliches', title: 'Datenschutzerklärung | 1 pièce 1 ampoule', description: 'Welche personenbezogenen Daten 1piece1ampoule.fr verarbeitet (Google Analytics nur mit Einwilligung), Rechtsgrundlage und Ihre Rechte nach DSGVO.',

@@ -34,7 +34,7 @@ const out = [
   '## Conseils et dépannage', '', ...sec(/^\/articles\/.+/).map(line), '',
   '## Outils', '', ...sec(/^\/outils\//).map(line), '',
   '## À propos', '', ...sec(/^\/(a-propos|affiliation-amazon)\/$/).map(line), '',
-  '## Optional', '', ...sec(/^\/(pieces|zones|guides|meilleur|articles|tutoriels)\/$|^\/(mentions-legales|politique-de-confidentialite|politique-de-cookies)\/$/).map(line), '',
+  '## Optional', '', ...sec(/^\/(pieces|zones|guides|meilleur|articles|tutoriels)\/$|^\/(mentions-legales|politique-de-confidentialite|politique-de-cookies|annoncer)\/$/).map(line), '',
 ];
 writeFileSync('dist/llms.txt', out.join('\n'));
 console.log(`gen-llms : dist/llms.txt (${info.length} pages)`);
