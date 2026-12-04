@@ -165,9 +165,9 @@ body: `<p>1piece1ampoule.fr is een onafhankelijke website. Sommige Nederlandstal
 {
 path: 'colofon', kicker: 'Juridisch', title: 'Colofon en wettelijke vermeldingen | 1 pièce 1 ampoule', description: 'Uitgever, hosting en aansprakelijkheid van 1piece1ampoule.fr (Nederlandstalige editie).',
 h1: 'Colofon', lead: 'Wettelijke vermeldingen.',
-body: `<h2>Uitgever</h2><p>Emmanuel Sauvage (particulier, uitgever), 59193 Erquinghem-Lys, Frankrijk.<br>E-mail: <a href="mailto:contact@1piece1ampoule.fr">contact@1piece1ampoule.fr</a><br>Website: <a href="https://emmanuelsauvage.fr/">emmanuelsauvage.fr</a></p>
+body: `<h2>Uitgever</h2><p><strong>Sauvtek SARL</strong>, een Franse vennootschap met beperkte aansprakelijkheid (SARL) met een maatschappelijk kapitaal van 1.000 €.<br>Maatschappelijke zetel: 10 rue des Acacias, 59193 Erquinghem-Lys, Frankrijk.<br>SIRET: 133 473 710 00019 — btw-nummer: FR01133473710.<br>Website: <a href="https://sauvtek.com">sauvtek.com</a> — e-mail van de vennootschap: <a href="mailto:contact@sauvtek.com">contact@sauvtek.com</a>.<br>Directeur van de publicatie: <strong>Emmanuel Sauvage</strong>.<br>Contact van de site: <a href="mailto:contact@1piece1ampoule.fr">contact@1piece1ampoule.fr</a>.</p>
 <p>De uitgever is gevestigd in Frankrijk; het Franse recht is van toepassing (LCEN, art. 6).</p>
-<h2>Hosting</h2><p>o2switch, Clermont-Ferrand, Frankrijk.</p>
+<h2>Hosting</h2><p>o2switch, Chemin des Pardiaux, 63000 Clermont-Ferrand, Frankrijk (<a href="https://www.o2switch.fr/">o2switch.fr</a>, tel. 04 44 44 60 40).</p>
 <h2>Aansprakelijkheid</h2><p>We controleren de inhoud zorgvuldig, maar normen en producten veranderen. Werk aan de elektrische installatie hoort bij een erkend installateur.</p>`},
 {
 path: 'privacy', kicker: 'Juridisch', title: 'Privacyverklaring | 1 pièce 1 ampoule', description: 'Welke persoonsgegevens 1piece1ampoule.fr verwerkt (Google Analytics alleen met toestemming), rechtsgrond en uw rechten onder de AVG/GDPR.',

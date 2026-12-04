@@ -167,9 +167,9 @@ body: `<p>1piece1ampoule.fr è un sito indipendente. Per finanziarlo, alcune pag
 {
 path: 'note-legali', kicker: 'Legale', title: 'Note legali | 1 pièce 1 ampoule', description: 'Editore, hosting e responsabilità di 1piece1ampoule.fr (edizione italiana).',
 h1: 'Note legali', lead: 'Informazioni sul titolare del sito.',
-body: `<h2>Editore</h2><p>Emmanuel Sauvage (privato, editore), Erquinghem-Lys, Francia.<br>E-mail: <a href="mailto:contact@1piece1ampoule.fr">contact@1piece1ampoule.fr</a><br>Sito: <a href="https://emmanuelsauvage.fr/">emmanuelsauvage.fr</a></p>
+body: `<h2>Editore</h2><p><strong>Sauvtek SARL</strong>, società a responsabilità limitata di diritto francese (SARL) con capitale sociale di 1.000 €.<br>Sede legale: 10 rue des Acacias, 59193 Erquinghem-Lys, Francia.<br>SIRET: 133 473 710 00019 — Partita IVA UE: FR01133473710.<br>Sito: <a href="https://sauvtek.com">sauvtek.com</a> — e-mail della società: <a href="mailto:contact@sauvtek.com">contact@sauvtek.com</a>.<br>Direttore della pubblicazione: <strong>Emmanuel Sauvage</strong>.<br>Contatto del sito: <a href="mailto:contact@1piece1ampoule.fr">contact@1piece1ampoule.fr</a>.</p>
 <p>L’editore ha sede in Francia; si applica il diritto francese (LCEN, art. 6).</p>
-<h2>Hosting</h2><p>o2switch, Clermont-Ferrand, Francia.</p>
+<h2>Hosting</h2><p>o2switch, Chemin des Pardiaux, 63000 Clermont-Ferrand, Francia (<a href="https://www.o2switch.fr/">o2switch.fr</a>, tel. 04 44 44 60 40).</p>
 <h2>Responsabilità</h2><p>Controlliamo i contenuti con cura, ma norme e prodotti cambiano. Gli interventi sull’impianto elettrico spettano a un’impresa abilitata.</p>`},
 {
 path: 'privacy', kicker: 'Legale', title: 'Informativa sulla privacy | 1 pièce 1 ampoule', description: 'Quali dati personali tratta 1piece1ampoule.fr (Google Analytics solo con consenso), base giuridica e diritti secondo il GDPR.',
