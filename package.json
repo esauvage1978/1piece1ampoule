@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev --port 4323",
-    "build": "node scripts/export-errors-artifacts.mjs && astro build && node scripts/mirror-en-uk-ca.mjs dist --site https://1piece1ampoule.fr && node scripts/gen-llms.mjs && node scripts/check-schema.mjs && node scripts/copy-dist-api.mjs && node scripts/uk-ca-geo.mjs dist --site https://1piece1ampoule.fr && node scripts/go-links.mjs dist --site 1piece1ampoule.fr --table scripts/go-table.json && node scripts/check-quality.mjs dist --site https://1piece1ampoule.fr && node scripts/gen-llms-full.mjs",
+    "build": "node scripts/export-errors-artifacts.mjs && astro build && node scripts/mirror-en-uk-ca.mjs dist --site https://1piece1ampoule.fr && node scripts/gen-llms.mjs && node scripts/check-schema.mjs && node scripts/copy-dist-api.mjs && node scripts/uk-ca-geo.mjs dist --site https://1piece1ampoule.fr && node scripts/apply-amazon-asin-pays.mjs dist --site 1piece1ampoule && node scripts/go-links.mjs dist --site 1piece1ampoule.fr --table scripts/go-table.json && node scripts/apply-amazon-tags-site.mjs dist --site 1piece1ampoule && node scripts/check-quality.mjs dist --site https://1piece1ampoule.fr && node scripts/gen-llms-full.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "routine": "node public/cron/routine.mjs",
