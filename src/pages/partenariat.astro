@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ShareBarVisuel from '../components/ShareBarVisuel.astro';
+import ProduitEnTestCorps from '../components/produit-en-test/ProduitEnTestCorps.astro';
+import TEXTES from '../components/produit-en-test/produit-en-test.json';
+import SITES from '../components/produit-en-test/sites-produit-en-test.json';
+
+const lang = 'fr' as const;
+const S = (SITES as any)['1piece1ampoule'];
+const T = (TEXTES as any)[lang];
+const pageUrl = new URL(Astro.url.pathname, 'https://1piece1ampoule.fr').href;
+---
+<Layout title={T.title} description={T.description} type="article" byline={false}>
+  <article class="prose prose-stone mt-10 max-w-none pet-page">
+    <p class="text-sm font-semibold text-amber-700">{T.kicker}</p>
+    <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{T.h1}</h1>
+    <p class="mt-4 text-lg text-stone-600">{T.chapo}</p>
+    <p class="mt-2 text-sm text-stone-500">{T.maj}</p>
+    <ProduitEnTestCorps lang={lang} nom={S.nom} theme={S.theme[lang]} langues={S.langues[lang]} contact={S.contact[lang]} />
+    <ShareBarVisuel url={pageUrl} title={T.title} description={T.description} lang={lang} />
+  </article>
+</Layout>

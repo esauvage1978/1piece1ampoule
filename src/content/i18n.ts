@@ -17,6 +17,7 @@ import { LOT6_ES_GROUPS } from './tr-lot6-es';
 import { PAIRES_PARTENAIRES } from '../data/partenaires/registre.mjs';
 export type Group = { fr: string; en?: string; uk?: string; ca?: string; de?: string; nl?: string; es?: string; it?: string };
 export const GROUPS: Group[] = [
+  { fr: '/partenariat/', en: '/en/partnership/', de: '/de/partnerschaft/', nl: '/nl/partnership/', es: '/es/colaboracion/', it: '/it/partnership/' },
   { fr: '/', en: '/en/', de: '/de/', nl: '/nl/', es: '/es/', it: '/it/' },
   { fr: '/accessoires/', en: '/en/accessories/', uk: '/uk/accessories/', ca: '/ca/accessories/', de: '/de/zubehoer/', nl: '/nl/accessoires/', es: '/es/accesorios/', it: '/it/accessori/' },
   {
