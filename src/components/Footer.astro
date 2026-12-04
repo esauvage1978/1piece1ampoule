@@ -182,6 +182,7 @@ const pack = lang === 'it' ? {
           <ul>
             {col.items.map((item) => <li><a href={item.href} hreflang={item.hreflang} lang={item.hreflang}>{item.label}</a></li>)}
             {col === pack.cols[pack.cols.length - 1] && <li data-nav="partenaires"><a href={lang === 'de' ? '/de/partner/' : lang === 'it' ? '/it/partner/' : lang === 'es' ? '/es/socios/' : lang === 'nl' ? '/nl/partners/' : lang === 'uk' ? '/uk/partners/' : lang === 'ca' ? '/ca/partners/' : lang === 'en' ? '/en/partners/' : '/partenaires/'}>{lang === 'es' ? 'Socios' : lang === 'de' || lang === 'it' ? 'Partner' : lang === 'en' || lang === 'uk' || lang === 'ca' || lang === 'nl' ? 'Partners' : 'Partenaires'}</a></li>}
+            {col === pack.cols[pack.cols.length - 1] && <li data-nav="produit-en-test"><a href={lang === 'de' ? '/de/partnerschaft/' : lang === 'it' ? '/it/partnership/' : lang === 'es' ? '/es/colaboracion/' : lang === 'nl' ? '/nl/partnership/' : (lang === 'en' || lang === 'uk' || lang === 'ca') ? '/en/partnership/' : '/partenariat/'}>{lang === 'de' ? 'Produkt zum Testen anbieten' : lang === 'it' ? 'Proporre un prodotto da testare' : lang === 'es' ? 'Proponer un producto para probarlo' : lang === 'nl' ? 'Een product aanbieden om te testen' : (lang === 'en' || lang === 'uk' || lang === 'ca') ? 'Offer a product for testing' : 'Proposer un produit à tester'}</a></li>}
           </ul>
         </nav>
       ))}
