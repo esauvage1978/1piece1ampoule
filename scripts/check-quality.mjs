@@ -17,14 +17,14 @@ const SITE = (si >= 0 && args[si + 1] ? args[si + 1] : 'https://1piece1ampoule.f
 const ORIGIN = new URL(SITE).origin;
 
 const STORE = {
-  fr: { host: /(^|\.)amazon\.fr$/i, tag: 'manuso06-21' },
-  en: { host: /(^|\.)amazon\.com$/i, tag: 'roboteducatif-20' },
-  uk: { host: /(^|\.)amazon\.co\.uk$/i, tag: 'roboteducatif-21' },
-  ca: { host: /(^|\.)amazon\.ca$/i, tag: 'roboteducat03-20' },
-  de: { host: /(^|\.)amazon\.de$/i, tag: 'roboteducat00-21' },
-  nl: { host: /(^|\.)amazon\.nl$/i, tag: 'manuso0607-21' },
-  es: { host: /(^|\.)amazon\.es$/i, tag: 'roboteducat07-21' },
-  it: { host: /(^|\.)amazon\.it$/i, tag: 'roboteducat0f-21' },
+  fr: { host: /(^|\.)amazon\.fr$/i, tag: '1piece1ampoule-21' },
+  en: { host: /(^|\.)amazon\.com$/i, tag: '1piece1ampouleus-20' },
+  uk: { host: /(^|\.)amazon\.co\.uk$/i, tag: '1piece1ampouleuk-21' },
+  ca: { host: /(^|\.)amazon\.ca$/i, tag: '1piece1ampouleca-20' },
+  de: { host: /(^|\.)amazon\.de$/i, tag: '1piece1ampoulede-21' },
+  nl: { host: /(^|\.)amazon\.nl$/i, tag: '1piece1ampoulenl-21' },
+  es: { host: /(^|\.)amazon\.es$/i, tag: '1piece1ampoulees-21' },
+  it: { host: /(^|\.)amazon\.it$/i, tag: '1piece1ampouleit-21' },
 };
 const HREFLANG_EXPECT = ['fr', 'en', 'en-GB', 'en-CA', 'de', 'nl', 'es', 'it'];
 
