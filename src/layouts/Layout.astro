@@ -63,7 +63,7 @@ const pr = PAGE_RATING[ratingLangOf(lang)];
 const _p = path.endsWith('/') ? path : path + '/';
 const _fs = _p.split('/').filter(Boolean);
 const showQuestion = showChrome && (lang === 'fr'
-  ? /^\/(guides|tutoriels|meilleur|pieces|zones|peinture|marques|articles|outils|codes-promo)\//.test(_p)
+  ? /^\/(guides|tutoriels|meilleur|pieces|zones|peinture|marques|articles|outils|codes-promo|eclairage-connecte)\//.test(_p)
   : (_fs.length >= 3 || /^\/(en|nl)\/tools\/$|^\/de\/werkzeuge\/$|^\/it\/strumenti\/$|^\/es\/herramientas\/$/.test(_p)));
 let group = groupOf(path);
 // Rubriques « Lampes torches et frontales » et « Éclairage des vans aménagés » (05/12/2026) : formulaire de question et notation.
@@ -76,7 +76,7 @@ const hasPair = alts.length > 1;
 const T = ({ fr: { home: 'Accueil' }, en: { home: 'Home' }, uk: { home: 'Home' }, ca: { home: 'Home' }, de: { home: 'Startseite' }, nl: { home: 'Home' }, es: { home: 'Inicio' }, it: { home: 'Home' } } as Record<string, { home: string }>)[lang] ?? { home: 'Home' };
 const author = { '@type': 'Person', name: 'Emmanuel Sauvage', url: `${siteUrl}/a-propos/` };
 const org = { '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: '1 pièce 1 ampoule', url: `${siteUrl}/`, logo: { '@type': 'ImageObject', url: `${siteUrl}/icon-512.png`, width: 512, height: 512 } };
-const labels: Record<string, string> = { pieces: 'Pièces', guides: 'Guides', peinture: 'Peinture', zones: 'Zones', meilleur: 'Comparatifs 2026', outils: 'Outils', articles: 'Conseils', tutoriels: 'Tutoriels', 'a-propos': 'À propos', marques: 'Marques', 'codes-promo': 'Codes promo', 'black-friday-2026': 'Black Friday 2026' };
+const labels: Record<string, string> = { pieces: 'Pièces', guides: 'Guides', peinture: 'Peinture', lumiere: 'Peinture et lumière', 'eclairage-connecte': 'Éclairage connecté', zones: 'Zones', meilleur: 'Comparatifs 2026', outils: 'Outils', articles: 'Conseils', tutoriels: 'Tutoriels', 'a-propos': 'À propos', marques: 'Marques', 'codes-promo': 'Codes promo', 'black-friday-2026': 'Black Friday 2026' };
 const segs = path.split('/').filter(Boolean);
 const rootUrl = lang === 'fr' ? `${siteUrl}/` : `${siteUrl}/${lang}/`;
 Object.assign(labels, { 'lampes-torches': 'Lampes torches et frontales', 'eclairage-van-amenage': 'Éclairage des vans aménagés' });
@@ -137,6 +137,8 @@ const allSchema = baseSchema.concat(schema ? (Array.isArray(schema) ? schema : [
     {!hasPair && /^\/(lampes-torches|eclairage-van-amenage)\//.test(_p) && <link rel="alternate" hreflang="x-default" href={canonical} />}
     {hasPair && alts.map((a) => <link rel="alternate" hreflang={hrefLang(a.l)} href={siteUrl + a.href} />)}
     {hasPair && group && <link rel="alternate" hreflang="x-default" href={siteUrl + group.fr} />}
+    {!hasPair && /^\/(peinture\/lumiere|eclairage-connecte)\//.test(_p) && <link rel="alternate" hreflang="fr" href={canonical} />}
+    {!hasPair && /^\/(peinture\/lumiere|eclairage-connecte)\//.test(_p) && <link rel="alternate" hreflang="x-default" href={canonical} />}
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
     <meta property="og:type" content={type} />
     <meta property="og:locale" content={{ fr: 'fr_FR', en: 'en_GB', uk: 'en_GB', ca: 'en_CA', de: 'de_DE', nl: 'nl_NL', es: 'es_ES', it: 'it_IT' }[lang]} />
