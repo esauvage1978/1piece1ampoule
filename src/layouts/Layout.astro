@@ -118,6 +118,7 @@ const allSchema = baseSchema.concat(schema ? (Array.isArray(schema) ? schema : [
 <html lang={htmlLang}>
   <head>
   	{Astro.url.pathname === '/' && <Fragment set:html={'<meta name="fo-verify" content="a3a0041d-980b-4951-9bc8-8a175b02a84b" />'} />}
+    {Astro.url.pathname === '/' && <Fragment set:html={'<!-- 1475786a41d8b338 -->'} />}
     <Fragment set:html={'<meta name="impact-site-verification" value="eed7bf7a-2fc2-45b2-9bb7-52acae7fb57a" />'} />
     <meta name="p:domain_verify" content="c462a2711034c5ccd63cf02ffe28c07a"/>
     <meta charset="utf-8" />
