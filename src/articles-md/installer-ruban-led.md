@@ -46,4 +46,4 @@ Le profilé **45°** est parfait sous un meuble haut : il oriente la lumière ve
 
 Le **ruban COB BTF-LIGHTING 24 V 3000K IRC 90+** pour l’intérieur, le **TOPAI COB IP65** pour les zones humides, le **profilé alu en V (angle) opale**, et une alimentation **24 V 60 W** (jusqu’à environ 4 m) ou **REYLAX 100 W dimmable** pour les grandes longueurs sur variateur.
 
-Pour choisir le matériel : [comparatif ruban LED COB](/meilleur/meilleur-ruban-led/) et [comparatif réglettes sous meuble](/meilleur/meilleure-reglette-led-sous-meuble/).
+Pour choisir le matériel : [comparatif ruban LED COB](/meilleur/meilleur-ruban-led/) et [comparatif réglettes sous meuble](/meilleur/meilleure-reglette-led-sous-meuble/). Pour un ruban 12 V dans un fourgon ou un camping-car, alimenté par la batterie auxiliaire, voir notre guide [LED 12 V pour van aménagé](/eclairage-van-amenage/led-12v-van/).

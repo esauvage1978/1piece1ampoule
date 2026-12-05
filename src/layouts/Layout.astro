@@ -66,6 +66,8 @@ const showQuestion = showChrome && (lang === 'fr'
   ? /^\/(guides|tutoriels|meilleur|pieces|zones|peinture|marques|articles|outils|codes-promo)\//.test(_p)
   : (_fs.length >= 3 || /^\/(en|nl)\/tools\/$|^\/de\/werkzeuge\/$|^\/it\/strumenti\/$|^\/es\/herramientas\/$/.test(_p)));
 let group = groupOf(path);
+// Rubriques « Lampes torches et frontales » et « Éclairage des vans aménagés » (05/12/2026) : formulaire de question et notation.
+const showQuestionNomade = showChrome && lang === 'fr' && /^\/(lampes-torches|eclairage-van-amenage)\//.test(_p);
 if (group?.en && !group.uk) group = { ...group, uk: group.en.replace(/^\/en(\/|$)/, '/uk$1') };
 if (group?.en && !group.ca) group = { ...group, ca: group.en.replace(/^\/en(\/|$)/, '/ca$1') };
 const altLangs = ['fr', 'en', 'uk', 'ca', 'de', 'nl', 'es', 'it'] as const;
@@ -77,6 +79,7 @@ const org = { '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 
 const labels: Record<string, string> = { pieces: 'Pièces', guides: 'Guides', peinture: 'Peinture', zones: 'Zones', meilleur: 'Comparatifs 2026', outils: 'Outils', articles: 'Conseils', tutoriels: 'Tutoriels', 'a-propos': 'À propos', marques: 'Marques', 'codes-promo': 'Codes promo', 'black-friday-2026': 'Black Friday 2026' };
 const segs = path.split('/').filter(Boolean);
 const rootUrl = lang === 'fr' ? `${siteUrl}/` : `${siteUrl}/${lang}/`;
+Object.assign(labels, { 'lampes-torches': 'Lampes torches et frontales', 'eclairage-van-amenage': 'Éclairage des vans aménagés' });
 const csegs = lang === 'fr' ? segs : segs.slice(1);
 const xl: Record<string, Record<string, string>> = { en: { guides: 'Guides', tutorials: 'Tutorials' }, de: { ratgeber: 'Ratgeber', anleitungen: 'Anleitungen' }, nl: {}, es: {}, it: {} };
 const crumbs = [{ name: T.home, url: rootUrl }].concat(
@@ -130,6 +133,8 @@ const allSchema = baseSchema.concat(schema ? (Array.isArray(schema) ? schema : [
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
+    {!hasPair && /^\/(lampes-torches|eclairage-van-amenage)\//.test(_p) && <link rel="alternate" hreflang="fr" href={canonical} />}
+    {!hasPair && /^\/(lampes-torches|eclairage-van-amenage)\//.test(_p) && <link rel="alternate" hreflang="x-default" href={canonical} />}
     {hasPair && alts.map((a) => <link rel="alternate" hreflang={hrefLang(a.l)} href={siteUrl + a.href} />)}
     {hasPair && group && <link rel="alternate" hreflang="x-default" href={siteUrl + group.fr} />}
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
@@ -214,7 +219,7 @@ const allSchema = baseSchema.concat(schema ? (Array.isArray(schema) ? schema : [
         </p>
       )}
       <slot />
-      {showQuestion && <!-- page-rating-v1 -->
+      {(showQuestion || showQuestionNomade) && <!-- page-rating-v1 -->
 <section id="pr-widget" class="pr-widget" aria-labelledby="pr-title">
 <style>#pr-widget{margin:1.6rem 0 1rem;padding:1rem 1.1rem;border-radius:12px;border:1px solid rgba(43,125,233,.22);background:linear-gradient(135deg,rgba(43,125,233,.07),rgba(43,125,233,.02));max-width:100%;box-sizing:border-box}#pr-title{margin:0 0 .55rem;font-size:1.05rem;line-height:1.35;font-weight:700}#pr-stars{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem}.pr-star{font:inherit;cursor:pointer;border:1px solid rgba(0,0,0,.12);background:#fff;border-radius:8px;padding:.25rem .45rem;line-height:1;font-size:1.35rem;color:#c4c9d4;transition:transform .12s,color .12s}.pr-star.on{color:#f5b301;border-color:rgba(245,179,1,.45)}.pr-star:focus-visible{outline:2px solid #2b7de9;outline-offset:2px}#pr-avg{font-size:.88rem;opacity:.85;margin-left:.25rem}#pr-thx,#pr-feed{margin-top:.65rem;font-size:.92rem}#pr-feed[hidden],#pr-thx[hidden],#pr-stars[hidden]{display:none!important}.pr-reasons{display:flex;flex-wrap:wrap;gap:.4rem;margin:.45rem 0}.pr-reasons button{font:inherit;font-size:.82rem;padding:.35rem .55rem;border-radius:999px;border:1px solid rgba(0,0,0,.14);background:#fff;cursor:pointer}.pr-reasons button.on{background:#2b7de9;color:#fff;border-color:#2b7de9}#pr-txt{width:100%;max-width:420px;margin:.45rem 0;padding:.45rem .55rem;border-radius:8px;border:1px solid rgba(0,0,0,.15);font:inherit;font-size:.88rem}#pr-send{font:inherit;font-size:.88rem;padding:.4rem .75rem;border-radius:8px;border:0;background:#2b7de9;color:#fff;cursor:pointer}@media(max-width:600px){.pr-star{font-size:1.55rem;padding:.35rem .55rem}#pr-txt{max-width:100%}}</style>
 <p id="pr-title">{pr.title}</p>

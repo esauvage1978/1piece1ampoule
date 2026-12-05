@@ -1,0 +1,11 @@
+---
+import RubriqueNomadePage from '../../components/rubriques-nomades/RubriqueNomadePage.astro';
+import { pagesOf, type RubriquePage as Page } from '../../content/rubriques-nomades';
+
+export function getStaticPaths() {
+  return pagesOf('eclairage-van').map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props as { page: Page };
+---
+
+<RubriqueNomadePage page={page} />
