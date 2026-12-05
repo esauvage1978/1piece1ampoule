@@ -1,0 +1,71 @@
+---
+/**
+ * Rendu commun des pages des rubriques « Lampes torches et frontales » et « Éclairage des vans aménagés »
+ * (gabarit guide pilote de la PR #32, marché fr uniquement).
+ */
+import Layout from '../../layouts/Layout.astro';
+import GuidePilote from '../guide-pilote/GuidePilote.astro';
+import BrandLinks from '../BrandLinks.astro';
+import MobileStickyPick from '../MobileStickyPick.astro';
+import { pageDates } from '../../content/dates.mjs';
+import { faqSchemaOf, minutesOf, type RubriquePage } from '../../content/rubriques-nomades';
+import { GR35_BUY, GR35_TEST, WB } from '../../content/rubriques-nomades/common';
+
+interface Props {
+  page: RubriquePage;
+}
+const { page } = Astro.props;
+const dates = pageDates(page.path);
+const placement = `rubrique-${page.rubrique}-${page.slug || 'hub'}`;
+const first = page.guide.products[0];
+// Sommaire compact replié en tête du guide détaillé (le gabarit n'affiche plus de sommaire latéral depuis la PR #33).
+const tocItems = [
+  { id: 'reponse', label: page.guide.answer.title },
+  { id: 'points', label: page.guide.pointsTitle },
+  ...(page.guide.products.length ? [{ id: 'modeles', label: page.guide.productsTitle }, { id: 'comparatif', label: page.guide.compareTitle }] : []),
+  ...(page.guide.proseToc ?? []),
+  { id: 'faq', label: page.guide.faqTitle },
+];
+const tocHtml = `<nav class="rl-toc article-toc" aria-label="Sommaire"><details><summary>Sommaire de la page</summary><ol>${tocItems
+  .map((t) => `<li><a href="#${t.id}">${t.label}</a></li>`)
+  .join('')}</ol></details></nav>`;
+const guide = { ...page.guide, proseHtml: tocHtml + (page.guide.proseHtml ?? '') };
+---
+
+<Layout title={page.title} description={page.description} type="article" schema={faqSchemaOf(page)} byline={false}>
+  <GuidePilote guide={guide} market="fr" modified={dates.modified} minutes={minutesOf(page)} placement={placement}>
+    <Fragment slot="partners">
+      {page.rubrique === 'lampes-torches' ? (
+        <aside class="mx-auto mt-10 max-w-3xl rounded-2xl border border-stone-200 bg-stone-50 p-5" data-awin-block>
+          <p class="text-sm font-semibold text-stone-900">Notre test : Imalent GR35</p>
+          <p class="mt-1 text-sm text-stone-600">La seule torche que nous avons eue en main pour un test complet : 2800 lumens annoncés, laser vert, lumières rouge et bleue, étui powerbank. Elle n’est pas vendue sur Amazon.fr.</p>
+          <p class="mt-3 flex flex-wrap gap-2">
+            <a href={GR35_TEST} class="inline-flex items-center rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-900 hover:bg-amber-400">Lire le test Imalent GR35</a>
+            <a href={GR35_BUY} rel="sponsored nofollow noopener" target="_blank" data-awin-link data-awin-mid="94223" data-product="Imalent GR35" class="inline-flex items-center rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:border-amber-400">Voir la GR35 sur imalentstore.com</a>
+          </p>
+          <p class="mt-2 text-xs text-stone-500">Lien partenaire : une commission peut nous être versée, sans surcoût pour vous. Lampe offerte par Imalent pour le test, avis libre. <a class="underline" href="/affiliation-amazon/">En savoir plus</a>.</p>
+        </aside>
+      ) : (
+        <aside class="mx-auto mt-10 max-w-3xl rounded-2xl border border-stone-200 bg-stone-50 p-5">
+          <p class="text-sm font-semibold text-stone-900">Batterie, solaire, autonomie du van</p>
+          <p class="mt-1 text-sm text-stone-600">L’éclairage n’est qu’une partie de l’installation 12 V. Pour la batterie auxiliaire, les panneaux solaires et le calcul d’autonomie, notre site partenaire wattbalcon.fr a des guides dédiés.</p>
+          <p class="mt-3 flex flex-wrap gap-2">
+            <a href={`${WB}/van-camping-car/`} class="inline-flex items-center rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:border-amber-400">Énergie du van et du camping-car</a>
+            <a href={`${WB}/calculateurs/autonomie-electrique-van/`} class="inline-flex items-center rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:border-amber-400">Calculer l’autonomie électrique</a>
+          </p>
+        </aside>
+      )}
+      <BrandLinks brands={page.brands} />
+    </Fragment>
+  </GuidePilote>
+  {first && <MobileStickyPick asin={first.asin} product={first.name} placement={`${placement}-sticky`} />}
+</Layout>
+<style is:global>
+  .rl-hubgrid { margin: 1rem 0 1.5rem; }
+  .rl-hubgrid .gp1-readalso__card { color: inherit; font-weight: 400; }
+  .rl-toc details { border: 1px solid #e7e5e4; border-radius: 1rem; background: #fafaf9; padding: .75rem 1rem; margin: 0 0 1.5rem; }
+  .rl-toc summary { cursor: pointer; font-weight: 700; }
+  .rl-toc ol { margin: .6rem 0 0; padding-left: 1.2rem; font-size: .92rem; line-height: 1.55; }
+  .rl-toc a { color: #57534e; font-weight: 500; text-decoration: none; }
+  .rl-toc a:hover { text-decoration: underline; }
+</style>

@@ -42,7 +42,14 @@ export const MODIFIED_BY_PATH = {
   '/nl/gidsen/gu10-led-flikker-dimmer-diagnose/': '2026-11-18',
   '/es/guias/parpadeo-gu10-led-regulador-diagnostico/': '2026-11-18',
   '/it/guide/sfarfallio-gu10-led-dimmer-diagnosi/': '2026-11-18',
-  '/tests/imalent-gr35/': '2026-11-19',
+  '/tests/imalent-gr35/': '2026-12-05',
+  // 05/12/2026 : rubriques Lampes torches et frontales et Éclairage des vans aménagés (lot 1)
+  '/lampes-torches/': '2026-12-05',
+  '/lampes-torches/meilleure-lampe-torche/': '2026-12-05',
+  '/lampes-torches/lampe-frontale-randonnee-chantier/': '2026-12-05',
+  '/eclairage-van-amenage/': '2026-12-05',
+  '/eclairage-van-amenage/led-12v-van/': '2026-12-05',
+  '/eclairage-van-amenage/cablage-consommation-eclairage-12v/': '2026-12-05',
   '/marques/imalent/': '2026-11-02',
   // 26/10/2026 : tutoriels 6 et 7, comparatifs ouverts à l'indexation, codes promo
   '/tutoriels/appairer-module-zigbee-sans-neutre-sonoff-aqara/': '2026-10-26',
@@ -124,7 +131,7 @@ export const MODIFIED_BY_PATH = {
   // 19/10/2026 : nouvelle rubrique Tutoriels
   '/tutoriels/calculer-eclairage-piece-lux/': '2026-10-19',
   '/tutoriels/poser-ruban-led-sous-meuble-cuisine/': '2026-10-19',
-  '/tutoriels/eclairer-cave-sans-electricite/': '2026-10-19',
+  '/tutoriels/eclairer-cave-sans-electricite/': '2026-12-05',
   // 20/10/2026 : tutoriels 4 et 5
   '/tutoriels/remplacer-halogene-gu10-mr16-par-led/': '2026-10-20',
   '/tutoriels/interrupteur-connecte-sans-neutre/': '2026-10-20',
@@ -135,7 +142,7 @@ export const MODIFIED_BY_PATH = {
   '/articles/ampoule-led-gresille-bourdonne/': '2026-10-19',
   '/articles/ampoule-led-qui-clignote/': '2026-10-19',
   '/articles/eclairage-terrasse/': '2026-10-19',
-  '/articles/installer-ruban-led/': '2026-10-19',
+  '/articles/installer-ruban-led/': '2026-12-05',
   '/articles/lampe-horticole/': '2026-10-19',
   '/articles/meilleure-ampoule-g9/': '2026-10-19',
   '/guides/irc-indice-rendu-couleur/': '2026-12-05',
@@ -607,6 +614,13 @@ const TUTO_PUBLISHED = {
   '/it/zone/specchio-bagno/': '2026-10-30',
   '/marques/tapo/': '2026-10-30',
   '/tests/imalent-gr35/': '2026-11-19',
+  // 05/12/2026 : rubriques Lampes torches et frontales et Éclairage des vans aménagés (lot 1)
+  '/lampes-torches/': '2026-12-05',
+  '/lampes-torches/meilleure-lampe-torche/': '2026-12-05',
+  '/lampes-torches/lampe-frontale-randonnee-chantier/': '2026-12-05',
+  '/eclairage-van-amenage/': '2026-12-05',
+  '/eclairage-van-amenage/led-12v-van/': '2026-12-05',
+  '/eclairage-van-amenage/cablage-consommation-eclairage-12v/': '2026-12-05',
   '/marques/imalent/': '2026-11-02',
   '/nl/artikelen/': '2026-10-30',
   '/nl/artikelen/dimbare-of-niet-dimbare-lamp/': '2026-10-30',
