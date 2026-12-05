@@ -29,7 +29,7 @@ Matter est un standard commun récent qui rend les appareils compatibles entre �
 - **Petit budget, 1 à 3 pièces** : Tapo L530E (lot de 2), simple et efficace.
 - **Toute la maison, domotique** : kit de démarrage Philips Hue White & Color Ambiance, puis ampoules White Ambiance pour compléter.
 
-Notre comparatif complet : [meilleure ampoule connectée](/meilleur/meilleure-ampoule-connectee).
+Notre comparatif complet : [meilleure ampoule connectée](/meilleur/meilleure-ampoule-connectee). Pour aller plus loin, notre rubrique [éclairage connecté](/eclairage-connecte/) explique comment [créer des scénarios d’éclairage](/eclairage-connecte/scenarios-eclairage-homey-pro/) et [choisir un variateur connecté pour LED](/eclairage-connecte/variateur-connecte-led/).
 
 ## FAQ : ampoule connectée Wi-Fi ou Zigbee
 

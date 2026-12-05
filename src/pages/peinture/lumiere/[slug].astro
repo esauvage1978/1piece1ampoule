@@ -1,0 +1,11 @@
+---
+import RubriquePage from '../../../components/rubriques-lumiere/RubriquePage.astro';
+import { pagesOf, type RubriquePage as Page } from '../../../content/rubriques-lumiere';
+
+export function getStaticPaths() {
+  return pagesOf('peinture-lumiere').map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props as { page: Page };
+---
+
+<RubriquePage page={page} />
