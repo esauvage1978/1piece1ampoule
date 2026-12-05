@@ -5,6 +5,18 @@
 // Pense à mettre à jour SITE_MODIFIED (ou MODIFIED_BY_PATH) quand tu révises une page.
 export const SITE_MODIFIED = '2026-10-18';
 export const MODIFIED_BY_PATH = {
+  // 05/12/2026 : rubriques Peinture et lumière et Éclairage connecté (lot 1) + liens depuis les pages voisines
+  '/peinture/lumiere/': '2026-12-05',
+  '/peinture/lumiere/couleur-peinture-temperature-ampoule/': '2026-12-05',
+  '/peinture/lumiere/irc-metamerisme-couleur-peinture/': '2026-12-05',
+  '/peinture/lumiere/eclairage-chantier-peinture/': '2026-12-05',
+  '/eclairage-connecte/': '2026-12-05',
+  '/eclairage-connecte/scenarios-eclairage-homey-pro/': '2026-12-05',
+  '/eclairage-connecte/variateur-connecte-led/': '2026-12-05',
+  '/peinture/': '2026-12-05',
+  '/peinture/peinture-eclairage-couleur-finition/': '2026-12-05',
+  '/peinture/entree-couloir/': '2026-12-05',
+  '/guides/ampoules-dimmables-variateur/': '2026-12-05',
   // 02/12/2026 : refonte « ampoule dimmable ou non » au gabarit guide pilote (8 langues)
   '/ca/articles/dimmable-or-non-dimmable-bulb/': '2026-12-02',
   '/de/artikel/dimmbare-oder-nicht-dimmbare-lampe/': '2026-12-02',
@@ -118,7 +130,7 @@ export const MODIFIED_BY_PATH = {
   '/tutoriels/interrupteur-connecte-sans-neutre/': '2026-10-20',
   // 19/10/2026 : remplacement de 14 produits Amazon devenus indisponibles
   '/': '2026-10-19',
-  '/articles/ampoule-connectee-wifi-ou-zigbee/': '2026-11-09',
+  '/articles/ampoule-connectee-wifi-ou-zigbee/': '2026-12-05',
   '/articles/ampoule-dimmable-ou-non/': '2026-12-02',
   '/articles/ampoule-led-gresille-bourdonne/': '2026-10-19',
   '/articles/ampoule-led-qui-clignote/': '2026-10-19',
@@ -126,8 +138,8 @@ export const MODIFIED_BY_PATH = {
   '/articles/installer-ruban-led/': '2026-10-19',
   '/articles/lampe-horticole/': '2026-10-19',
   '/articles/meilleure-ampoule-g9/': '2026-10-19',
-  '/guides/irc-indice-rendu-couleur/': '2026-10-19',
-  '/guides/kelvin-temperature-couleur/': '2026-10-19',
+  '/guides/irc-indice-rendu-couleur/': '2026-12-05',
+  '/guides/kelvin-temperature-couleur/': '2026-12-05',
   '/meilleur/meilleur-projecteur-led-exterieur-detecteur/': '2026-10-19',
   '/meilleur/meilleur-ruban-led/': '2026-10-19',
   '/meilleur/meilleure-ampoule-connectee/': '2026-10-23',
@@ -167,8 +179,8 @@ export const MODIFIED_BY_PATH = {
   '/articles/ampoule-led-chauffe-duree-de-vie/': '2026-10-20',
   '/articles/economies-led-calcul/': '2026-10-19',
   '/guides/culots-e27-e14-gu10/': '2026-11-09',
-  '/guides/kelvin-temperature-couleur/': '2026-11-09',
-  '/guides/irc-indice-rendu-couleur/': '2026-11-09',
+  '/guides/kelvin-temperature-couleur/': '2026-12-05',
+  '/guides/irc-indice-rendu-couleur/': '2026-12-05',
   '/guides/lumens-vs-watts/': '2026-11-09',
   '/guides/compatibilite-interrupteur-connecte-sans-neutre/': '2026-11-09',
   '/marques/luminaire-fr/': '2026-11-09',
@@ -206,6 +218,14 @@ export const MODIFIED_BY_PATH = {
   '/ca/guides/smart-bulb-deal/': '2026-11-09',
 };
 const TUTO_PUBLISHED = {
+  // 05/12/2026 : rubriques Peinture et lumière et Éclairage connecté (lot 1)
+  '/peinture/lumiere/': '2026-12-05',
+  '/peinture/lumiere/couleur-peinture-temperature-ampoule/': '2026-12-05',
+  '/peinture/lumiere/irc-metamerisme-couleur-peinture/': '2026-12-05',
+  '/peinture/lumiere/eclairage-chantier-peinture/': '2026-12-05',
+  '/eclairage-connecte/': '2026-12-05',
+  '/eclairage-connecte/scenarios-eclairage-homey-pro/': '2026-12-05',
+  '/eclairage-connecte/variateur-connecte-led/': '2026-12-05',
   '/tutoriels/appairer-module-zigbee-sans-neutre-sonoff-aqara/': '2026-10-26',
   '/tutoriels/eclairage-bureau-teletravail-lux-irc-kelvin/': '2026-10-26',
   '/guides/eclairage-noel-guirlandes-interieur-exterieur/': '2026-10-26',

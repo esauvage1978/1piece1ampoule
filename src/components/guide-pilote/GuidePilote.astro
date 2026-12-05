@@ -247,7 +247,7 @@ const svg = (name: string, size = 22) =>
         <h2 id="gp1-readalso-title" class="gp1-h2">{guide.readAlsoTitle}</h2>
         <ul class="gp1-readalso__grid">
           {guide.readAlso.map((r) => (
-            <li><a class="gp1-readalso__card" href={r.href}>{r.image && <img class="gp1-readalso__img" src={r.image} alt="" width="400" height="210" loading="lazy" decoding="async" />}<span class="gp1-readalso__title">{r.title}</span><span class="gp1-readalso__text">{r.text}</span></a></li>
+            <li><a class="gp1-readalso__card" href={r.href}>{r.image && <img class="gp1-readalso__img" src={r.image} alt={r.title} width="400" height="210" loading="lazy" decoding="async" />}<span class="gp1-readalso__title">{r.title}</span><span class="gp1-readalso__text">{r.text}</span></a></li>
           ))}
         </ul>
       </section>
