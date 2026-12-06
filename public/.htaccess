@@ -48,6 +48,11 @@ RewriteRule ^(.*)$ https://1piece1ampoule.fr/$1 [R=301,L]
 RewriteCond %{THE_REQUEST} \s/(.*/)?index\.html[\s?]
 RewriteRule ^(.*/)?index\.html$ https://1piece1ampoule.fr/$1 [R=301,L]
 # --- go-links v1 : liens affiliés comptés côté serveur ---
+
+# /us/ et /us/… → /en/… (section États-Unis, modèle robot-educatif, 06/12/2026)
+RewriteRule ^us/?$ /en/ [R=301,L,QSA]
+RewriteRule ^us/(.*)$ /en/$1 [R=301,L,QSA]
+
 RewriteRule ^go/([a-z0-9-]{4,40})/?$ go.php?id=$1 [L,QSA,NC]
 RewriteRule ^go-table\.php$ - [F,L]
 RewriteRule ^go-data/ - [F,L]
