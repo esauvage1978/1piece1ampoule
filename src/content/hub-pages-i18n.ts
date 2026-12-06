@@ -186,7 +186,7 @@ export const HUB_TOOLS: Record<HubLang, {
     calc: 'Los rangos parten de niveles de lux habituales multiplicados por una superficie tipo.',
     otherTitle: 'Más herramientas gratuitas',
     faqTitle: 'Lúmenes y Kelvin: preguntas frecuentes',
-    linksGuide: { lumens: '/es/guias/lumenes-vatios/', kelvin: '/es/guias/temperatura-color-kelvin/', cri: '/es/guias/reproduccion-cromatica-cri-ra/', lux: '/es/tutoriales/calcular-lux-lumen-por-estancia/' },
+    linksGuide: { lumens: '/es/guias/lumenes-vatios/', kelvin: '/es/guias/temperatura-color-kelvin/', cri: '/es/guias/reproduccion-cromatica-cri-ra/', lux: '/es/tutoriales/calcular-lux-lumenes-por-estancia/' },
     affNote: 'El simulador puede sugerir bombillas en Amazon: enlaces de afiliación',
     affHref: '/es/afiliacion/',
     depannageHref: '/es/guias/codigos-error/',
