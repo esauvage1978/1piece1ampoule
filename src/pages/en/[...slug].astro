@@ -67,7 +67,8 @@ const pilModified = pil ? pageDates(pilPath).modified : '';
   .en-card h3 { margin: .2rem 0 .4rem !important; font-size: 1.05rem !important; }
   .en-card p { margin: .3rem 0 .7rem !important; font-size: .95rem; }
   .en-flag { font-size: .75rem !important; font-weight: 700; color: #b45309; text-transform: uppercase; letter-spacing: .04em; }
-  .en-amz, .en-body a.en-amz { display: inline-block; background: linear-gradient(to bottom right,#fbbf24,#f97316); color: #fff; font-weight: 700; border-radius: .75rem; padding: .5rem 1rem; text-decoration: none; font-size: .9rem; border: 0; cursor: pointer; }
+  .en-amz, .en-body a.en-amz { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(to bottom right,#fbbf24,#f97316); color: #fff; font-weight: 700; border-radius: .75rem; padding: .5rem 1rem; text-decoration: none; font-size: .9rem; border: 0; cursor: pointer; box-sizing: border-box; }
+  @media (max-width: 639px) { .en-amz, .en-body a.en-amz { min-height: 44px; width: 100%; text-align: center; } }
   .en-note { font-size: .82rem !important; color: #78716c; }
   .en-grid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill,minmax(15rem,1fr)); }
   .en-tile { display: block; border: 1px solid #e7e5e4; background: #fff; border-radius: 1rem; padding: 1rem; text-decoration: none; }
