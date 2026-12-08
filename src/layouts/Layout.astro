@@ -245,29 +245,43 @@ const allSchema = baseSchema.concat(schema ? (Array.isArray(schema) ? schema : [
 
     <CookieConsent lang={lang} />
     <script is:inline>
-      // Suivi GA4 des clics affiliés (Amazon + Awin) : événement `affiliate_click`
+      // Suivi GA4 des clics affiliés (Amazon, Awin et liens internes /go/) : événement `affiliate_click`
       // (remplace l'ancien `click_amazon`). Envoyé uniquement si gtag est chargé, donc après consentement.
-      document.addEventListener('click', function (e) {
+      function sendAffiliateClick(e) {
+        if (e.type === 'click' && e.button !== 0) return;
+        if (e.type === 'auxclick' && e.button !== 1) return;
         var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
         if (!a || typeof window.gtag !== 'function') return;
         var url;
         try { url = new URL(a.href, location.href); } catch (err) { return; }
         var host = url.hostname.replace(/^www\./, '');
+        var path = url.pathname || '/';
+        var dataGo = a.getAttribute('data-go');
+        var isGo = path.indexOf('/go/') === 0;
+        var isAffiliate = isGo || dataGo || a.hasAttribute('data-amazon-link') ||
+          /(^|\.)amazon\.[a-z.]+$/.test(host) || host === 'amzn.to' ||
+          host === 'awin1.com' || a.hasAttribute('data-awin-link');
+        if (!isAffiliate) return;
         var merchant = null;
-        if (/(^|\.)amazon\.[a-z.]+$/.test(host) || host === 'amzn.to') merchant = 'amazon';
-        else if (host === 'awin1.com' || a.hasAttribute('data-awin-link')) {
+        if (a.hasAttribute('data-amazon-link') || /\/go\/az-/.test(path) || dataGo === 'amazon') merchant = 'amazon';
+        else if (host === 'awin1.com' || a.hasAttribute('data-awin-link') || /\/go\/aw-/.test(path)) {
           var mid = a.getAttribute('data-awin-mid') || url.searchParams.get('awinmid') || '';
+          if (!mid) { var gm = path.match(/\/go\/aw-(\d+)-/); if (gm) mid = gm[1]; }
           var dest = '';
           try { dest = new URL(url.searchParams.get('ued') || '').hostname.replace(/^www\./, ''); } catch (err) {}
           merchant = mid === '7498' || dest === 'luminaire.fr' ? 'luminaire.fr' : 'awin:' + (dest || mid);
-        }
+        } else if (/(^|\.)amazon\.[a-z.]+$/.test(host) || host === 'amzn.to') merchant = 'amazon';
         if (!merchant) return;
         var m = url.pathname.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})/);
         var asin = a.getAttribute('data-asin');
         var k = url.searchParams.get('k');
-        var product = a.getAttribute('data-product') || a.getAttribute('title') ||
-          (asin && asin !== 'search' ? asin : '') || (m ? m[1] : '') || (k ? 'recherche : ' + k : '') ||
-          (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+        var textProduct = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+        var productFull = a.getAttribute('data-product') || a.getAttribute('title') ||
+          (asin && asin !== 'search' ? asin : '') || (m ? m[1] : '') || (k ? 'recherche : ' + k : '') || textProduct;
+        var isAwinGo = /\/go\/aw-/.test(path);
+        var product = isAwinGo ? productFull : (isGo || dataGo)
+          ? (a.getAttribute('data-product') || (asin && asin !== 'search' ? asin : '') || textProduct)
+          : productFull;
         window.gtag('event', 'affiliate_click', {
           link_url: a.href,
           merchant: merchant,
@@ -276,7 +290,9 @@ const allSchema = baseSchema.concat(schema ? (Array.isArray(schema) ? schema : [
           page_path: location.pathname,
           transport_type: 'beacon',
         });
-      });
+      }
+      document.addEventListener('click', sendAffiliateClick);
+      document.addEventListener('auxclick', sendAffiliateClick);
     </script>
   <ManusoOutboundClickTracker />
 </body>
