@@ -139,6 +139,8 @@ const allSchema = baseSchema.concat(schema ? (Array.isArray(schema) ? schema : [
     {hasPair && group && <link rel="alternate" hreflang="x-default" href={siteUrl + group.fr} />}
     {!hasPair && /^\/(peinture\/lumiere|eclairage-connecte)\//.test(_p) && <link rel="alternate" hreflang="fr" href={canonical} />}
     {!hasPair && /^\/(peinture\/lumiere|eclairage-connecte)\//.test(_p) && <link rel="alternate" hreflang="x-default" href={canonical} />}
+    {!hasPair && /^\/tutoriels\/(brancher-variateur-led-12v|regler-detecteur-de-mouvement-eclairage)\//.test(_p) && <link rel="alternate" hreflang="fr" href={canonical} />}
+    {!hasPair && /^\/tutoriels\/(brancher-variateur-led-12v|regler-detecteur-de-mouvement-eclairage)\//.test(_p) && <link rel="alternate" hreflang="x-default" href={canonical} />}
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
     <meta property="og:type" content={type} />
     <meta property="og:locale" content={{ fr: 'fr_FR', en: 'en_GB', uk: 'en_GB', ca: 'en_CA', de: 'de_DE', nl: 'nl_NL', es: 'es_ES', it: 'it_IT' }[lang]} />

@@ -1,4 +1,42 @@
 // Tutoriels pas à pas (rubrique /tutoriels/). Contenu HTML des étapes réutilisé pour le JSON-LD HowTo.
+import type { Product } from './products';
+
+/** Produits van 12 V (fiches rubriques nomades) : utilisés par Tutorial.astro sans entrer dans PRODUCTS (/accessoires/). */
+export const TUTO_EXTRA_PRODUCTS: Record<string, Product> = {
+  B0H2MNC6KY: {
+    asin: 'B0H2MNC6KY',
+    brand: 'Veruydita',
+    name: 'Veruydita variateur PWM 12/24 V 30 A, lot de 2',
+    type: 'Variateur PWM 12/24 V',
+    specs: '12/24 V • jusqu’à 30 A • molette • mémoire • boîtier métal • lot de 2',
+    usage: 'Ruban ou spots LED 12 V dimmables',
+  },
+  B0H1X5YY4R: {
+    asin: 'B0H1X5YY4R',
+    brand: 'JIXLOUR',
+    name: 'JIXLOUR bloc de 6 fusibles DC 12 à 32 V',
+    type: 'Boîte à fusibles 6 voies',
+    specs: '12 à 32 V DC • 6 voies • fusibles ATC/ATO fournis • couvercle transparent',
+    usage: 'Répartir et protéger les circuits du van',
+  },
+  B0C1P3YCVD: {
+    asin: 'B0C1P3YCVD',
+    brand: 'Dpofirs',
+    name: 'Dpofirs boîte à fusibles et relais 4 voies 12 V',
+    type: 'Boîte à fusibles et relais',
+    specs: '12 V • 20 A • 4 voies • témoin LED par fusible',
+    usage: 'Petit circuit d’éclairage, dépannage rapide',
+  },
+  B0CQNW2SPS: {
+    asin: 'B0CQNW2SPS',
+    brand: 'Obeaming',
+    name: 'Obeaming ruban LED 12 V 5 m, IRC 90+, 3000 K',
+    type: 'Ruban LED 12 V',
+    specs: '5 m • 2120 lm • IRC 90+ • 3000 K • découpable',
+    usage: 'Éclairage indirect van, sous placards',
+  },
+};
+
 export type Tutoriel = {
   slug: string;
   title: string;
@@ -207,8 +245,9 @@ export const TUTORIELS: Tutoriel[] = [
     ],
     related: [
       { href: '/meilleur/meilleure-lampe-detecteur-sans-fil/', label: 'Comparatif lampes à détecteur sans fil' },
+      { href: '/tutoriels/regler-detecteur-de-mouvement-eclairage/', label: 'Tuto : régler un détecteur de mouvement' },
       { href: '/pieces/cave-voutee/', label: 'Éclairer une cave voûtée' },
-      { href: '/guides/detecteurs-de-mouvement/', label: 'Bien régler un détecteur de mouvement' },
+      { href: '/guides/detecteurs-de-mouvement/', label: 'Détecteurs de mouvement : placement et fonctionnement' },
     ],
     comparatifs: ['meilleure-lampe-detecteur-sans-fil', 'meilleur-projecteur-led-exterieur-detecteur', 'meilleur-ruban-led'],
   },
@@ -587,5 +626,245 @@ export const TUTORIELS: Tutoriel[] = [
       { href: '/articles/installer-ruban-led/', label: 'Article : installer un ruban LED' },
     ],
     comparatifs: ['meilleure-guirlande-guinguette', 'meilleur-ruban-led', 'meilleure-lampe-solaire-exterieur'],
+  },
+  {
+    slug: 'regler-detecteur-de-mouvement-eclairage',
+    title: 'Régler un détecteur de mouvement d’éclairage : lux, portée',
+    description:
+      'Temporisation, seuil crépusculaire en lux, sensibilité et orientation : réglage pas à pas pour détecteur mural, projecteur, ampoule E27 ou réglette sans fil.',
+    h1: 'Comment régler un détecteur de mouvement pour l’éclairage',
+    card: 'Où tourner la molette LUX, combien de secondes de temporisation, comment orienter le capteur sans faux déclenchements : le pas à pas pour un détecteur 230 V, un projecteur, une ampoule à capteur ou une réglette sans fil.',
+    intro:
+      'Réponse courte : avant tout, identifie <strong>ton type de matériel</strong> (détecteur séparé en 230 V, projecteur tout-en-un, ampoule E27, réglette rechargeable). Coupe l’<strong>alimentation au disjoncteur</strong> pour ouvrir un boîtier 230 V. Règle d’abord le <strong>seuil crépusculaire (LUX)</strong> pour que la lumière ne s’allume pas en plein jour, puis la <strong>temporisation</strong> (souvent 10 s à 15 min selon les usages), enfin la <strong>sensibilité et l’orientation</strong> du capteur. Pour le placement et le fonctionnement PIR/radar, voir le <a href="/guides/detecteurs-de-mouvement/">guide détecteurs de mouvement</a>.',
+    totalTime: 'PT40M',
+    timeLabel: '20 à 45 min',
+    budgetLabel: '0 € (réglages)',
+    cost: [0, 0],
+    level: 'Débutant',
+    supplies: [
+      'La notice du détecteur, du projecteur ou de l’ampoule (schéma des vis de réglage)',
+      'Un tournevis isolé si tu dois ouvrir un capot 230 V',
+      'Du ruban de masquage ou de la craie pour marquer la zone à couvrir',
+      'Une lampe de poche pour tester de nuit',
+    ],
+    tools: [
+      'Tournevis plat ou cruciforme (selon le capot)',
+      'Échelle stable si le détecteur est en hauteur',
+      'Facultatif : une application smartphone de mesure de lux (ordre de grandeur)',
+    ],
+    prereq: [
+      '<strong>230 V : coupe le courant au disjoncteur</strong> (et vérifie l’absence de tension avec un testeur) avant d’ouvrir un détecteur mural, plafonnier ou projecteur câblé. Pour tout raccordement ou remplacement de fils en 230 V, fais appel à un <strong>électricien qualifié</strong>.',
+      'Sur une <strong>ampoule à détecteur</strong>, l’interrupteur mur doit rester sur <strong>ON</strong> : c’est l’ampoule qui gère l’allumage automatique.',
+      'Repère si ton capteur est <strong>PIR</strong> (doit « voir » la zone) ou <strong>radar</strong> (plus sensible, traverse parfois un globe) : les réglages sont les mêmes, mais l’orientation change.',
+    ],
+    toc: [
+      { id: 'reglages', label: 'Les quatre réglages à connaître' },
+      { id: 'lux', label: 'Tableau LUX jour / nuit' },
+      { id: 'orientation', label: 'Orientation et fausses détections' },
+      { id: 'securite', label: 'Sécurité 230 V' },
+    ],
+    steps: [
+      {
+        name: 'Repère les vis ou boutons de réglage',
+        html: '<p>Ouvre la notice ou le capot (alimentation coupée pour le 230 V). En général tu trouves : <strong>LUX</strong> (ou symbole soleil/lune), <strong>TIME</strong> (temporisation), <strong>SENS</strong> (sensibilité ou portée), parfois un interrupteur <strong>TEST</strong>. Sur un projecteur intégré, les mêmes réglages sont souvent derrière le capteur orientable. Sur une ampoule E27, les réglages sont parfois sur le culot ou par cycles d’allumage/extinction : suis strictement la fiche fabricant.</p>',
+      },
+      {
+        name: 'Règle le seuil crépusculaire (LUX)',
+        html: '<p>Le réglage LUX empêche l’allumage quand il fait encore clair. Commence à <strong>mi-course</strong> ou sur le réglage « auto » par défaut, puis affine : en journée, avec les volets ouverts, la lumière ne doit <strong>pas</strong> s’allumer en passant devant le capteur. Le soir, à la lumière du crépuscule, elle doit s’allumer. Voir le <a href="#lux">tableau indicatif LUX</a>. Ne confonds pas avec une <a href="/articles/ampoule-crepusculaire/">ampoule crépusculaire</a> seule, qui ne réagit pas au mouvement.</p>',
+      },
+      {
+        name: 'Choisis la temporisation',
+        html: '<p>La temporisation garde la lumière allumée après le dernier mouvement détecté. Ordres de grandeur : <strong>15 à 60 s</strong> pour un couloir ou des WC, <strong>1 à 3 min</strong> pour un escalier ou un garage, <strong>5 à 15 min</strong> pour une terrasse où l’on reste immobile (barbecue). Trop court : la lumière s’éteint alors que tu es encore dans la zone. Trop long : consommation inutile et voisinage gêné.</p>',
+      },
+      {
+        name: 'Ajuste la sensibilité ou la portée',
+        html: '<p>Baisse la sensibilité si des <strong>animaux</strong>, des branches ou des voitures dans la rue déclenchent la lumière. Monte-la si des personnes passent sans allumage (capteur trop loin ou mal orienté). Sur un projecteur extérieur, commence avec une portée moyenne puis teste en marchant dans la zone visée, pas seulement face au capteur.</p>',
+      },
+      {
+        name: 'Oriente le capteur vers la zone de passage',
+        html: '<p>Le PIR doit couvrir l’endroit où arrivent les personnes, pas le lampadaire voisin ni la route. Incline le dôme vers le sol pour un couloir, légèrement vers l’extérieur pour une entrée. Évite de le pointer vers un radiateur, une hotte ou un courant d’air chaud. Le détail des bonnes hauteurs et angles est dans le <a href="/guides/detecteurs-de-mouvement/">guide placement</a> et la section <a href="#orientation">orientation</a>.</p>',
+      },
+      {
+        name: 'Teste en conditions réelles',
+        html: '<p>Remets le courant. Passe devant le capteur <strong>comme un visiteur</strong> (vitesse, trajectoire). Teste aussi le soir après le coucher du soleil : c’est là que le réglage LUX se vérifie vraiment. Sur un projecteur avec télécommande, vérifie que le mode « auto » est bien sélectionné après les réglages.</p>',
+      },
+      {
+        name: 'Note tes réglages et affine après une semaine',
+        html: '<p>Photographie les positions des vis ou note « LUX 3/10, TIME 90 s » sur une étiquette dans le tableau électrique. Après quelques jours, corrige : allumages en plein jour = LUX plus « nuit », extinctions trop rapides = temporisation plus longue, déclenchements fantômes = sensibilité ou orientation.</p>',
+      },
+    ],
+    mistakes: [
+      'Régler la temporisation avant le LUX : la lumière s’allume en journée et on croit que la sensibilité est en cause.',
+      'Orienter le capteur vers la fenêtre ou la route : les changements de lumière ou les voitures déclenchent sans cesse.',
+      'Laisser l’interrupteur mural sur OFF avec une ampoule à détecteur : elle ne peut plus détecter.',
+      'Monter la sensibilité au maximum « pour être sûr » : les déclenchements à 30 m dans la rue réveillent tout le quartier.',
+      'Ouvrir un boîtier 230 V sans couper au disjoncteur.',
+    ],
+    troubleshooting: [
+      {
+        q: 'La lumière s’allume en plein jour.',
+        a: 'Le seuil LUX est trop bas (trop sensible à la nuit). Tourne la vis LUX vers le symbole soleil / augmente le seuil. Vérifie aussi qu’aucun spot n’éclaire directement le capteur.',
+      },
+      {
+        q: 'Elle ne s’allume jamais la nuit.',
+        a: 'LUX trop haut, capteur orienté vers le ciel sans zone de passage, ou interrupteur coupé. Baisse LUX, réoriente vers les marches ou l’allée, et laisse l’interrupteur sur ON pour une ampoule à capteur.',
+      },
+      {
+        q: 'Elle s’éteint pendant que je reste dans la pièce.',
+        a: 'Temporisation trop courte ou capteur qui ne voit pas la zone immobile (canapé, établi). Allonge TIME ou ajoute un second détecteur pour couvrir l’angle mort.',
+      },
+      {
+        q: 'Mon chat déclenche la lumière toute la nuit.',
+        a: 'Baisse la sensibilité, oriente le capteur plus haut (humains en tête, pas le sol), ou choisis un modèle avec zone de détection plus étroite.',
+      },
+      {
+        q: 'Quelle différence entre réglage LUX et ampoule crépusculaire ?',
+        a: 'Le LUX sur un détecteur de mouvement bloque l’allumage <em>automatique</em> tant qu’il fait clair, mais la lumière ne s’allume qu’avec un mouvement. Une ampoule crépusculaire s’allume au crépuscule sans mouvement : voir <a href="/articles/ampoule-crepusculaire/">ampoule crépusculaire</a>.',
+      },
+      {
+        q: 'Projecteur ou ampoule : dois-je refaire le câblage pour régler ?',
+        a: 'Non pour les réglages (vis, télécommande). Oui si le câblage 230 V est incorrect : là, c’est un électricien. Pour une réglette sans fil rechargeable, seuls l’orientation du capteur et la temporisation (souvent par bouton) comptent.',
+      },
+    ],
+    products: [
+      { asin: 'B0FP4ZKX9Z', why: 'Projecteur 30 W avec détecteur et télécommande : pratique pour tester LUX et temporisation sur une façade sans ouvrir un boîtier séparé.' },
+      { asin: 'B0BPX1ZZXJ', why: 'Projecteur 24 W OREiN à trois teintes : bon compromis terrasse et allée, IP65.' },
+      { asin: 'B0FGD6H3NZ', why: 'Ampoule Osram E27 radar : solution sans câblage pour cage d’escalier ou couloir avec douille existante.' },
+      { asin: 'B0F18462GT', why: 'Réglette OUILA rechargeable à détecteur : pour placard, couloir ou cave sans tirer de fil (voir aussi le <a href="/tutoriels/eclairer-cave-sans-electricite/">tuto cave sans électricité</a>).' },
+    ],
+    sources: [
+      { label: 'Notices fabricants de détecteurs PIR et projecteurs LED (réglages LUX, TIME, sensibilité)', note: 'positions des vis selon les modèles' },
+      { label: 'NF EN 12464-1 : éclairements recommandés pour les circulations (ordre de grandeur pour vérifier si la zone est « assez » éclairée une fois déclenchée)', note: '100 lux couloir, 150 lux escalier' },
+      { label: 'Guide 1piece1ampoule : détecteurs de mouvement (placement, PIR vs radar)', note: 'complément à ce tutoriel de réglage' },
+    ],
+    related: [
+      { href: '/guides/detecteurs-de-mouvement/', label: 'Guide : détecteurs de mouvement (placement)' },
+      { href: '/meilleur/meilleure-lampe-detecteur-sans-fil/', label: 'Comparatif lampes à détecteur sans fil' },
+      { href: '/meilleur/meilleur-projecteur-led-exterieur-detecteur/', label: 'Comparatif projecteurs LED à détecteur' },
+      { href: '/articles/ampoule-crepusculaire/', label: 'Article : ampoule crépusculaire' },
+      { href: '/tutoriels/eclairer-cave-sans-electricite/', label: 'Tuto : éclairer une cave sans électricité' },
+    ],
+    comparatifs: ['meilleure-lampe-detecteur-sans-fil', 'meilleur-projecteur-led-exterieur-detecteur'],
+  },
+  {
+    slug: 'brancher-variateur-led-12v',
+    title: 'Brancher un variateur PWM 12 V sur ruban ou spots LED dimmables',
+    description:
+      'Entrée, sortie, polarité, fusible et charge maxi : câbler un variateur PWM 12 V ou 12/24 V sur un ruban LED ou des spots dimmables dans un van ou camping-car.',
+    h1: 'Brancher un variateur PWM 12 V sur un ruban ou des spots LED',
+    card: 'Repérer IN et OUT, respecter + et −, protéger par un fusible adapté au câble et vérifier la charge maxi : le pas à pas pour un variateur PWM en van aménagé, sans refaire tout le schéma 12 V.',
+    intro:
+      'Réponse courte : un <strong>variateur PWM 12 V DC</strong> se place <strong>après le fusible du circuit</strong> et <strong>avant les LED dimmables</strong>. Repère les bornes <strong>entrée</strong> (depuis la batterie ou la boîte à fusibles) et <strong>sortie</strong> (vers le ruban ou les spots), respecte la <strong>polarité + / −</strong>, et dimensionne le <strong>fusible d’après la section du câble</strong>, pas seulement d’après l’ampérage du variateur. Pour le bilan de consommation, les sections et le schéma général, voir le <a href="/eclairage-van-amenage/cablage-consommation-eclairage-12v/">guide câblage 12 V van</a>.',
+    totalTime: 'PT90M',
+    timeLabel: '45 min à 1 h 30',
+    budgetLabel: 'Matériel : variateur + fusibles',
+    cost: [0, 0],
+    level: 'Intermédiaire',
+    supplies: [
+      'Un variateur PWM annoncé compatible LED 12 V (souvent aussi 24 V)',
+      'Ruban ou spots LED <strong>dimmables</strong> 12 V DC',
+      'Câble deux conducteurs (+ et −) de section adaptée à l’intensité du circuit',
+      'Un porte-fusible et un fusible à lame ATC/ATO au calibre choisi pour le câble',
+      'Cosses, connecteurs ou fer à souder selon ton habitude',
+    ],
+    tools: [
+      'Pince à dénuder, pince coupante',
+      'Tournevis pour les bornes du variateur',
+      'Multimètre en tension continue (V⎓) et continuité',
+      'Clé pour déconnecter la borne − de la batterie ou retirer le fusible principal',
+    ],
+    prereq: [
+      '<strong>Coupe l’énergie</strong> : débranche la batterie auxiliaire ou retire le fusible principal avant toute manipulation.',
+      'Vérifie que chaque luminaire est bien annoncé <strong>dimmable</strong> en 12 V DC : un variateur PWM sur du non dimmable provoque scintillement ou panne.',
+      'Calcule l’intensité du circuit : <strong>I (A) ≈ puissance totale des LED (W) ÷ 12</strong>. Compare au maximum du variateur et au calibre du fusible. Le détail est dans le <a href="/eclairage-van-amenage/cablage-consommation-eclairage-12v/">guide consommation et fusibles</a>.',
+    ],
+    toc: [
+      { id: 'schema', label: 'Schéma entrée / sortie' },
+      { id: 'polarite', label: 'Polarité et bornes' },
+      { id: 'fusible', label: 'Fusible et section de câble' },
+      { id: 'securite', label: 'Sécurité batterie 12 V' },
+    ],
+    steps: [
+      {
+        name: 'Pose le variateur dans le circuit éclairage',
+        html: '<p>Sur le circuit déjà protégé par un fusible depuis la batterie : <strong>+ batterie → fusible → variateur (entrée) → variateur (sortie) → LED → retour −</strong>. Ne mets pas le variateur avant le fusible du circuit. Si tu partages un circuit avec d’autres charges, isole l’éclairage sur un circuit dédié (voir le <a href="/eclairage-van-amenage/led-12v-van/">guide LED 12 V van</a>).</p>',
+      },
+      {
+        name: 'Identifie entrée et sortie sur le boîtier',
+        html: '<p>La notice ou les gravures sur le variateur indiquent <strong>IN</strong> / <strong>OUT</strong> ou des symboles d’alimentation et de charge. En cas de doute, n’inverse pas au hasard : une inversion de polarité peut détruire le variateur ou les LED. Le schéma du <a href="#schema">paragraphe schéma</a> résume le sens du courant.</p>',
+      },
+      {
+        name: 'Raccorde la polarité + et −',
+        html: '<p>Convention courante : fil <strong>rouge ou marqué +</strong> vers la borne +, fil <strong>noir ou marqué −</strong> vers la borne −, entrée comme sortie. Serre les bornes sans fils dénudés visibles. Sur un ruban LED, respecte les repères + et − à chaque raccord (voir aussi <a href="/articles/installer-ruban-led/">installer un ruban LED</a>).</p>',
+      },
+      {
+        name: 'Installe ou vérifie le fusible du circuit',
+        html: '<p>Le fusible protège le <strong>câble</strong> : son calibre suit la section et la longueur (aller-retour), pas seulement « 30 A parce que le variateur supporte 30 A ». Un bloc six voies comme le JIXLOUR permet un circuit « éclairage variateur » séparé. Tableau indicatif dans la section <a href="#fusible">fusible et section</a> et tableau complet dans le <a href="/eclairage-van-amenage/cablage-consommation-eclairage-12v/">guide câblage</a>.</p>',
+      },
+      {
+        name: 'Contrôle la charge maximale',
+        html: '<p>Additionne les watts des LED sur la sortie du variateur. À 12 V, <strong>I = P ÷ 12</strong> doit rester sous la limite du variateur <em>et</em> sous le calibre du fusible choisi pour le câble. Si tu approches la limite, raccourcis les câbles ou augmente la section plutôt que de monter le fusible sans changer le câble.</p>',
+      },
+      {
+        name: 'Remets la batterie et teste sans LED d’abord',
+        html: '<p>Option prudente : mesure la tension en sortie du variateur à fond (souvent proche de 12 V) puis à mini (proche de 0 V). Coupure à chaque manipulation. Ensuite seulement, rebranche les LED.</p>',
+      },
+      {
+        name: 'Fais varier et observe le ruban ou les spots',
+        html: '<p>De 100 % à faible intensité : pas de scintillement, pas de buzz audible excessif. Si ça clignote à bas régime, vérifie polarité, connexions et compatibilité dimmable. Pour une cuisine en 230 V, le principe est différent : voir <a href="/tutoriels/poser-ruban-led-sous-meuble-cuisine/">poser un ruban LED sous meuble</a>.</p>',
+      },
+      {
+        name: 'Fixe le variateur et évite les points chauds',
+        html: '<p>Fixe le boîtier métal sur une paroi ventilée, câbles gainés sans tension mécanique. Note sur une étiquette la puissance du circuit et le fusible installé pour le prochain propriétaire du van.</p>',
+      },
+    ],
+    mistakes: [
+      'Brancher un variateur sur des LED non dimmables : scintillement, durée de vie réduite.',
+      'Fusible 30 A sur un câble fin « parce que le variateur est 30 A » : risque d’incendie en court-circuit.',
+      'Inverser entrée et sortie ou la polarité en se fiant à la couleur sans vérifier la notice.',
+      'Oublier l’aller-retour dans le calcul de chute de tension : le ruban faiblit en bout de ligne.',
+      'Travailler sur le circuit avec la batterie encore branchée.',
+    ],
+    troubleshooting: [
+      {
+        q: 'Les LED ne s’allument pas du tout.',
+        a: 'Polarité inversée, fusible coupé, variateur sur 0 % ou mauvaise borne IN/OUT. Coupure, contrôle au multimètre, rebranche en suivant la notice.',
+      },
+      {
+        q: 'Elles clignotent à basse intensité.',
+        a: 'Souvent LED non dimmables ou variateur PWM bas de gamme incompatible. Vérifie la mention « dimmable 12 V DC » sur le ruban et teste un autre variateur dédié LED.',
+      },
+      {
+        q: 'Le variateur chauffe fort.',
+        a: 'Circuit surchargé, connexion desserrée ou boîtier enfermé sans aération. Réduis la charge, resserre les bornes, améliore la ventilation.',
+      },
+      {
+        q: 'Je perds du jaune / rouge en bout de ruban.',
+        a: 'Chute de tension : section trop faible ou alimentation unique à une extrémité. Alimente le ruban aux deux bouts ou augmente la section : voir le guide <a href="/eclairage-van-amenage/cablage-consommation-eclairage-12v/">câblage 12 V</a>.',
+      },
+      {
+        q: 'Où placer le variateur par rapport à l’interrupteur ?',
+        a: 'Interrupteur ou coupe-circuit sur le + du circuit, puis variateur, puis LED. Couper seulement l’interrupteur laisse le variateur alimenté en veille sur certains modèles : couper le fusible du circuit pour les travaux.',
+      },
+    ],
+    products: [
+      { asin: 'B0H2MNC6KY', why: 'Variateur PWM Veruydita 12/24 V 30 A (lot de 2) : molette et mémoire du réglage, boîtier métal.' },
+      { asin: 'B0H1X5YY4R', why: 'Bloc JIXLOUR 6 fusibles DC : un circuit « ruban variateur » isolé du reste du van.' },
+      { asin: 'B0CQNW2SPS', why: 'Ruban Obeaming 12 V 5 m dimmable : exemple de charge à brancher en aval du variateur (IRC 90+).' },
+      { asin: 'B0C1P3YCVD', why: 'Boîte Dpofirs 4 voies avec témoin : repérer vite un fusible coupé après un test raté.' },
+    ],
+    sources: [
+      { label: 'Notices des variateurs PWM LED 12 V DC (bornes IN/OUT, charge maximale, câblage)', note: 'toujours suivre le schéma du modèle posé' },
+      { label: 'Guide 1piece1ampoule : câblage et consommation éclairage 12 V van', note: 'fusibles, sections, schéma général' },
+      { label: 'Principe de protection des circuits 12 V (fusible au plus près de la source, calibre adapté au conducteur)', note: 'bonnes pratiques installation batterie auxiliaire' },
+    ],
+    related: [
+      { href: '/eclairage-van-amenage/cablage-consommation-eclairage-12v/', label: 'Guide : câblage et consommation 12 V' },
+      { href: '/eclairage-van-amenage/led-12v-van/', label: 'Guide : LED 12 V pour van' },
+      { href: '/eclairage-van-amenage/', label: 'Rubrique éclairage van aménagé' },
+      { href: '/articles/installer-ruban-led/', label: 'Article : installer un ruban LED' },
+      { href: '/tutoriels/poser-ruban-led-sous-meuble-cuisine/', label: 'Tuto : ruban LED sous meuble cuisine' },
+    ],
+    comparatifs: ['meilleur-ruban-led'],
   },
 ];

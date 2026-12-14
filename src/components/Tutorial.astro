@@ -3,14 +3,26 @@
 // étapes numérotées (HowTo JSON-LD), erreurs fréquentes, dépannage, produits utiles, sources.
 import Layout from '../layouts/Layout.astro';
 import AmazonButton from './AmazonButton.astro';
-import { PRODUCTS } from '../content/products';
-import type { Tutoriel } from '../content/tutoriels';
+import { PRODUCTS, type Product } from '../content/products';
+import { TUTO_EXTRA_PRODUCTS, type Tutoriel } from '../content/tutoriels';
 import RelatedComparatifs from './RelatedComparatifs.astro';
 import ExtraAwinPartner from './ExtraAwinPartner.astro';
 import MobileStickyPick from './MobileStickyPick.astro';
 
-type Props = { t: Tutoriel; heroImage?: { src: string; alt: string } };
+type Props = { t: Tutoriel; heroImage?: { src: string; alt: string; width?: number; height?: number } };
 const { t, heroImage } = Astro.props;
+const heroW = heroImage?.width ?? 1000;
+const heroH = heroImage?.height ?? 1500;
+const productForAsin = (asin: string): Product | undefined => PRODUCTS[asin] ?? TUTO_EXTRA_PRODUCTS[asin];
+const TUTO_STICKY_SLUGS = new Set([
+  'reparer-guirlande-led-partie-eteinte',
+  'regler-detecteur-de-mouvement-eclairage',
+  'brancher-variateur-led-12v',
+]);
+const TUTO_PRODUCT_IMAGE_SLUGS = new Set([
+  'regler-detecteur-de-mouvement-eclairage',
+  'brancher-variateur-led-12v',
+]);
 const site = 'https://1piece1ampoule.fr';
 const url = `${site}/tutoriels/${t.slug}/`;
 const strip = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -31,8 +43,9 @@ const faq = {
   '@type': 'FAQPage',
   mainEntity: t.troubleshooting.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: strip(x.a) } })),
 };
-const products = t.products.map((p) => ({ ...p, prod: PRODUCTS[p.asin] })).filter((p) => p.prod);
-const guirlandeSticky = t.slug === 'reparer-guirlande-led-partie-eteinte' && products.length > 0;
+const products = t.products.map((p) => ({ ...p, prod: productForAsin(p.asin) })).filter((p) => p.prod);
+const tutoSticky = TUTO_STICKY_SLUGS.has(t.slug) && products.length > 0;
+const showProductImages = TUTO_PRODUCT_IMAGE_SLUGS.has(t.slug);
 const box = 'rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8';
 ---
 <Layout title={t.title} description={t.description} type="article" schema={[howTo, faq]}>
@@ -44,8 +57,8 @@ const box = 'rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8';
         <img
           src={heroImage.src}
           alt={heroImage.alt}
-          width="1000"
-          height="1500"
+          width={heroW}
+          height={heroH}
           loading="eager"
           decoding="async"
           class="mx-auto max-h-44 w-full max-w-md rounded-2xl object-contain ring-1 ring-stone-200"
@@ -126,9 +139,20 @@ const box = 'rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8';
         <p class="mt-2 text-sm text-stone-500">Facultatif : le tutoriel fonctionne avec n’importe quel matériel équivalent. Liens partenaires Amazon (disponibilité vérifiée le 19/10/2026, prix non affichés car ils changent souvent).</p>
         <ul class="mt-4 space-y-4">
           {products.map((p) => (
-            <li class="flex flex-col gap-3 rounded-2xl border border-stone-200 p-4 sm:flex-row sm:items-center sm:justify-between">
-              <div class="min-w-0"><p class="font-semibold text-stone-900">{p.prod.name}</p><p class="text-sm text-stone-600">{p.why}</p></div>
-              <AmazonButton asin={p.asin} product={p.prod.name} label="Voir sur Amazon" placement={`tuto-${t.slug}`} class:list={[guirlandeSticky && 'w-full sm:w-auto', !guirlandeSticky && 'shrink-0']} />
+            <li class="flex flex-col gap-3 rounded-2xl border border-stone-200 p-4 sm:flex-row sm:items-start sm:justify-between">
+              {showProductImages && (
+                <img
+                  src={`/images/amazon/${p.asin}.jpg`}
+                  alt={`${p.prod.name} — ${p.prod.type}`}
+                  width="500"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                  class="mx-auto h-24 w-24 shrink-0 rounded-xl object-contain ring-1 ring-stone-200 sm:mx-0"
+                />
+              )}
+              <div class:list={['min-w-0 flex-1', showProductImages && 'sm:px-3']}><p class="font-semibold text-stone-900">{p.prod.name}</p><p class="text-sm text-stone-600">{p.why}</p></div>
+              <AmazonButton asin={p.asin} product={p.prod.name} label="Voir sur Amazon" placement={`tuto-${t.slug}`} class:list={[tutoSticky && 'w-full sm:w-auto', !tutoSticky && 'shrink-0']} />
             </li>
           ))}
         </ul>
@@ -150,7 +174,7 @@ const box = 'rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8';
     <RelatedComparatifs slugs={t.comparatifs} title="Les comparatifs 2026 liés à ce tutoriel" />
     <ExtraAwinPartner />
   </article>
-  {guirlandeSticky && (
+  {tutoSticky && (
     <MobileStickyPick asin={products[0].asin} product={products[0].prod.name} placement={`tuto-${t.slug}-sticky`} />
   )}
 </Layout>
