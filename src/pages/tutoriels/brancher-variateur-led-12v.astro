@@ -1,0 +1,85 @@
+---
+import Tutorial from '../../components/Tutorial.astro';
+import { TUTORIELS } from '../../content/tutoriels';
+const t = TUTORIELS.find((x) => x.slug === 'brancher-variateur-led-12v')!;
+const FUSIBLE_CHECK = [
+  { point: 'Section du câble', detail: 'Repère la section réelle des conducteurs + et − sur tout le circuit (aller et retour).' },
+  { point: 'Longueur du circuit', detail: 'Une même section supporte moins de courant sur une longue traîne : compte la distance batterie → LED → retour masse.' },
+  { point: 'Notice ou tableau fabricant', detail: 'Choisis le fusible d’après la fiche du câble ou du cordon, pas d’après l’ampérage maxi gravé sur le variateur.' },
+  { point: 'Rôle du fusible', detail: 'Il protège le conducteur en court-circuit ; le variateur a sa propre limite, distincte du calibre du fusible.' },
+];
+---
+<Tutorial
+  t={t}
+  heroImage={{
+    src: '/images/illustrations/brancher-variateur-led-12v-1200.webp',
+    alt: 'Variateur à molette fixé sur un panneau en bois sous un ruban LED blanc chaud, dans un van aménagé',
+    width: 1200,
+    height: 904,
+  }}
+>
+  <p>
+    Ce tutoriel se limite au <strong>variateur PWM</strong> sur circuit <strong>12 V DC</strong> (van, camping-car, coffre aménagé). Le dimensionnement global — bilan en watts, boîte à fusibles, section sur toute la longueur du circuit — reste dans le <a href="/eclairage-van-amenage/cablage-consommation-eclairage-12v/">guide câblage et consommation 12 V</a>. Tu y trouveras aussi l’étape « poser un variateur » ; ici, on détaille le câblage entrée/sortie et les vérifications avant mise sous tension.
+  </p>
+
+  <h2 id="schema">Schéma entrée / sortie</h2>
+  <figure class="not-prose my-6 rounded-2xl border border-stone-200 bg-white p-4">
+    <svg viewBox="0 0 720 200" role="img" aria-labelledby="pwm-svg" class="h-auto w-full">
+      <title id="pwm-svg">Schéma : batterie 12 V, fusible, variateur PWM entrée et sortie, ruban LED dimmable, retour masse</title>
+      <rect width="720" height="200" fill="#fafaf9" />
+      <rect x="20" y="70" width="70" height="50" rx="6" fill="#fde68a" stroke="#d97706" />
+      <text x="55" y="100" text-anchor="middle" font-size="10" fill="#1c1917">Batterie</text>
+      <text x="55" y="112" text-anchor="middle" font-size="9" fill="#57534e">12 V</text>
+      <rect x="110" y="78" width="50" height="34" rx="4" fill="#fecaca" stroke="#dc2626" />
+      <text x="135" y="99" text-anchor="middle" font-size="9" fill="#1c1917">Fusible</text>
+      <rect x="180" y="65" width="90" height="60" rx="6" fill="#e7e5e4" stroke="#57534e" />
+      <text x="225" y="92" text-anchor="middle" font-size="10" font-weight="bold" fill="#1c1917">Variateur</text>
+      <text x="225" y="108" text-anchor="middle" font-size="9" fill="#57534e">IN → OUT</text>
+      <rect x="290" y="75" width="110" height="40" rx="4" fill="#bbf7d0" stroke="#16a34a" />
+      <text x="345" y="100" text-anchor="middle" font-size="10" fill="#14532d">LED dimmables</text>
+      <line x1="90" y1="95" x2="110" y2="95" stroke="#dc2626" stroke-width="3" />
+      <line x1="160" y1="95" x2="180" y2="95" stroke="#dc2626" stroke-width="3" />
+      <line x1="270" y1="95" x2="290" y2="95" stroke="#dc2626" stroke-width="3" />
+      <line x1="400" y1="95" x2="480" y2="95" stroke="#1c1917" stroke-width="3" />
+      <line x1="480" y1="95" x2="480" y2="150" stroke="#1c1917" stroke-width="3" />
+      <line x1="480" y1="150" x2="55" y2="150" stroke="#1c1917" stroke-width="3" />
+      <line x1="55" y1="150" x2="55" y2="120" stroke="#1c1917" stroke-width="3" />
+      <text x="300" y="140" font-size="10" fill="#57534e">Retour − (masse commune)</text>
+      <text x="400" y="88" font-size="9" fill="#dc2626">+</text>
+    </svg>
+    <figcaption class="mt-2 text-xs text-stone-500">Le variateur est en série sur le conducteur + ; le − revient directement à la batterie via une barrette de masse propre.</figcaption>
+  </figure>
+
+  <h2 id="polarite">Polarité et bornes</h2>
+  <p>
+    Les variateurs PWM pour LED 12 V modulent la tension côté <strong>positif</strong> : l’entrée + et la sortie + vont vers les LED, les − se rejoignent. Si la notice montre un schéma différent (certains modèles 24 V ont deux entrées), suis <strong>ce schéma</strong> plutôt que ce dessin générique. Avant de serrer définitivement, vérifie la continuité et l’absence de court-circuit entre + et − au multimètre, batterie débranchée.
+  </p>
+
+  <h2 id="fusible">Fusible et section de câble</h2>
+  <p>
+    Le variateur annonce souvent une limite en ampères élevée : c’est la capacité du composant, pas le calibre du fusible à poser sur ton câble. Le fusible protège le <strong>conducteur</strong> en cas de défaut, pas le variateur. Son calibre se choisit d’après la <strong>section du câble</strong> et la <strong>longueur du circuit</strong> (aller-retour batterie → LED → masse), d’après la notice du variateur ou le tableau du fabricant du câble. Pour dimensionner sections, fusibles et chute de tension sur l’ensemble de l’installation, voir le <a href="/eclairage-van-amenage/cablage-consommation-eclairage-12v/">guide câblage et consommation éclairage 12 V</a>.
+  </p>
+  <figure class="not-prose my-6 overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+    <table class="w-full min-w-[480px] text-sm">
+      <thead class="bg-stone-50 text-left">
+        <tr><th class="p-3">À vérifier</th><th class="p-3">Pourquoi</th></tr>
+      </thead>
+      <tbody>
+        {FUSIBLE_CHECK.map((row) => (
+          <tr class="border-t border-stone-100">
+            <th class="p-3 text-left font-medium">{row.point}</th>
+            <td class="p-3 text-stone-600">{row.detail}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <figcaption class="border-t border-stone-100 px-4 py-3 text-xs text-stone-500">
+      Avant de choisir le fusible, croise ces points avec le dimensionnement du <a href="/eclairage-van-amenage/cablage-consommation-eclairage-12v/">guide câblage 12 V</a>.
+    </figcaption>
+  </figure>
+
+  <h2 id="securite">Sécurité batterie 12 V</h2>
+  <p>
+    Une batterie auxiliaire peut fournir plusieurs centaines d’ampères en court-circuit : la coupure au fusible et le calibre adapté au câble ne sont pas optionnels. Débranche la batterie ou retire le fusible principal pendant le câblage. Respecte la polarité : une inversion peut détruire le variateur et le ruban. En cas d’étincelle ou de câble qui chauffe, coupe immédiatement et fais contrôler l’installation.
+  </p>
+</Tutorial>

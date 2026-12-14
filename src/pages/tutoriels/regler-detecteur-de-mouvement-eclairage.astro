@@ -1,0 +1,98 @@
+---
+import Tutorial from '../../components/Tutorial.astro';
+import { TUTORIELS } from '../../content/tutoriels';
+const t = TUTORIELS.find((x) => x.slug === 'regler-detecteur-de-mouvement-eclairage')!;
+const REGLAGES = [
+  { r: 'LUX (crépusculaire)', but: 'Empêcher l’allumage automatique de jour', conseil: 'Augmente si la lumière part en plein soleil ; baisse si elle ne part jamais au crépuscule' },
+  { r: 'TIME (temporisation)', but: 'Durée d’allumage après le dernier mouvement', conseil: 'Court pour couloir (30–90 s), plus long pour garage ou terrasse' },
+  { r: 'SENS (sensibilité / portée)', but: 'Distance et taille de ce qui déclenche', conseil: 'Baisse si animaux ou voitures ; monte si des passages sont ignorés' },
+  { r: 'Orientation du dôme', but: 'Couvrir la zone de passage sans viser la route', conseil: 'PIR : ligne de vue ; radar : plus tolérant à travers un globe' },
+];
+const LUX_INDIC = [
+  { lieu: 'Bureau près d’une fenêtre (jour nuageux)', lux: '300–500', note: 'Le capteur doit rester « jour »' },
+  { lieu: 'Couloir intérieur sans fenêtre', lux: '50–150', note: 'Seuil LUX souvent moyen' },
+  { lieu: 'Crépuscule extérieur', lux: '10–30', note: 'Moment où l’on affine LUX pour une entrée' },
+  { lieu: 'Nuit sans lune en campagne', lux: '< 0,1', note: 'Tout détecteur bien réglé doit autoriser l’allumage' },
+];
+---
+<Tutorial
+  t={t}
+  heroImage={{
+    src: '/images/illustrations/regler-detecteur-mouvement-1200.webp',
+    alt: 'Détecteur de mouvement mural blanc dans un couloir d’entrée, plafonnier allumé, à la tombée de la nuit',
+    width: 1200,
+    height: 904,
+  }}
+>
+  <p>
+    Tu as déjà installé un détecteur mural, un projecteur avec capteur intégré, une ampoule E27 à mouvement ou une réglette sans fil : ce tutoriel ne reparle pas du <strong>câblage 230 V</strong> ni du meilleur emplacement sur la façade (c’est le rôle du <a href="/guides/detecteurs-de-mouvement/">guide détecteurs de mouvement</a>). Ici, on enchaîne les réglages dans le bon ordre pour éviter les allumages en plein jour et les extinctions trop rapides.
+  </p>
+
+  <h2 id="reglages">Les quatre réglages à connaître</h2>
+  <figure class="not-prose my-6 overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+    <table class="w-full min-w-[640px] text-sm">
+      <thead class="bg-stone-50 text-left">
+        <tr><th class="p-3">Réglage</th><th class="p-3">À quoi il sert</th><th class="p-3">Conseil pratique</th></tr>
+      </thead>
+      <tbody>
+        {REGLAGES.map((row) => (
+          <tr class="border-t border-stone-100">
+            <th class="p-3 text-left font-medium">{row.r}</th>
+            <td class="p-3">{row.but}</td>
+            <td class="p-3 text-stone-600">{row.conseil}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <figcaption class="border-t border-stone-100 px-4 py-3 text-xs text-stone-500">Les noms gravés sur le capot varient selon les marques ; repère les symboles soleil/lune et le pictogramme horloge.</figcaption>
+  </figure>
+
+  <h2 id="lux">Tableau LUX jour / nuit (ordres de grandeur)</h2>
+  <p>
+    Le réglage LUX n’est pas un luxmètre de précision : c’est un <strong>seuil relatif</strong> qui compare la lumière ambiante reçue par le capteur. Une application smartphone donne un ordre de grandeur pour comprendre pourquoi le détecteur croit qu’il fait encore jour.
+  </p>
+  <figure class="not-prose my-6 overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+    <table class="w-full min-w-[560px] text-sm">
+      <thead class="bg-stone-50 text-left">
+        <tr><th class="p-3">Situation</th><th class="p-3">Lux typiques</th><th class="p-3">Conséquence pour le réglage</th></tr>
+      </thead>
+      <tbody>
+        {LUX_INDIC.map((row) => (
+          <tr class="border-t border-stone-100">
+            <th class="p-3 text-left font-medium">{row.lieu}</th>
+            <td class="p-3">{row.lux}</td>
+            <td class="p-3 text-stone-600">{row.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <figcaption class="border-t border-stone-100 px-4 py-3 text-xs text-stone-500">Valeurs indicatives pour ajuster le sens du réglage LUX, pas pour calibrer un capteur industriel.</figcaption>
+  </figure>
+
+  <h2 id="orientation">Orientation et fausses détections</h2>
+  <figure class="not-prose my-6 rounded-2xl border border-stone-200 bg-white p-4">
+    <svg viewBox="0 0 680 220" role="img" aria-labelledby="det-svg" class="h-auto w-full">
+      <title id="det-svg">Schéma : un détecteur mural doit couvrir la zone de passage, pas la route ni la lumière d’un autre projecteur</title>
+      <rect width="680" height="220" fill="#fafaf9" />
+      <rect x="40" y="40" width="120" height="80" fill="#e7e5e4" stroke="#57534e" />
+      <text x="100" y="88" text-anchor="middle" font-size="11" fill="#1c1917">Façade</text>
+      <circle cx="100" cy="150" r="22" fill="#f59e0b" stroke="#92400e" />
+      <path d="M100 128 L100 90" stroke="#57534e" stroke-width="2" marker-end="url(#arr)" />
+      <path d="M122 150 C200 100 280 80 360 120" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 4" />
+      <text x="260" y="70" font-size="11" fill="#166534">Zone de passage OK</text>
+      <path d="M122 150 L520 60" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 4" />
+      <text x="400" y="50" font-size="11" fill="#dc2626">À éviter : route / projecteur voisin</text>
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#57534e" />
+        </marker>
+      </defs>
+    </svg>
+    <figcaption class="mt-2 text-xs text-stone-500">Schéma simplifié : la zone verte couvre l’allée ; la ligne rouge montre une orientation qui capte la circulation ou la lumière d’en face.</figcaption>
+  </figure>
+
+  <h2 id="securite">Sécurité 230 V</h2>
+  <p>
+    Dès que tu ouvres un capot fixé sur une boîte d’encastrement, un plafonnier ou un projecteur câblé sur le réseau : <strong>coupe le disjoncteur</strong> correspondant, vérifie l’absence de tension, et ne touche pas aux connexions si tu n’es pas à l’aise. Les ampoules et réglettes sans fil se règlent hors tension secteur, mais les modèles rechargeables sur secteur se rechargent toujours sur une prise protégée par un différentiel 30 mA.
+  </p>
+</Tutorial>

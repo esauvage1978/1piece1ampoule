@@ -51,7 +51,7 @@ export const LED_12V_VAN: RubriquePage = {
       {
         icon: 'dimmer',
         title: 'Variable ou non',
-        text: 'Un ruban ou un spot « dimmable » demande un variateur 12 V adapté, souvent vendu à part. Voir notre guide <a href="/eclairage-van-amenage/cablage-consommation-eclairage-12v/">câblage et variateurs 12 V</a>.',
+        text: 'Un ruban ou un spot « dimmable » demande un variateur 12 V adapté, souvent vendu à part. Voir le <a href="/tutoriels/brancher-variateur-led-12v/">tutoriel branchement variateur PWM</a> et le guide <a href="/eclairage-van-amenage/cablage-consommation-eclairage-12v/">câblage 12 V</a>.',
       },
       {
         icon: 'need',
