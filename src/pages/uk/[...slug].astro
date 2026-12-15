@@ -8,19 +8,27 @@ import IntlArticleExtras from '../../components/hub/IntlArticleExtras.astro';
 import { EN_PAGES } from '../../content/en';
 const BRAND_HUB = new Set(['brands', 'marken', 'merken', 'marcas', 'marchi']);
 import { adaptEnPage } from '../../lib/en-market-adapt';
+import { filterIntlCta, INTL_CTA_FILTER_PATHS } from '../../lib/intl-cta-filter';
 export function getStaticPaths() {
   return EN_PAGES.filter((p) => p.path !== '').map((p) => ({ params: { slug: p.path || undefined }, props: { page: p } }));
 }
 const { page: rawPage } = Astro.props;
-const page = adaptEnPage(rawPage, 'uk');
+const adapted = adaptEnPage(rawPage, 'uk');
+const page =
+  adapted.path && INTL_CTA_FILTER_PATHS.has(adapted.path)
+    ? { ...adapted, body: filterIntlCta(adapted.path, 'uk', adapted.body) }
+    : adapted;
 const related = page.article ? (()=>{ const all = EN_PAGES.filter((p) => p.article && p.path !== page.path); const same = all.filter((p) => p.kicker === page.kicker); const other = all.filter((p) => p.kicker !== page.kicker); return [...same, ...other].slice(0, 4); })() : [];
 import GuidePilote from '../../components/guide-pilote/GuidePilote.astro';
 import { GUIDE_PILOTE_BY_PATH, piloteFaqSchema, piloteMinutes } from '../../content/guide-pilote';
 import { pageDates } from '../../content/dates.mjs';
+import MobileStickyPick from '../../components/MobileStickyPick.astro';
+import { intlStickyPick } from '../../lib/intl-sticky-pick';
 // Guide pilote (nouveau visuel du 02/12/2026) : remplace l'en-tête et le corps HTML de la page traduite.
 const pilPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const pil = GUIDE_PILOTE_BY_PATH[pilPath];
 const pilModified = pil ? pageDates(pilPath).modified : '';
+const sticky = page.path ? intlStickyPick(page.path, 'uk') : null;
 ---
 <Layout type={page.article ? 'article' : 'website'} title={page.title} description={page.description} schema={pil ? piloteFaqSchema(pil.guide) : undefined} byline={pil ? false : undefined}>
   {page.template === 'contact' ? (
@@ -57,6 +65,16 @@ const pilModified = pil ? pageDates(pilPath).modified : '';
     )}
   </section>
   )}
+  {sticky && (
+    <MobileStickyPick
+      asin={sticky.asin}
+      product={sticky.product}
+      placement={sticky.placement}
+      eyebrow="Our pick"
+      closeLabel="Hide this suggestion"
+      label="Check price on Amazon"
+    />
+  )}
 </Layout>
 <style is:global>
   .en-body table { display: table; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .92rem; margin: 1rem 0; background: #fff; }
@@ -71,5 +89,6 @@ const pilModified = pil ? pageDates(pilPath).modified : '';
   .en-body .en-fig { margin: 0 0 1.25rem; text-align: center; }
   .en-body .en-fig img { max-width: 100%; height: auto; border-radius: 1rem; border: 1px solid #e7e5e4; }
   .en-body .en-fig figcaption { margin: 0.4rem 0 0; font-size: 0.9rem; color: #57534e; }
+  .en-body .en-our-pick { display: block; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #b45309; margin-bottom: 0.15rem; }
   @media (max-width: 640px) { .en-body table { display: block; overflow-x: auto; } }
 </style>

@@ -568,8 +568,9 @@ export const TUTORIELS: Tutoriel[] = [
   },
 {
     slug: 'reparer-guirlande-led-partie-eteinte',
-    title: 'Guirlande LED dont une partie ne s’allume plus : diagnostic et réparation',
-    description: 'Une LED sur deux éteinte, un bloc de LED noir au milieu ou toute la fin de la guirlande éteinte : chaque symptôme a sa cause. Diagnostic pas à pas, tests au multimètre et à la pile bouton, réparations possibles et limites de sécurité.',
+    title: 'Guirlande LED : réparer une partie éteinte',
+    description:
+      'Une LED sur deux, un bloc au milieu ou toute la fin éteinte : causes, tests au multimètre et réparations sur la partie basse tension.',
     h1: 'Guirlande LED en partie éteinte : trouver la panne et la réparer',
     card: 'Une LED sur deux, un bloc au milieu, toute la fin ou seulement après la pluie : le symptôme indique la panne. Diagnostic au multimètre, réparations possibles et cas où il vaut mieux remplacer.',
     intro: 'Réponse courte : regarde <strong>quelles</strong> LED sont éteintes, c’est le meilleur indice. <strong>Une LED sur deux</strong> : le boîtier de commande ou le mode d’animation est en cause, pas les LED. <strong>Un bloc de LED voisines</strong> au milieu : une LED ou une soudure est coupée dans ce groupe. <strong>Tout à partir d’un point</strong> : le câble ou une jonction est abîmé à cet endroit. Ne répare que la partie <strong>basse tension</strong>, après le transformateur, guirlande débranchée ; une guirlande branchée directement sur le 230 V sans transformateur se remplace.',

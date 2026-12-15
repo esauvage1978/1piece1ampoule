@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import QuickCompare from './QuickCompare.astro';
+import MobileStickyPick from './MobileStickyPick.astro';
 import { PRODUCTS } from '../content/products';
 import prix from '../data/prix-amazon.json';
 
@@ -90,12 +92,117 @@ const cartes = Object.values(PRODUCTS).flatMap((p) => {
 });
 const types = [...new Set(cartes.map((c) => c.type))].sort((a, b) => libType(a).localeCompare(libType(b), ui));
 const marques = [...new Set(cartes.map((c) => c.brand))].sort((a, b) => a.localeCompare(b, ui));
+
+const ACCES_TOP_ASINS = ['B09TQZVFY7', 'B0F62SG8Z9', 'B01ISAMUA6', 'B08NWLXPMC'] as const;
+const accesTopItems =
+  lang === 'fr'
+    ? ACCES_TOP_ASINS.map((asin) => {
+        const p = PRODUCTS[asin];
+        return p ? { asin, name: p.name, detail: p.usage } : null;
+      }).filter(Boolean)
+    : [];
+const accesSticky = lang === 'fr' && accesTopItems[0] ? accesTopItems[0] : undefined;
+const ACCES_FAQ_FR =
+  lang === 'fr'
+    ? [
+        {
+          q: 'Comment trouver un produit dans le catalogue ?',
+          a: 'Utilise les menus Type et Marque au-dessus de la grille : chaque carte reprend un produit déjà dans le catalogue, avec son ASIN.',
+        },
+        {
+          q: 'D’où viennent les prix affichés ?',
+          a: 'Le prix est le montant renvoyé par Amazon pour ce marché à la date indiquée.',
+        },
+        {
+          q: 'Les liens sont-ils des liens affiliés ?',
+          a: 'Oui. Les détails sont sur la page affiliation Amazon.',
+        },
+      ]
+    : [];
+const accesFaqSchema =
+  ACCES_FAQ_FR.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: ACCES_FAQ_FR.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      }
+    : undefined;
+const ACCES_GUIDE_LINKS =
+  lang === 'fr'
+    ? [
+        { href: '/meilleur/meilleur-ruban-led/', label: 'Comparatif rubans LED' },
+        { href: '/guides/consommables-accessoires-eclairage-led/', label: 'Consommables et accessoires LED' },
+        { href: '/articles/gu10-ou-gu5-3/', label: 'GU10 ou GU5.3 : lequel choisir ?' },
+        { href: '/articles/installer-ruban-led/', label: 'Installer un ruban LED' },
+        { href: '/tutoriels/reparer-guirlande-led-partie-eteinte/', label: 'Réparer une guirlande LED' },
+      ]
+    : [];
 ---
-<Layout title={t.title} description={t.description}>
+<Layout title={t.title} description={t.description} schema={accesFaqSchema}>
   <section class="mx-auto max-w-6xl px-4 py-8">
     <h1 class="text-3xl font-extrabold tracking-tight text-stone-900">{t.title}</h1>
     <p class="mt-3 max-w-3xl text-stone-600">{t.intro}</p>
-    <form class="mt-6 flex flex-wrap items-end gap-4">
+    {lang === 'fr' && accesTopItems.length > 0 && (
+      <nav class="sommaire" aria-label="Sommaire de la page">
+        <p class="font-semibold text-stone-900">Sommaire</p>
+        <ol class="mt-2 list-decimal space-y-1 pl-5 text-stone-700">
+          <li><a class="font-medium text-amber-800 underline hover:text-amber-900" href="#comparatif-rapide">Les plus demandés par usage</a></li>
+          <li><a class="font-medium text-amber-800 underline hover:text-amber-900" href="#catalogue">Catalogue</a></li>
+          <li><a class="font-medium text-amber-800 underline hover:text-amber-900" href="#faq">Questions fréquentes</a></li>
+        </ol>
+      </nav>
+    )}
+    {accesTopItems.length > 0 && (
+      <>
+        <QuickCompare
+          items={accesTopItems}
+          title="Les plus demandés par usage"
+          placement="accessoires-fr-top"
+        />
+        {ACCES_GUIDE_LINKS.length > 0 && (
+          <nav class="mt-6 rounded-2xl border border-stone-200 bg-stone-50 p-4 text-sm" aria-label="Guides et comparatifs">
+            <p class="font-semibold text-stone-900">Guides et comparatifs sur le site</p>
+            <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+              {ACCES_GUIDE_LINKS.map((l) => (
+                <li>
+                  <a class="font-semibold text-amber-800 underline hover:text-amber-900" href={l.href}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        {ACCES_FAQ_FR.length > 0 && (
+          <section id="faq" class="mt-8">
+            <h2 class="text-2xl text-stone-900">Questions fréquentes</h2>
+            <div class="mt-4 space-y-3">
+              {ACCES_FAQ_FR.map((f) => (
+                <details class="group rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
+                  <summary class="cursor-pointer font-semibold text-stone-800">{f.q}</summary>
+                  <p class="mt-2 text-stone-600">
+                    {f.q === 'Les liens sont-ils des liens affiliés ?' ? (
+                      <>
+                        Oui. Les détails sont sur la page{' '}
+                        <a class="font-semibold text-amber-800 underline hover:text-amber-900" href="/affiliation-amazon/">
+                          affiliation Amazon
+                        </a>
+                        .
+                      </>
+                    ) : (
+                      f.a
+                    )}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+      </>
+    )}
+    <form id="catalogue" class="mt-6 flex flex-wrap items-end gap-4">
       <label class="grid gap-1 text-sm font-semibold">{t.cat}
         <select id="acc-cat" class="rounded-lg border border-stone-300 px-2 py-1 font-normal">
           <option value="tous">{t.tous}</option>
@@ -136,6 +243,14 @@ const marques = [...new Set(cartes.map((c) => c.brand))].sort((a, b) => a.locale
       })}
     </ul>
   </section>
+  {accesSticky && (
+    <MobileStickyPick
+      asin={accesSticky.asin}
+      product={accesSticky.name}
+      placement="accessoires-fr-sticky"
+      eyebrow="Raccourci"
+    />
+  )}
 </Layout>
 <script>
   const cat = document.querySelector<HTMLSelectElement>('#acc-cat');

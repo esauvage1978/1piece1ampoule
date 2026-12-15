@@ -10,6 +10,22 @@ const ukSearch = (_q: string, _label: string) => '';
 const note = `<p class="en-note">Product notes come from the manufacturer's listing. Prices and availability change: check them before buying. As an Amazon Associate I earn from qualifying purchases.</p>`;
 const card = (flag: string, title: string, text: string, q: string) =>
   `<div class="en-card"><p class="en-flag">${flag}</p><h3>${title}</h3><p>${text}</p>${ukSearch(q, title)}</div>`;
+const cardAsin = (flag: string, title: string, text: string, asin: string) =>
+  `<div class="en-card"><p class="en-flag">${flag}</p><h3>${title}</h3><p>${text}</p>${uk(asin, title)}</div>`;
+type QuickRow = { name: string; detail: string; asin?: string; label: string };
+const quickCompareTop = (rows: QuickRow[]) => {
+  const btns = (r: QuickRow) =>
+    r.asin ? uk(r.asin, r.label) : '';
+  return `<h2 id="comparatif-rapide">Quick product picks</h2>
+<table class="en-quick-compare"><thead><tr><th>Product</th><th>For what / specs</th><th>Buy</th></tr></thead><tbody>
+${rows
+  .map(
+    (r, i) =>
+      `<tr><th>${i === 0 ? `<span class="en-our-pick">Our pick</span> ` : ''}${r.name}</th><td>${r.detail}</td><td>${btns(r) || '—'}</td></tr>`,
+  )
+  .join('')}
+</tbody></table>`;
+};
 const faq = (items: [string, string][]) =>
   `<h2>Quick answers</h2>${items.map(([q, a]) => `<p><strong>${q}</strong> ${a}</p>`).join('')}`;
 
@@ -179,7 +195,13 @@ ${faq([['How much does an LED left on all night use?', 'An 8 W LED on for 10 hou
     description: 'Thick twist-lock pins at mains voltage or thin straight pins at 12 V: how to tell them apart, which to pick, heat and beam angle.',
     h1: 'GU10 or GU5.3 (MR16)?',
     lead: 'Your recessed spots have two small pins and you do not know which bulbs to buy? GU10 and GU5.3 (also called MR16) share the same reflector size, about 50 mm, but not the same voltage. Get it wrong and at best the bulb will not fit, at worst it burns out.',
-    body: `<h2>The difference at a glance</h2><ul>
+    body: `${quickCompareTop([
+      { name: 'GU10 LED bulbs, 805 lm, 4000K (multipack)', detail: 'Plenty of light for a kitchen.', asin: 'B0F62SG8Z9', label: 'GU10 LED 805lm 4000K pack' },
+      { name: 'Philips GU10 WarmGlow dimmable (pack of 6)', detail: 'Warm-dimming spots on a wall dimmer.', asin: 'B073FT1QT2', label: 'Philips GU10 WarmGlow' },
+      { name: 'GU5.3 / MR16 LED bulbs, 12 V, 2700K (pack of 6)', detail: 'Low-voltage spots; check the transformer or use an LED 12 V driver.', asin: 'B09534N6WS', label: 'MR16 GU5.3 LED 12V' },
+      { name: 'GU5.3 MR16 12 V, 4000K (pack of 6)', detail: 'Neutral white for kitchen-style low-voltage spots.', asin: 'B08R6V74XD', label: 'DiCUNO GU5.3 4000K' },
+    ])}
+<h2>The difference at a glance</h2><ul>
 <li><strong>GU10:</strong> two <strong>thick pins with a small bulge at the tip</strong>. Push in and twist a quarter turn. Runs directly on <strong>mains voltage</strong> (230 V in the UK and Europe), no transformer.</li>
 <li><strong>GU5.3 / MR16:</strong> two <strong>thin, straight pins</strong> 5.3 mm apart. The bulb pushes straight in. Runs on <strong>12 V</strong> through a transformer hidden in the ceiling.</li></ul>
 <h2>Which is better?</h2>
@@ -192,8 +214,8 @@ ${faq([['How much does an LED left on all night use?', 'An 8 W LED on for 10 hou
 <h2>Beam angle</h2><ul><li><strong>36°:</strong> narrow beam, ideal to highlight a picture or a splashback.</li><li><strong>100–120°:</strong> wide beam for general lighting. That is what you need 90 % of the time.</li></ul>
 <h2>What to buy</h2>
 <p>In GU10, 805 lm packs at 4000K give plenty of light for a kitchen, and dimmable warm-glow bulbs suit a living room. In GU5.3, 2700K and 4000K LEDs from established brands are good value. For complete fittings (holder plus bulb) in a new ceiling, see <a href="/en/articles/choosing-recessed-downlights/">choosing recessed downlights</a>, and for the swap itself <a href="/en/tutorials/replace-halogen-gu10-mr16-with-led/">replacing halogen GU10/MR16 with LED</a>.</p>
-${card('GU10 · 4000K', 'GU10 LED bulbs, 805 lm, 4000K (multipack)', 'Plenty of light for a kitchen.', 'GU10 LED 805lm 4000K pack')}
-${card('GU5.3 · 12 V', 'GU5.3 / MR16 LED bulbs, 12 V', 'Check your transformer, or use an LED 12 V driver.', 'MR16 GU5.3 LED 12V bulbs')}
+${cardAsin('GU10 · 4000K', 'GU10 LED bulbs, 805 lm, 4000K (multipack)', 'Plenty of light for a kitchen.', 'B0F62SG8Z9')}
+${cardAsin('GU5.3 · 12 V', 'GU5.3 / MR16 LED bulbs, 12 V', 'Check your transformer, or use an LED 12 V driver.', 'B08R6V74XD')}
 ${note}
 ${faq([['Can I replace a GU5.3 with a GU10?', 'Yes, by removing the 12 V transformer and changing the lampholder, since GU10 runs directly on mains voltage.'], ['Why do my GU5.3 LED spots flicker?', 'The halogen transformer is not suited to the low draw of LEDs. An LED 12 V driver fixes it.']])}`,
   },
@@ -203,7 +225,13 @@ ${faq([['Can I replace a GU5.3 with a GU10?', 'Yes, by removing the 12 V transfo
     description: 'COB or SMD, 24 V, sizing the power supply (×1.2), why an aluminium profile matters, step-by-step fitting and the common mistakes.',
     h1: 'Installing an LED strip',
     lead: 'A well-fitted LED strip transforms a kitchen (under the cabinets), a living room (behind the TV, in a cove) or a staircase. Badly fitted, it peels off, flickers, shows every dot and runs hot. Here is the full method, from buying to fitting.',
-    body: `<h2>1. Choose the right strip</h2><ul>
+    body: `${quickCompareTop([
+      { name: 'COB LED strip, 24 V, 3000K, CRI 90+', detail: 'Continuous line of light for dry rooms.', asin: 'B09TQZVFY7', label: 'BTF-LIGHTING COB LED strip 24V 3000K CRI 90' },
+      { name: 'COB LED strip IP65, 24 V', detail: 'For bathrooms and covered outdoor spots.', asin: 'B0B9WSBMH4', label: 'COB LED strip IP65 24V' },
+      { name: 'Aluminium V (corner) profile with opal diffuser', detail: 'Heat sink and clean line.', asin: 'B08NWLXPMC', label: 'aluminium LED profile V corner' },
+      { name: '24 V 60 W LED power supply', detail: 'Up to about 4 m of 10 W/m strip.', asin: 'B08P8T8LN1', label: '24V 60W LED driver' },
+    ])}
+<h2>1. Choose the right strip</h2><ul>
 <li><strong>COB rather than SMD:</strong> a COB strip packs the LEDs so tightly the line of light is continuous, with no dots. Best for visible lighting (under cabinets, shelves).</li>
 <li><strong>24 V rather than 12 V:</strong> less voltage drop, so even light over 5 m without re-feeding.</li>
 <li><strong>CRI ≥ 90</strong> for the kitchen.</li>
@@ -228,9 +256,9 @@ ${faq([['Can I replace a GU5.3 with a GU10?', 'Yes, by removing the 12 V transfo
 <li><strong>Strip stuck directly on raw wood:</strong> it peels off within months.</li></ul>
 <h2>What to buy</h2>
 ${card('Indoor', 'COB LED strip, 24 V, 3000K, CRI 90+', 'Continuous line of light for dry rooms.', 'BTF-LIGHTING COB LED strip 24V 3000K CRI 90')}
-${card('Damp areas', 'COB LED strip IP65, 24 V', 'For bathrooms and covered outdoor spots.', 'COB LED strip IP65 24V')}
-${card('Profile', 'Aluminium V (corner) profile with opal diffuser', 'Heat sink and clean line.', 'aluminium LED profile V corner opal diffuser')}
-${card('Power', '24 V 60 W LED power supply', 'Up to about 4 m of 10 W/m strip; choose 100 W dimmable for long runs on a dimmer.', '24V 60W LED driver power supply')}
+${cardAsin('Damp areas', 'COB LED strip IP65, 24 V', 'For bathrooms and covered outdoor spots.', 'B0B9WSBMH4')}
+${cardAsin('Profile', 'Aluminium V (corner) profile with opal diffuser', 'Heat sink and clean line.', 'B08NWLXPMC')}
+${cardAsin('Power', '24 V 60 W LED power supply', 'Up to about 4 m of 10 W/m strip; choose 100 W dimmable for long runs on a dimmer.', 'B08P8T8LN1')}
 ${note}
 ${faq([['Which power supply for 5 m of LED strip?', 'Multiply the power per metre by 5, then by 1.2. For 10 W/m: 60 W minimum.'], ['Is an aluminium profile compulsory?', 'Not compulsory, but strongly recommended: it dissipates heat, hides the dots and protects the strip.']])}`,
   },
