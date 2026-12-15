@@ -7,6 +7,7 @@ import AwinPartner from '../../components/AwinPartner.astro';
 import HouseOfLampsPick from '../../components/HouseOfLampsPick.astro';
 import BrandLinks from '../../components/BrandLinks.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
+import QuickCompare from '../../components/QuickCompare.astro';
 import AmazonButton from '../../components/AmazonButton.astro';
 import MobileStickyPick from '../../components/MobileStickyPick.astro';
 import PageBreadcrumb from '../../components/PageBreadcrumb.astro';
@@ -87,6 +88,14 @@ const piloteMinutes = pilote
 const dates = pageDates(Astro.url.pathname);
 const pillar = articlePillar(a.slug, a.category);
 const breadcrumbTitle = a.h1.length > 52 ? a.short : a.h1;
+const CTA_TOP_SLUGS = new Set(['installer-ruban-led', 'gu10-ou-gu5-3']);
+const ctaTop = CTA_TOP_SLUGS.has(a.slug);
+const ctaTopHeadings = ctaTop
+  ? ((mod.getHeadings?.() ?? []) as { depth: number; slug: string; text: string }[]).filter((h) => h.depth === 2)
+  : [];
+const quickItems = ctaTop
+  ? products.map((p) => ({ asin: p.asin, name: p.name, detail: `${p.specs} — ${p.usage}` }))
+  : [];
 ---
 
 <Layout title={a.title} description={a.description} type="article" schema={faqSchema} byline={false}>
@@ -162,7 +171,7 @@ const breadcrumbTitle = a.h1.length > 52 ? a.short : a.h1;
       <section class="mt-4 flex flex-col gap-3 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-4 shadow-sm sm:flex-row sm:items-center">
         <ProductVisual product={products[0]} />
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-bold uppercase tracking-wide text-amber-700">Produit cité en tête d’article</p>
+          <p class="text-xs font-bold uppercase tracking-wide text-amber-700">{ctaTop ? 'Notre choix' : 'Produit cité en tête d’article'}</p>
           <p class="mt-1 text-sm font-semibold text-stone-900">{products[0].name}</p>
           <p class="mt-1 text-sm text-stone-600">{products[0].specs}</p>
           <div class="mt-3">
@@ -185,8 +194,8 @@ const breadcrumbTitle = a.h1.length > 52 ? a.short : a.h1;
       <span>{minutes} min de lecture</span>
     </div>
     {products[0] && (
-      <a href="#selection" class="mt-6 flex items-center justify-between gap-3 rounded-2xl bg-amber-50 p-4 text-sm ring-1 ring-amber-200 hover:bg-amber-100">
-        <span><strong class="text-amber-800">Pressé ?</strong> Notre sélection de {products.length} produits est en bas de l’article.</span>
+      <a href={ctaTop ? '#comparatif-rapide' : '#selection'} class="mt-6 flex items-center justify-between gap-3 rounded-2xl bg-amber-50 p-4 text-sm ring-1 ring-amber-200 hover:bg-amber-100">
+        <span><strong class="text-amber-800">Pressé ?</strong> Notre sélection de {products.length} produits {ctaTop ? 'est aussi en haut et en bas de l’article' : 'est en bas de l’article'}.</span>
         <span class="font-semibold text-amber-800">Aller à la sélection produits ↓</span>
       </a>
     )}
@@ -195,6 +204,25 @@ const breadcrumbTitle = a.h1.length > 52 ? a.short : a.h1;
         <p class="text-sm font-bold uppercase tracking-wide text-amber-700">En bref</p>
         <p class="mt-1 text-stone-800">{BRIEFS[a.slug]}</p>
       </div>
+    )}
+    {ctaTop && quickItems.length > 0 && (
+      <QuickCompare
+        items={quickItems}
+        title="Comparatif rapide"
+        placement={`article-${a.slug}-top`}
+      />
+    )}
+    {ctaTopHeadings.length > 0 && (
+      <nav id="sommaire" class="mt-6 rounded-2xl border border-stone-200 bg-stone-50 p-4 text-sm" aria-label="Sommaire">
+        <p class="font-semibold text-stone-900">Sommaire</p>
+        <ol class="mt-2 list-decimal space-y-1 pl-5 text-stone-700">
+          {ctaTopHeadings.map((h) => (
+            <li>
+              <a class="font-medium text-amber-800 underline hover:text-amber-900" href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
     )}
     {a.slug === 'ampoule-led-qui-clignote' && products.length > 0 && (
       <section class="mt-6 rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-50 to-white p-5 shadow-sm ring-1 ring-amber-200">

@@ -7,6 +7,8 @@ type Props = {
   label?: string;
   placement?: string;
   storageKey?: string;
+  eyebrow?: string;
+  closeLabel?: string;
 };
 
 const {
@@ -15,6 +17,8 @@ const {
   label = 'Voir le prix sur Amazon',
   placement = 'mobile-sticky',
   storageKey = 'mobile_pick_dismiss',
+  eyebrow = 'Notre choix',
+  closeLabel = 'Masquer cette suggestion',
 } = Astro.props;
 ---
 
@@ -26,7 +30,7 @@ const {
 >
   <div class="mx-auto flex max-w-lg items-center gap-2">
     <div class="min-w-0 flex-1">
-      <p class="text-[10px] font-bold uppercase tracking-wide text-amber-700">Notre choix</p>
+      <p class="text-[10px] font-bold uppercase tracking-wide text-amber-700">{eyebrow}</p>
       <p class="truncate text-sm font-semibold text-stone-900">{product}</p>
     </div>
     <AmazonButton asin={asin} product={product} label={label} placement={placement} class="min-h-11 shrink-0 px-3 text-xs sm:text-sm" />
@@ -34,7 +38,7 @@ const {
       type="button"
       id="mobile-sticky-pick-close"
       class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-stone-200 text-stone-500 hover:bg-stone-50"
-      aria-label="Masquer cette suggestion"
+      aria-label={closeLabel}
     >
       <span aria-hidden="true">×</span>
     </button>

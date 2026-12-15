@@ -1,0 +1,100 @@
+---
+import AmazonButton from './AmazonButton.astro';
+
+export type QuickCompareItem = {
+  asin: string;
+  name: string;
+  detail: string;
+};
+
+type Labels = {
+  ourPick?: string;
+  product?: string;
+  forWhat?: string;
+  buy?: string;
+  buyButton?: string;
+};
+
+type Props = {
+  items: QuickCompareItem[];
+  title?: string;
+  placement?: string;
+  sectionId?: string;
+  labels?: Labels;
+};
+
+const {
+  items,
+  title = 'Comparatif rapide',
+  placement = 'quick-compare',
+  sectionId = 'comparatif-rapide',
+  labels = {},
+} = Astro.props;
+
+const L = {
+  ourPick: labels.ourPick ?? 'Notre choix',
+  product: labels.product ?? 'Produit',
+  forWhat: labels.forWhat ?? 'Pour quoi / caractéristiques',
+  buy: labels.buy ?? 'Achat',
+  buyButton: labels.buyButton ?? 'Voir sur Amazon',
+};
+---
+
+{items.length > 0 && (
+  <section class="mt-6 scroll-mt-24" id={sectionId}>
+    <h2 class="text-xl font-bold text-stone-900 sm:text-2xl">{title}</h2>
+
+    <div class="mt-4 space-y-3 sm:hidden">
+      {items.map((p, i) => (
+        <article class:list={['rounded-2xl border bg-white p-4 shadow-sm', i === 0 ? 'border-amber-300 ring-1 ring-amber-200' : 'border-stone-200']}>
+          {i === 0 && (
+            <p class="text-[10px] font-bold uppercase tracking-wide text-amber-700">{L.ourPick}</p>
+          )}
+          <p class="mt-1 text-sm font-semibold text-stone-900">{p.name}</p>
+          <p class="mt-1 text-sm text-stone-600">{p.detail}</p>
+          <div class="mt-3">
+            <AmazonButton
+              asin={p.asin}
+              product={p.name}
+              label={L.buyButton}
+              placement={`${placement}-row`}
+              class="min-h-11 w-full"
+            />
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <figure class="mt-4 hidden overflow-x-auto rounded-2xl border border-stone-200 bg-white shadow-sm sm:block">
+      <table class="w-full min-w-0 table-fixed text-left text-sm">
+        <thead class="bg-amber-50 text-stone-700">
+          <tr>
+            <th class="w-[28%] p-3">{L.product}</th>
+            <th class="p-3">{L.forWhat}</th>
+            <th class="w-[11rem] p-3">{L.buy}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((p, i) => (
+            <tr class:list={['border-t border-stone-100 align-top', i === 0 && 'bg-amber-50/40']}>
+              <th class="p-3 text-left font-semibold text-stone-900">
+                {i === 0 && <span class="mb-1 block text-[10px] font-bold uppercase tracking-wide text-amber-700">{L.ourPick}</span>}
+                {p.name}
+              </th>
+              <td class="p-3 text-stone-600">{p.detail}</td>
+              <td class="p-3">
+                <AmazonButton
+                  asin={p.asin}
+                  product={p.name}
+                  label={L.buyButton}
+                  placement={`${placement}-row`}
+                  class="min-h-11 w-full whitespace-nowrap px-2 text-xs"
+                />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </figure>
+  </section>
+)}
