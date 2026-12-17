@@ -7,7 +7,8 @@
   if (!el || !textes) return;
   var T = JSON.parse(textes.textContent);
   var lang = el.getAttribute('data-lang') || 'fr';
-  var paysPage = el.getAttribute('data-pays') || 'FR';
+  var paysDuChemin = (function () { var g = (location.pathname.match(/^\/(uk|ca|us|en|de|it|es|nl)(\/|$)/) || [])[1]; return { uk: 'UK', ca: 'CA', us: 'US', en: 'US', de: 'DE', it: 'IT', es: 'ES', nl: 'NL' }[g] || ''; })();
+  var paysPage = paysDuChemin || el.getAttribute('data-pays') || 'FR';
   var SEUIL_RATIO_BAISSES = 0.1;
   var TERMES_THEME = /* THEME_REGISTRE */['ampoule', 'led', 'luminaire', 'lampe', 'e27', 'e14', 'gu10', 'b22', 'spot', 'applique', 'suspension', 'ruban', 'bulb', 'leuchtmittel', 'lampe']/* THEME_REGISTRE */;
 
