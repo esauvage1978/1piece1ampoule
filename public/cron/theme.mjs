@@ -8,3 +8,15 @@ export function concerneLeSite(nom) {
   const s = String(nom || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
   return TERMES.some((mot) => s.includes(mot));
 }
+
+/** Produits hors thÃ¨me malgrÃ© un mot-clÃ© (chaussures, outillage, mobilier, vÃ©loâ€¦). */
+const EXCLUS = [
+  'mocassin', 'chaussure', 'sneaker', 'compresseur', 'tige de selle', 'porte-velo', 'porte velo',
+  'sapin de noel', 'etagere', 'table de chevet', 'armoire', 'miroir', 'parasol', 'scie ',
+  'microscop', 'manette', 'chauffage', 'powerbank',
+];
+
+export function horsTheme(nom) {
+  const s = String(nom || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  return EXCLUS.some((mot) => s.includes(mot));
+}

@@ -7,6 +7,9 @@
   if (!el || !textes) return;
   var T = JSON.parse(textes.textContent);
   var lang = el.getAttribute('data-lang') || 'fr';
+  var paysPage = el.getAttribute('data-pays') || 'FR';
+  var SEUIL_RATIO_BAISSES = 0.1;
+  var TERMES_THEME = /* THEME_REGISTRE */['ampoule', 'led', 'luminaire', 'lampe', 'e27', 'e14', 'gu10', 'b22', 'spot', 'applique', 'suspension', 'ruban', 'bulb', 'leuchtmittel', 'lampe']/* THEME_REGISTRE */;
 
   function aujourdhui() {
     return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -16,11 +19,89 @@
     var j = (Date.parse(auj + 'T00:00:00Z') - Date.parse(iso + 'T00:00:00Z')) / 86400000;
     return j >= 0 && j <= 2;
   }
-  function visible(p) {
-    if (p.langue && p.langue !== lang) return false;
-    if (p.marche === 'de') return lang === 'de';
-    if (p.marche === 'us') return lang === 'en';
-    return p.marche === 'eu';
+  function normaliserTheme(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  var EXCLUS_THEME = ['mocassin', 'chaussure', 'sneaker', 'compresseur', 'tige de selle', 'porte-velo', 'porte velo', 'sapin de noel', 'etagere', 'table de chevet', 'armoire', 'miroir', 'parasol', 'scie ', 'microscop', 'manette', 'chauffage', 'powerbank'];
+  function horsTheme(nom) {
+    var s = normaliserTheme(nom);
+    return EXCLUS_THEME.some(function (mot) { return s.indexOf(mot) !== -1; });
+  }
+  function concerneLeSite(nom) {
+    var s = normaliserTheme(nom);
+    return TERMES_THEME.some(function (mot) { return s.indexOf(mot) !== -1; });
+  }
+  function destinationHref(href) {
+    try {
+      var u = new URL(href);
+      if (u.hostname === 'www.awin1.com' || u.hostname.endsWith('.awin1.com') || u.hostname.endsWith('.awin.com')) {
+        return u.searchParams.get('ued') || '';
+      }
+      return href;
+    } catch (e) {
+      return '';
+    }
+  }
+  function paysDepuisProgramme(nom) {
+    var s = String(nom || '').trim();
+    if (!s) return '';
+    if (/\bcanada\b/i.test(s)) return 'CA';
+    if (/\(US\)/i.test(s) || /\bUSA\b/.test(s)) return 'US';
+    var codes = s.match(/\b(FR|DE|IT|ES|NL|BE|AT|CH|UK|US)\b/gi);
+    if (codes && codes.length) return codes[codes.length - 1].toUpperCase();
+    return '';
+  }
+  function paysDepuisDomaine(url) {
+    var host = '';
+    try {
+      host = new URL(String(url)).hostname.toLowerCase().replace(/^www\./, '');
+    } catch (e) {
+      return '';
+    }
+    if (!host) return '';
+    if (host.endsWith('.co.uk') || host === 'co.uk') return 'UK';
+    var sub = host.split('.')[0];
+    if (sub === 'us') return 'US';
+    if (sub === 'uk') return 'UK';
+    if (sub === 'fr') return 'FR';
+    if (sub === 'de') return 'DE';
+    if (sub === 'it') return 'IT';
+    if (sub === 'es') return 'ES';
+    if (sub === 'nl') return 'NL';
+    var tld = host.split('.').pop();
+    var parTld = { fr: 'FR', de: 'DE', it: 'IT', es: 'ES', nl: 'NL', be: 'BE', at: 'AT', ch: 'CH', ca: 'CA', uk: 'UK' };
+    return parTld[tld] || '';
+  }
+  function boutiqueEuGenerique(nomProgramme, href) {
+    if (/\bEU\b/.test(String(nomProgramme || ''))) return true;
+    var dest = destinationHref(href) || href;
+    try {
+      var host = new URL(String(dest)).hostname.toLowerCase().replace(/^www\./, '');
+      if (host.indexOf('eu.') === 0 || host.split('.')[0] === 'eu') return true;
+    } catch (e) { /* ignore */ }
+    return false;
+  }
+  function paysOffre(p, nomProgramme) {
+    var dest = destinationHref(p.href) || '';
+    return paysDepuisProgramme(nomProgramme) || paysDepuisProgramme(p.marque) || paysDepuisDomaine(dest) || '';
+  }
+  function offrePourPays(p, nomProgramme) {
+    var pays = paysOffre(p, nomProgramme);
+    if (pays === 'BE' || pays === 'AT' || pays === 'CH') return false;
+    if (pays) return pays === paysPage;
+    if (paysPage !== 'FR' && paysPage !== 'DE' && paysPage !== 'IT' && paysPage !== 'ES' && paysPage !== 'NL') return false;
+    var langParPays = { FR: 'fr', DE: 'de', IT: 'it', ES: 'es', NL: 'nl' };
+    if (p.devise !== 'EUR') return false;
+    if ((p.langue || '') !== langParPays[paysPage]) return false;
+    return boutiqueEuGenerique(nomProgramme, p.href);
+  }
+  function produitRetenu(p, data) {
+    if (typeof p.ratio !== 'number' || p.ratio < SEUIL_RATIO_BAISSES) return false;
+    if (!concerneLeSite(p.nom) && !concerneLeSite(p.marque)) return false;
+    if (horsTheme(p.nom)) return false;
+    var meta = (data.partenaires || []).filter(function (x) { return x.mid === p.mid; })[0];
+    var nomProg = meta ? meta.nom : '';
+    return offrePourPays(p, nomProg) && hrefOk(p.href);
   }
   function imageOk(url) {
     try {
@@ -222,11 +303,8 @@
     .then(function (res) { if (!res.ok) throw new Error('http'); return res.json(); })
     .then(function (data) {
       if (!data || data.version !== 1 || data.amazonExclu !== true) return;
-      var produits = (data.produits || []).filter(function (p) { return frais(p.releve, auj) && visible(p) && hrefOk(p.href); });
-      if ((data.genereLe || '') === (el.getAttribute('data-genere') || '') && el.getAttribute('data-genere')) {
-        majFlux(data);
-        return;
-      }
+      if (!frais(data.genereLe, auj)) return;
+      var produits = (data.produits || []).filter(function (p) { return frais(p.releve, auj) && produitRetenu(p, data); });
       rendre(data, produits);
       if (data.genereLe) el.setAttribute('data-genere', data.genereLe);
     })
