@@ -10,6 +10,7 @@ import {
   imageFiable,
   produitsVisibles,
 } from '../../../public/cron/regles.mjs';
+import { paysDeGeo } from '../../../public/cron/baisses-filtres.mjs';
 import { TEXTES, langueDe, urlsDe } from './meta.mjs';
 
 appliquerPartenaires(registrePartenaires.prix, registrePartenaires.affid);
@@ -21,7 +22,8 @@ const T = textes[lang] || TEXTES.fr;
 const urls = urlsDe(geo);
 const explication = /comment-nous-mesurons|how-we-measure|wie-wir-messen|come-misuriamo|como-medimos|hoe-we-meten/.test(path);
 const genereLe = publication.genereLe || '';
-const visibles = produitsVisibles(publication, lang, dateParis());
+const pays = paysDeGeo(geo);
+const visibles = produitsVisibles(publication, pays, dateParis());
 const cartes = [...visibles].sort((a, b) => b.ratio - a.ratio || b.ecart - a.ecart || a.nom.localeCompare(b.nom, lang));
 const marques = [...new Set(cartes.map((p) => p.marque))].sort((a, b) => a.localeCompare(b, lang));
 
@@ -67,7 +69,7 @@ const chapo = explication ? T.chapoExplication : T.chapo;
   </header>
 
   {!explication && (
-    <section id="liste-baisses" data-lang={lang} data-genere={genereLe}>
+    <section id="liste-baisses" data-lang={lang} data-pays={pays} data-genere={genereLe}>
       <p>{T.tri}</p>
       {noteMarche && <p>{noteMarche}</p>}
       {cartes.length > 0 && (

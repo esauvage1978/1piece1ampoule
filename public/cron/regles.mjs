@@ -4,7 +4,8 @@
  * Amazon est refusé (prix, URL, nom de marchand). Aucun prix conseillé seul.
  * Aucune lecture du HTML des boutiques.
  */
-import { concerneLeSite } from './theme.mjs';
+import { offrePourPagePays, passeSeuilBaisses } from './baisses-filtres.mjs';
+import { concerneLeSite, horsTheme } from './theme.mjs';
 
 export let AWIN_AFFID = '3131609';
 export const SEUIL_RATIO = 0.05;
@@ -542,9 +543,16 @@ export function selectionner(historique, aujourdhui) {
   });
 }
 
-export function produitsVisibles(publication, lang, aujourdhui) {
+export function produitsVisibles(publication, paysPage, aujourdhui) {
   if (!publication || publication.amazonExclu !== true || publication.version !== 1) return [];
-  return (publication.produits || []).filter((p) => frais(p.releve, aujourdhui) && visibleLang(p, lang) && langueDeLaPage(p, lang) && (concerneLeSite(p.nom) || concerneLeSite(p.marque)) && hrefFiable(p.href));
+  const noms = new Map((publication.partenaires || []).map((x) => [String(x.mid), x.nom || '']));
+  return (publication.produits || []).filter((p) => {
+    if (!frais(p.releve, aujourdhui) || !hrefFiable(p.href)) return false;
+    if (!concerneLeSite(p.nom) && !concerneLeSite(p.marque)) return false;
+    if (horsTheme(p.nom)) return false;
+    if (!passeSeuilBaisses(p)) return false;
+    return offrePourPagePays(p, paysPage, noms.get(String(p.mid)) || '');
+  });
 }
 
 export function formaterDate(iso, lang) {
