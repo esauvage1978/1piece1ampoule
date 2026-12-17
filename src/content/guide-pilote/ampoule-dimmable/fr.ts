@@ -9,9 +9,9 @@ export const DIMMABLE_FR: PiloteGuide = {
     { label: 'Ampoule dimmable ou non' },
   ],
   kicker: 'Comparer · ampoules et variateurs',
-  h1: 'Ampoule dimmable ou non dimmable : laquelle choisir ?',
+  h1: 'Non dimmable : définition, et comment choisir une ampoule dimmable ou non',
   lede:
-    "Définition : « dimmable » veut dire que l’ampoule accepte un variateur ; « non dimmable », qu’elle ne le supporte pas. Si votre interrupteur est un simple marche/arrêt, une ampoule non dimmable suffit. S’il s’agit d’un variateur, il faut une ampoule dimmable et un variateur compatible LED. Voici comment le vérifier en deux minutes, les erreurs qui font clignoter les LED et les trois références que nous conseillons.",
+    "« Non dimmable » veut dire qu’une ampoule ne peut pas être utilisée avec un variateur : son driver ne gère pas le courant découpé par le variateur. « Dimmable », c’est l’inverse : l’ampoule accepte un variateur. Si votre interrupteur est un simple marche/arrêt, une non dimmable suffit. S’il s’agit d’un variateur, il faut une ampoule dimmable et un variateur compatible LED. Voici comment le vérifier en deux minutes, les erreurs qui font clignoter les LED et les trois références que nous conseillons.",
   authorRole: 'Rédacteur spécialisé en éclairage LED et en installation électrique domestique',
   illustration: {
     ...ILLUSTRATION,
@@ -109,6 +109,16 @@ export const DIMMABLE_FR: PiloteGuide = {
     'Le tableau reprend les trois références avec le dernier prix relevé sur Amazon.fr. Les prix changent souvent : le prix affiché sur la fiche au moment de la commande fait foi.',
   faqTitle: 'FAQ, questions fréquentes',
   faq: [
+    {
+      q: 'Que veut dire non dimmable ?',
+      aHtml:
+        'Une ampoule non dimmable ne peut pas être utilisée avec un variateur : son driver ne sait pas lire le courant découpé par le variateur. Sur un variateur, elle peut clignoter, grésiller, s’éteindre d’un coup ou vieillir plus vite. Sur un interrupteur marche/arrêt, elle fonctionne normalement.',
+    },
+    {
+      q: 'Que veut dire dimmable pour une ampoule ?',
+      aHtml:
+        'Une ampoule dimmable possède un driver capable de suivre un variateur et de baisser la lumière en douceur.',
+    },
     {
       q: 'Peut-on mettre une ampoule dimmable sans variateur ?',
       aHtml: 'Oui. Sur un interrupteur classique, une ampoule dimmable fonctionne normalement, toujours à pleine puissance. Elle peut coûter un peu plus cher : elle n’a d’intérêt que si vous prévoyez un variateur.',

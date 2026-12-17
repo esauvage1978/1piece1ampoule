@@ -140,7 +140,7 @@ export const MODIFIED_BY_PATH = {
   // 19/10/2026 : remplacement de 14 produits Amazon devenus indisponibles
   '/': '2026-10-19',
   '/articles/ampoule-connectee-wifi-ou-zigbee/': '2026-12-05',
-  '/articles/ampoule-dimmable-ou-non/': '2026-12-02',
+  '/articles/ampoule-dimmable-ou-non/': '2026-12-17',
   '/articles/ampoule-led-gresille-bourdonne/': '2026-10-19',
   '/articles/ampoule-led-qui-clignote/': '2026-10-19',
   '/articles/eclairage-terrasse/': '2026-10-19',

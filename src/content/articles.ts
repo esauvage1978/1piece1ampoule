@@ -47,8 +47,8 @@ export const ARTICLES: Article[] = [
       { q: 'Peut-on mettre une LED dans un luminaire fermé ?', a: 'Oui, si l’ampoule est indiquée compatible luminaire fermé et pas surdimensionnée.' },
     ] },
   { slug: 'ampoule-dimmable-ou-non', short: 'Dimmable ou non dimmable', category: 'Comparer',
-    title: 'Ampoule dimmable ou non dimmable : laquelle choisir ?', h1: 'Ampoule dimmable ou non dimmable : laquelle choisir ?',
-    description: 'Non dimmable = pas de variateur. Comment savoir si une ampoule est dimmable, charge minimale du variateur, coupure de phase, WarmGlow et 3 produits avec prix relevé.',
+    title: 'Non dimmable : définition, et ampoule dimmable ou non ?', h1: 'Non dimmable : définition, et comment choisir une ampoule dimmable ou non',
+    description: 'Non dimmable : l’ampoule ne supporte pas un variateur (clignote ou grésille). Dimmable : elle accepte la variation. Comment les reconnaître et laquelle choisir.',
     asins: ['B09F9MZ4PH', 'B073FT1QT2', 'B07MRBVNWM'], related: ['ampoule-led-qui-clignote', 'ampoule-connectee-wifi-ou-zigbee'],
     faq: [
       { q: 'Peut-on mettre une ampoule dimmable sans variateur ?', a: 'Oui, elle fonctionne normalement sur un interrupteur classique, toujours à 100 %.' },
