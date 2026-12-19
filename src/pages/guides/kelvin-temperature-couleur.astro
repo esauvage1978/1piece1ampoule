@@ -4,11 +4,39 @@ import ExtraAwinPartner from '../../components/ExtraAwinPartner.astro';
 import RelatedComparatifs from '../../components/RelatedComparatifs.astro';
 import Layout from '../../layouts/Layout.astro';
 import ProductCard from '../../components/ProductCard.astro';
+
+const kelvinFaq = [
+  {
+    q: 'Qu’est-ce que 2700 kelvin pour une ampoule ?',
+    a: '2700 K est une température de couleur blanc chaud, proche d’une ampoule à incandescence. On la choisit au salon, en chambre ou à table : les visages et le bois paraissent plus chaleureux. Ce n’est pas une mesure de puissance : à lumens égaux, une 2700 K n’éclaire pas plus qu’une 4000 K.',
+  },
+  {
+    q: '3000 kelvin ou 2700 K : quelle différence ?',
+    a: 'Les deux sont « blanc chaud », mais 3000 K tire un peu plus vers le neutre : moins de jaune, un rendu souvent jugé plus propre en salle de bain ou cuisine conviviale. 2700 K reste plus cocooning ; 3000 K est un bon compromis quand on veut de la clarté sans passer au blanc neutre 4000 K.',
+  },
+  {
+    q: 'Que signifie 2700 K sur une ampoule LED ?',
+    a: 'Sur l’emballage, 2700 K (parfois noté 827 dans les codes constructeur) indique que la lumière est blanc chaud. C’est le repère le plus courant pour remplacer une incandescence au salon. Vérifiez aussi l’IRC (Ra) : une 2700 K à IRC 90 rend les couleurs plus naturelles qu’une 2700 K à IRC 80 seulement.',
+  },
+  {
+    q: 'C’est quoi 4000 kelvin en éclairage ?',
+    a: '4000 K est un blanc neutre, sans dominante jaune ni bleue marquée. Il convient au plan de travail de cuisine, au bureau, au miroir de salle de bain ou au garage : on y voit les détails et les aliments correctement. En pièce de vie le soir, une pièce entièrement en 4000 K peut paraître « bureau » ; on la réserve souvent aux zones de tâche.',
+  },
+];
+const kelvinFaqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: kelvinFaq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
 ---
 
 <Layout type="article"
-  title="2700 kelvin : blanc chaud, et la différence avec 3000 K et 4000 K"
-  description="2700 K est un blanc chaud, proche d’une ancienne ampoule à incandescence, pour le séjour, la chambre et la table. 3000 K, 4000 K et 6500 K changent la teinte, pas les lumens."
+  title="2700 kelvin : blanc chaud, 3000 K et 4000 K en LED"
+  description="2700 K (blanc chaud), 3000 K, 4000 K ou 6500 K : signification des kelvins, tableau pièce par pièce et quelle température de couleur choisir en LED."
 >
   <section class="mt-10">
     <div class="rounded-3xl border border-stone-200 bg-white shadow-sm p-8">
@@ -19,9 +47,34 @@ import ProductCard from '../../components/ProductCard.astro';
       </p>
     </div>
 
+    <nav class="mt-6 rounded-2xl border border-stone-200 bg-stone-50 p-4 text-sm" aria-label="Sommaire">
+      <p class="font-semibold text-stone-900">Sommaire</p>
+      <ol class="mt-2 list-decimal space-y-1 pl-5 text-stone-700">
+        <li><a class="hover:text-amber-700" href="#teintes-en-bref">Les teintes en bref (2700 à 6500 K)</a></li>
+        <li><a class="hover:text-amber-700" href="#comprendre-kelvin">Comprendre les kelvins</a></li>
+        <li><a class="hover:text-amber-700" href="#selection-produits">Sélections produits</a></li>
+        <li><a class="hover:text-amber-700" href="#piece-par-piece">Teinte pièce par pièce</a></li>
+        <li><a class="hover:text-amber-700" href="#erreurs-frequentes">Erreurs fréquentes</a></li>
+        <li><a class="hover:text-amber-700" href="#faq-kelvin">Questions fréquentes</a></li>
+      </ol>
+    </nav>
+
     <ToolTeaser />
 
-    <div class="mt-8 grid gap-4 md:grid-cols-3">
+    <figure class="mt-8 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+      <img
+        src="/images/illustrations/couleur-peinture-temperature-720.webp"
+        alt="Comparaison visuelle de murs sous ampoules 2700 K, 3000 K et 4000 K : effet sur la couleur de la peinture"
+        width="720"
+        height="542"
+        loading="lazy"
+        decoding="async"
+        class="mx-auto h-auto w-full max-w-3xl object-contain"
+      />
+      <figcaption class="border-t border-stone-100 px-4 py-3 text-xs text-stone-500">La même peinture change d’aspect selon la température de couleur de l’ampoule : testez toujours la teinte sous votre éclairage réel.</figcaption>
+    </figure>
+
+    <div id="teintes-en-bref" class="mt-8 grid gap-4 md:grid-cols-3">
       <article class="rounded-2xl border border-stone-200 bg-white shadow-sm p-6">
         <h2 class="text-lg font-bold">2700–3000 K</h2>
         <p class="mt-2 text-sm text-stone-600">Blanc chaud. Salon, chambre, zones détente.</p>
@@ -36,7 +89,35 @@ import ProductCard from '../../components/ProductCard.astro';
       </article>
     </div>
 
-    <section class="mt-10">
+    <section id="comprendre-kelvin" class="mt-10 rounded-2xl border border-stone-200 bg-white shadow-sm p-6 text-sm text-stone-700 space-y-4">
+      <h2 class="text-xl font-bold text-stone-900">Comprendre les kelvins sans se tromper</h2>
+      <p>
+        Le kelvin (K) décrit la <strong>température de couleur</strong> de la lumière, pas sa chaleur physique ni sa puissance. Plus le chiffre est bas, plus la lumière est chaude (jaune) ; plus il est élevé, plus elle tire vers le froid (bleu). Une ampoule « 2700 kelvin » affichera donc un blanc chaud, tandis qu’une « 4000 kelvin » sera neutre, adaptée aux tâches précises.
+      </p>
+      <p>
+        <strong>2700 K</strong> reste la référence du confort à la maison : elle imite l’incandescence et adoucit les contrastes le soir. <strong>3000 K</strong> garde un blanc chaud mais un peu plus « propre » : utile en salle de bain plafonnier ou en cuisine au-dessus de la table. <strong>4000 K</strong> sert aux zones où l’on travaille ou où l’on se regarde (miroir, plan de travail, bureau). <strong>6500 K</strong> évoque la lumière du jour bleutée : réservée aux garages, buanderies ou ateliers ; en séjour, elle fatigue vite et rend la peau pâle.
+      </p>
+      <p>
+        Combien de lumens faut-il ? Les kelvins n’y changent rien : une cuisine à 4000 K et un salon à 2700 K peuvent recevoir le même flux (par exemple 806 lm par point lumineux). Pour dimensionner, utilisez notre guide <a class="font-semibold text-amber-700 hover:text-amber-800" href="/guides/lumens-vs-watts/">lumens vs watts</a>. Ensuite, croisez avec l’<a class="font-semibold text-amber-700 hover:text-amber-800" href="/guides/irc-indice-rendu-couleur/">IRC</a> : à teinte égale, une ampoule IRC 90 rend les couleurs plus vivantes qu’une IRC 80.
+      </p>
+      <figure class="not-prose overflow-hidden rounded-xl border border-stone-200">
+        <img
+          src="/images/illustrations/irc-metamerisme-720.webp"
+          alt="Indice de rendu des couleurs (IRC) et métamérisme : pourquoi une peinture paraît différente selon l’ampoule 2700 K ou 4000 K"
+          width="720"
+          height="542"
+          loading="lazy"
+          decoding="async"
+          class="mx-auto h-auto w-full object-contain"
+        />
+        <figcaption class="border-t border-stone-100 px-4 py-2 text-xs text-stone-500">Kelvin et IRC se complètent : une bonne teinte avec un IRC faible peut encore rendre les murs ternes.</figcaption>
+      </figure>
+      <p>
+        La chaleur dégagée par l’ampoule, elle, influence surtout la <strong>durée de vie</strong> des LED : un luminaire fermé avec une ampoule surdimensionnée chauffe le driver. Si vos ampoules sont chaudes au toucher, voyez notre article <a class="font-semibold text-amber-700 hover:text-amber-800" href="/articles/ampoule-led-chauffe-duree-de-vie/">ampoule LED qui chauffe et durée de vie</a>.
+      </p>
+    </section>
+
+    <section id="selection-produits" class="mt-10">
       <h2 class="text-xl font-bold">Sélections produits (Amazon partenaire)</h2>
       <p class="mt-1 text-sm text-stone-600">Sur une ampoule connectée Hue ou Tapo, le blanc réglable s’appelle souvent <strong>CCT</strong> (température de couleur réglable) : vous choisissez la teinte dans l’application, de 2700 K à 6500 K selon les modèles.</p>
       <div class="mt-6 grid gap-4 md:grid-cols-2">
@@ -59,7 +140,7 @@ import ProductCard from '../../components/ProductCard.astro';
       </p>
     </section>
   </section>
-  <section class="mt-10 rounded-2xl border border-stone-200 bg-white shadow-sm p-6 text-sm text-stone-700 space-y-3">
+  <section id="piece-par-piece" class="mt-10 rounded-2xl border border-stone-200 bg-white shadow-sm p-6 text-sm text-stone-700 space-y-3">
     <h2 class="text-lg font-bold text-stone-900">2700K ou 4000K : quelle teinte pour quelle pièce ?</h2>
     <div class="rounded-xl bg-amber-50/80 p-4 text-sm space-y-2 ring-1 ring-amber-100">
       <p><strong>Salon :</strong> 2700 K pour le canapé, 4000 K seulement sur une lampe de lecture si vous lisez souvent.</p>
@@ -88,7 +169,27 @@ import ProductCard from '../../components/ProductCard.astro';
     </ul>
     <p>Les ampoules connectées à blanc réglable (de 2200K à 6500K selon les modèles) conviennent aux pièces polyvalentes : voir <a class="font-semibold text-amber-700 hover:text-amber-800" href="/articles/ampoule-connectee-wifi-ou-zigbee/">Wi-Fi ou Zigbee</a>.</p>
   </section>
+
+  <section id="erreurs-frequentes" class="mt-10 rounded-2xl border border-amber-200 bg-amber-50/60 p-6 text-sm text-stone-800">
+    <h2 class="text-lg font-bold text-stone-900">Erreurs fréquentes avec les kelvins</h2>
+    <ul class="mt-3 list-disc space-y-2 pl-5">
+      <li><strong>Mélanger deux teintes dans la même zone visible</strong> (plafonnier 4000 K et lampadaire 2700 K côte à côte) : le mur paraît tacheté et l’œil ne s’habitue pas.</li>
+      <li><strong>Prendre 6500 K dans une chambre</strong> pour « voir plus clair » : à flux égal, on n’ajoute pas de lumens, seulement du bleu ; le sommeil en pâtit.</li>
+      <li><strong>Oublier l’IRC</strong> en poussant vers le froid : une 4000 K bon marché peut rendre les bois grisâtres ; parfois une 3000 K à IRC 90 est plus lumineuse visuellement.</li>
+      <li><strong>Racheter tous les plafonniers</strong> alors qu’une ampoule CCT réglable ou un variateur de scène suffit dans une pièce polyvalente.</li>
+    </ul>
+  </section>
+
+  <section id="faq-kelvin" class="mt-10 rounded-2xl border border-stone-200 bg-white shadow-sm p-6">
+    <h2 class="text-lg font-bold text-stone-900">Questions fréquentes sur les kelvins</h2>
+    {kelvinFaq.map((f) => (
+      <div>
+        <h3 class="mt-4 font-semibold text-stone-900">{f.q}</h3>
+        <p class="mt-1 text-sm text-stone-600">{f.a}</p>
+      </div>
+    ))}
+  </section>
+  <script type="application/ld+json" set:html={kelvinFaqSchema} />
   <ExtraAwinPartner />
   <RelatedComparatifs />
 </Layout>
-

@@ -1,5 +1,7 @@
 « Une LED, ça ne chauffe pas » : en réalité si, mais beaucoup moins qu’une halogène. Et la chaleur est justement **l’ennemi n°1 de la durée de vie** des LED. Comprendre ça t’évite de racheter des ampoules tous les ans.
 
+<figure class="en-fig"><img src="/images/illustrations/ampoule-dimmable-variateur-720.webp" alt="Ampoule LED et dissipation de chaleur : variateur compatible, culot et luminaire ouvert ou fermé influencent la durée de vie" width="720" height="542" loading="lazy" decoding="async" /><figcaption class="en-note">Une LED mal ventilée ou surdimensionnée dans un luminaire fermé chauffe le driver, qui fixe la durée de vie réelle.</figcaption></figure>
+
 ## Une LED chauffe-t-elle normalement ?
 
 Oui. Environ 60 à 70 % de l’énergie d’une ampoule LED part encore en chaleur. Mais comme elle consomme 6 à 10 fois moins qu’une incandescente, la chaleur totale est faible. Le culot et la base peuvent être **tièdes à chauds (50–70 °C)** après une heure : c’est normal. Une ampoule **brûlante au point de ne pas pouvoir la toucher une seconde**, ou qui sent le plastique chaud, ne l’est pas.

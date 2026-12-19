@@ -505,8 +505,8 @@ export const TUTORIELS: Tutoriel[] = [
   },
 {
     slug: 'programmer-guirlande-lumineuse-exterieure',
-    title: 'Programmer une guirlande lumineuse extérieure : prise connectée, minuterie ou crépusculaire',
-    description: 'Allumer sa guirlande de Noël extérieure au coucher du soleil et l’éteindre seule : minuterie, interrupteur crépusculaire ou prise connectée, branchement IP44, rallonge adaptée, heures de coucher du soleil par ville et calcul de consommation.',
+    title: 'Programmer et régler une guirlande lumineuse extérieure',
+    description: 'Comment programmer et régler le timer d’une guirlande extérieure : minuterie, prise connectée IP44 ou crépusculaire, horaires et branchement étanche.',
     h1: 'Programmer une guirlande lumineuse extérieure (minuterie, crépusculaire ou prise connectée)',
     card: 'Trois façons d’automatiser une guirlande de façade ou de balcon, le branchement étanche, la bonne rallonge et le réglage qui suit le coucher du soleil, de Strasbourg à Brest.',
     intro: 'Réponse courte : pour une guirlande extérieure, le plus simple est une <strong>minuterie ou une prise connectée prévue pour l’extérieur (IP44 au minimum)</strong>, branchée sur une prise protégée par un <strong>différentiel 30 mA</strong>, avec une <strong>rallonge en caoutchouc H05RN-F ou H07RN-F</strong>. Règle l’allumage <strong>au coucher du soleil plutôt qu’à heure fixe</strong> : fin décembre, le soleil se couche vers 16 h 35 à Strasbourg et vers 17 h 25 à Brest. Une extinction vers 23 h suffit pour profiter des illuminations sans les laisser tourner toute la nuit.',
@@ -542,6 +542,8 @@ export const TUTORIELS: Tutoriel[] = [
       'Brancher une prise connectée d’intérieur dehors, même sous un auvent : sans indice IP, la condensation de l’hiver suffit à l’abîmer.',
     ],
     troubleshooting: [
+      { q: 'Comment régler le timer 6 h / 18 h d’une guirlande lumineuse ?', a: 'Sur les transformateurs avec cycle intégré, maintiens le bouton enfoncé jusqu’à ce que le voyant reste fixe (souvent vert) : tu valides le mode 6 h allumée / 18 h éteinte. Le cycle redémarre à l’heure où tu viens d’activer ce mode. Désactive cette minuterie intégrée si tu ajoutes une minuterie ou une prise connectée sur la prise murale, sinon les deux programmes se contredisent.' },
+      { q: 'Comment programmer une guirlande extérieure sans prise connectée ni Wi-Fi ?', a: 'Trois solutions sans réseau : une <strong>minuterie mécanique ou digitale IP44</strong> sur la prise (segments de 15 min ou horaire pile ; la mécanique décale après une coupure de courant), un <strong>interrupteur crépusculaire</strong> avec cellule face au ciel, loin de la guirlande, ou un <strong>programmateur à fiche</strong> à heure fixe. Choisis un modèle annoncé pour l’extérieur (IP44 minimum, fiche branchée).' },
       { q: 'Le différentiel saute quand il pleut.', a: 'De l’eau entre dans une connexion : la rallonge, le transformateur ou une jonction de guirlande. Débranche, fais sécher, remonte chaque connexion hors du sol avec une boucle d’égouttement et un boîtier étanche. Si ça continue, branche les éléments un par un pour trouver le coupable.' },
       { q: 'La prise connectée se déconnecte le soir.', a: 'Le signal Wi-Fi est trop faible à l’extérieur. Rapproche la box ou ajoute un répéteur côté façade. La programmation est en général stockée dans la prise elle-même : une prise déconnectée continue souvent d’appliquer ses horaires, mais tu ne peux plus la piloter à distance.' },
       { q: 'La guirlande s’allume mais clignote alors que je l’avais réglée en fixe.', a: 'Son contrôleur revient au mode par défaut à chaque remise sous tension. Consulte la notice : certains modèles mémorisent le dernier mode si on le maintient quelques secondes. Sinon, garde ce mode ou choisis une guirlande sans animation pour la façade.' },

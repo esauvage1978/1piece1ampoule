@@ -89,10 +89,11 @@ const dates = pageDates(Astro.url.pathname);
 const pillar = articlePillar(a.slug, a.category);
 const breadcrumbTitle = a.h1.length > 52 ? a.short : a.h1;
 const CTA_TOP_SLUGS = new Set(['installer-ruban-led', 'gu10-ou-gu5-3']);
+const SOMMAIRE_SLUGS = new Set(['ampoule-connectee-wifi-ou-zigbee', 'ampoule-led-chauffe-duree-de-vie']);
 const ctaTop = CTA_TOP_SLUGS.has(a.slug);
-const ctaTopHeadings = ctaTop
-  ? ((mod.getHeadings?.() ?? []) as { depth: number; slug: string; text: string }[]).filter((h) => h.depth === 2)
-  : [];
+const articleH2Headings = ((mod.getHeadings?.() ?? []) as { depth: number; slug: string; text: string }[]).filter((h) => h.depth === 2);
+const ctaTopHeadings = ctaTop ? articleH2Headings : [];
+const sommaireHeadings = SOMMAIRE_SLUGS.has(a.slug) ? articleH2Headings : [];
 const quickItems = ctaTop
   ? products.map((p) => ({ asin: p.asin, name: p.name, detail: `${p.specs} — ${p.usage}` }))
   : [];
@@ -212,11 +213,11 @@ const quickItems = ctaTop
         placement={`article-${a.slug}-top`}
       />
     )}
-    {ctaTopHeadings.length > 0 && (
+    {(ctaTopHeadings.length > 0 || sommaireHeadings.length > 0) && (
       <nav id="sommaire" class="mt-6 rounded-2xl border border-stone-200 bg-stone-50 p-4 text-sm" aria-label="Sommaire">
         <p class="font-semibold text-stone-900">Sommaire</p>
         <ol class="mt-2 list-decimal space-y-1 pl-5 text-stone-700">
-          {ctaTopHeadings.map((h) => (
+          {(ctaTopHeadings.length > 0 ? ctaTopHeadings : sommaireHeadings).map((h) => (
             <li>
               <a class="font-medium text-amber-800 underline hover:text-amber-900" href={`#${h.slug}`}>{h.text}</a>
             </li>
@@ -299,7 +300,7 @@ const quickItems = ctaTop
       <div class="mt-4 grid gap-3 sm:grid-cols-3">
         {relatedCards.map((r) => (
           <a href={`/articles/${r.slug}/`} class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-amber-300">
-            <img src={r.pin} alt="" width="400" height="210" loading="lazy" decoding="async" class="aspect-video w-full object-cover" />
+            <img src={r.pin} alt={`Illustration pour l’article : ${r.short}`} width="400" height="210" loading="lazy" decoding="async" class="aspect-video w-full object-cover" />
             <div class="p-4">
               <p class="text-xs font-semibold uppercase tracking-wide text-amber-700">{r.category}</p>
               <p class="mt-1 font-semibold leading-snug text-stone-900">{r.short}</p>
