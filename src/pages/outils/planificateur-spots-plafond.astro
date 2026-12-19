@@ -1,0 +1,431 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ToolTeaser from '../../components/ToolTeaser.astro';
+import CrossLinkOutilsDepannage from '../../components/CrossLinkOutilsDepannage.astro';
+import AmazonButton from '../../components/AmazonButton.astro';
+import MobileStickyPick from '../../components/MobileStickyPick.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import { PRODUCTS } from '../../content/products';
+
+const pageUrl = 'https://1piece1ampoule.fr/outils/planificateur-spots-plafond/';
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Planificateur de spots au plafond 2D',
+  url: pageUrl,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'fr-FR',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+};
+
+const faqItems = [
+  {
+    q: 'Quelle distance laisser entre un spot et le mur ?',
+    a: 'En pratique, on place le premier spot à environ la moitié de l’entraxe par rapport au mur : si vos spots sont espacés de 1,33 m, comptez environ 67 cm du mur. Le planificateur calcule cette marge automatiquement en visant au minimum 45 cm, seuil souvent retenu pour éviter les ombres sur les parois.',
+  },
+  {
+    q: 'Pourquoi la limite de 8 points lumineux par circuit ?',
+    a: 'La NF C 15-100 limite à 8 points d’éclairage par circuit dédié (disjoncteur 16 A, conducteurs 1,5 mm², différentiel 30 mA). Au-delà, prévoyez un second circuit. Pour les spots groupés, la règle des 300 VA par local (équivalent d’un plafonnier classique) s’applique aussi : trop de puissance sur un même départ peut demander de répartir sur deux circuits, même sous 8 points.',
+  },
+  {
+    q: '230 V ou TBTS 12 V au-dessus de la douche ?',
+    a: 'Dans les volumes 0 et 1 (intérieur receveur et zone au-dessus jusqu’à 2,25 m), seule la TBTS ≤ 12 V AC (ou 30 V DC) en classe III est admise : GU5.3/MR16 avec transformateur hors volumes. Au plafond au-dessus de la douche en volume 1, c’est IPX4 minimum (IPX5 si jets dirigés). Le 230 V reste possible hors volumes ou au-dessus de 2,25 m avec IP adapté, mais IP44 au plafond est fortement recommandé contre la vapeur.',
+  },
+  {
+    q: 'Isolant déroulé ou soufflé : quel impact sur les spots ?',
+    a: 'Depuis la révision 2024 de la NF C 15-100 (applicable au 1er septembre 2025), un spot sous isolant déroulé doit être marqué « recouvrable d’isolant » ou protégé par un capot/entretoise thermique. Avec isolant soufflé (ouate, laine), le spot ou son driver doit être protégé poussières (IP5X) ou placé sous cloche étanche. La fixation doit toujours reposer sur un élément stable du plafond (l’exemption < 200 g sans fixation fiable a disparu).',
+  },
+  {
+    q: 'Angle de faisceau 36°, 60° ou 120° : comment choisir ?',
+    a: 'Un faisceau étroit (36°) concentre la lumière : idéal cuisine, bureau, couloir long pour éviter l’éblouissement. 60° est le compromis polyvalent salon/chambre. 120° couvre une large zone au sol avec moins de spots, utile pour une diffusion homogène à faible hauteur. Le plan montre les cônes au sol pour comparer visuellement.',
+  },
+  {
+    q: 'Repères résidentiels ou norme NF EN 12464-1 ?',
+    a: 'Les lux conseillés pour la maison (salon 150–200 lx, chambre 100–150 lx…) viennent des usages courants et de l’AFE, pas d’une obligation légale comme en ERP. La NF EN 12464-1 fixe des niveaux pour les lieux de travail intérieurs (souvent 500 lx sur le plan de travail) : utile pour bureau/atelier, mais trop élevé à appliquer partout dans un logement. Le planificateur indique les deux repères selon la pièce choisie.',
+  },
+];
+
+const p = (asin: string) => PRODUCTS[asin];
+---
+
+<Layout
+  type="article"
+  title="Planificateur de spots au plafond 2D : plan coté et normes"
+  description="Tracez votre plan de spots LED au plafond en 2D coté au cm : nombre de spots, entraxe, lumens et normes NF C 15-100 (volumes salle de bain, IP, isolation)."
+  schema={webAppSchema}
+>
+  <section class="mt-10 no-print">
+    <div class="rounded-3xl border border-stone-200 bg-white shadow-sm p-8">
+      <p class="text-sm font-semibold text-amber-700"><a href="/outils/" class="hover:underline">Outils</a> · planificateur</p>
+      <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Planificateur visuel de spots au plafond (2D coté)</h1>
+      <p class="mt-4 max-w-3xl text-stone-600">
+        Choisissez votre pièce, ajustez longueur et largeur : l’outil propose le <strong>nombre de spots</strong>, l’<strong>entraxe</strong>, les <strong>lumens</strong>, l’<strong>IP</strong> et un <strong>plan coté au centimètre</strong>.
+        Mode salle de bain avec <strong>volumes NF C 15-100</strong>, rappels <strong>isolation 2024</strong> et circuit 16 A. Voir aussi
+        <a class="font-semibold text-amber-700" href="/articles/choisir-spots-encastrables/">choisir ses spots encastrables</a>,
+        <a class="font-semibold text-amber-700" href="/guides/zones-salle-de-bain-ip44-ip65-norme-nfc-15-100/">zones IP salle de bain</a> et
+        <a class="font-semibold text-amber-700" href="/tutoriels/calculer-eclairage-piece-lux/">calculer les lux d’une pièce</a>.
+      </p>
+    </div>
+  </section>
+
+  <nav class="mt-8 rounded-2xl border border-stone-200 bg-stone-50 p-4 text-sm no-print" aria-label="Sommaire">
+    <p class="font-semibold text-stone-900">Sur cette page</p>
+    <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-amber-800">
+      <li><a class="hover:underline" href="#planificateur">Planificateur</a></li>
+      <li><a class="hover:underline" href="#normes">Normes détaillées</a></li>
+      <li><a class="hover:underline" href="#selection">Spots vérifiés</a></li>
+      <li><a class="hover:underline" href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+
+  <CrossLinkOutilsDepannage variant="vers-depannage" />
+
+  <section id="planificateur" class="mt-10 no-print rounded-3xl border border-amber-200 bg-amber-50/60 p-5 sm:p-6">
+    <h2 class="text-xl font-bold">Planificateur</h2>
+    <p class="mt-2 text-sm text-stone-600">Un clic sur la pièce applique des valeurs types. Ajustez ensuite longueur et largeur ; le plan se met à jour en direct.</p>
+
+    <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3" role="group" aria-label="Type de pièce">
+      <button type="button" class="psp-room rounded-2xl border-2 border-stone-200 bg-white p-4 text-left shadow-sm transition hover:border-amber-400 data-[active=true]:border-amber-600 data-[active=true]:ring-2 data-[active=true]:ring-amber-300" data-room="salon">
+        <svg class="h-8 w-8 text-amber-700" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="4" y="10" width="24" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 10V6h16v4" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="mt-2 block text-sm font-bold text-stone-900">Salon</span>
+      </button>
+      <button type="button" class="psp-room rounded-2xl border-2 border-stone-200 bg-white p-4 text-left shadow-sm transition hover:border-amber-400" data-room="cuisine">
+        <svg class="h-8 w-8 text-amber-700" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="6" y="8" width="20" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M6 14h20M14 8v16" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="mt-2 block text-sm font-bold text-stone-900">Cuisine</span>
+      </button>
+      <button type="button" class="psp-room rounded-2xl border-2 border-stone-200 bg-white p-4 text-left shadow-sm transition hover:border-amber-400" data-room="sdb">
+        <svg class="h-8 w-8 text-amber-700" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="6" width="22" height="20" rx="2" stroke="currentColor" stroke-width="2"/><ellipse cx="13" cy="20" rx="5" ry="3" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="mt-2 block text-sm font-bold text-stone-900">Salle de bain</span>
+      </button>
+      <button type="button" class="psp-room rounded-2xl border-2 border-stone-200 bg-white p-4 text-left shadow-sm transition hover:border-amber-400" data-room="couloir">
+        <svg class="h-8 w-8 text-amber-700" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="8" y="6" width="16" height="20" rx="2" stroke="currentColor" stroke-width="2"/><path d="M12 12h8M12 16h8M12 20h8" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="mt-2 block text-sm font-bold text-stone-900">Couloir</span>
+      </button>
+      <button type="button" class="psp-room rounded-2xl border-2 border-stone-200 bg-white p-4 text-left shadow-sm transition hover:border-amber-400" data-room="bureau">
+        <svg class="h-8 w-8 text-amber-700" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="6" y="12" width="20" height="10" rx="1" stroke="currentColor" stroke-width="2"/><path d="M10 12V8h12v4" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="mt-2 block text-sm font-bold text-stone-900">Bureau / Atelier</span>
+      </button>
+      <button type="button" class="psp-room rounded-2xl border-2 border-stone-200 bg-white p-4 text-left shadow-sm transition hover:border-amber-400" data-room="chambre">
+        <svg class="h-8 w-8 text-amber-700" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="14" width="22" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 14V10h10v4M20 14V11h4v3" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="mt-2 block text-sm font-bold text-stone-900">Chambre</span>
+      </button>
+    </div>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      <label class="text-sm font-semibold text-stone-800">Longueur (m)
+        <input id="psp-length" type="range" min="1.5" max="12" step="0.1" value="5" class="mt-2 w-full accent-amber-600" />
+        <input id="psp-length-n" type="number" min="1.5" max="12" step="0.1" value="5" class="mt-1 w-full rounded-xl border border-stone-300 bg-white p-2 font-normal" />
+      </label>
+      <label class="text-sm font-semibold text-stone-800">Largeur (m)
+        <input id="psp-width" type="range" min="1.5" max="12" step="0.1" value="4" class="mt-2 w-full accent-amber-600" />
+        <input id="psp-width-n" type="number" min="1.5" max="12" step="0.1" value="4" class="mt-1 w-full rounded-xl border border-stone-300 bg-white p-2 font-normal" />
+      </label>
+    </div>
+
+    <details class="mt-5 rounded-2xl border border-stone-200 bg-white p-4">
+      <summary class="cursor-pointer text-sm font-semibold text-stone-900">Réglages avancés (hauteur, faisceau, isolant, variateur)</summary>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <label class="text-sm font-semibold text-stone-800">Hauteur sous plafond (m)
+          <input id="psp-height" type="number" min="2" max="3.8" step="0.05" value="2.5" class="mt-1 w-full rounded-xl border border-stone-300 bg-white p-2 font-normal" />
+        </label>
+        <fieldset class="text-sm font-semibold text-stone-800">
+          <legend>Angle de faisceau</legend>
+          <div class="mt-2 flex flex-wrap gap-3 font-normal">
+            <label class="flex items-center gap-2"><input type="radio" name="psp-beam" value="36" class="accent-amber-600" /> 36°</label>
+            <label class="flex items-center gap-2"><input type="radio" name="psp-beam" value="60" checked class="accent-amber-600" /> 60°</label>
+            <label class="flex items-center gap-2"><input type="radio" name="psp-beam" value="120" class="accent-amber-600" /> 120°</label>
+          </div>
+        </fieldset>
+        <label class="flex items-center gap-2 text-sm font-semibold text-stone-800 sm:col-span-2">
+          <input id="psp-dim" type="checkbox" class="h-4 w-4 rounded border-stone-300 accent-amber-600" />
+          Variateur / dimmable
+        </label>
+        <label class="text-sm font-semibold text-stone-800 sm:col-span-2">Isolant en plafond / combles
+          <select id="psp-insul" class="mt-1 w-full rounded-xl border border-stone-300 bg-white p-2 font-normal">
+            <option value="none">Aucun</option>
+            <option value="roll">Isolant déroulé (laine de verre/roche)</option>
+            <option value="blown">Isolant soufflé (ouate/laine)</option>
+          </select>
+        </label>
+        <div id="psp-shower-wrap" class="hidden sm:col-span-2">
+          <label class="text-sm font-semibold text-stone-800">Type de zone d'eau
+            <select id="psp-shower" class="mt-1 w-full rounded-xl border border-stone-300 bg-white p-2 font-normal">
+              <option value="receveur">Douche / baignoire avec receveur (120 × 80 cm)</option>
+              <option value="italienne">Douche à l'italienne sans receveur</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </details>
+
+    <label class="mt-4 flex items-center gap-2 text-sm font-semibold text-stone-800">
+      <input id="psp-cones" type="checkbox" checked class="h-4 w-4 rounded border-stone-300 accent-amber-600" />
+      Afficher les cônes de lumière
+    </label>
+
+    <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-live="polite">
+      <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+        <p class="text-xs font-bold uppercase tracking-wide text-stone-500">Spots recommandés</p>
+        <p id="psp-kpi-spots" class="mt-1 text-2xl font-extrabold text-stone-900">—</p>
+        <p id="psp-kpi-grid" class="text-sm text-stone-600">—</p>
+      </div>
+      <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+        <p class="text-xs font-bold uppercase tracking-wide text-stone-500">Entraxe &amp; murs</p>
+        <p id="psp-kpi-pitch" class="mt-1 text-2xl font-extrabold text-stone-900">—</p>
+        <p id="psp-kpi-walls" class="text-sm text-stone-600">—</p>
+      </div>
+      <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+        <p class="text-xs font-bold uppercase tracking-wide text-stone-500">Flux &amp; teinte</p>
+        <p id="psp-kpi-lm" class="mt-1 text-2xl font-extrabold text-stone-900">—</p>
+        <p id="psp-kpi-k" class="text-sm text-stone-600">—</p>
+      </div>
+      <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+        <p class="text-xs font-bold uppercase tracking-wide text-stone-500">IP &amp; norme clé</p>
+        <p id="psp-kpi-ip" class="mt-1 text-2xl font-extrabold text-stone-900">—</p>
+        <p id="psp-kpi-class" class="text-sm text-stone-600">—</p>
+      </div>
+    </div>
+
+    <div class="mt-8 overflow-x-auto rounded-2xl border border-stone-300 bg-white p-3 shadow-inner">
+      <svg id="psp-svg" class="mx-auto max-w-full" viewBox="0 0 520 420" role="img" aria-labelledby="psp-svg-title">
+        <title id="psp-svg-title">Plan coté des spots au plafond</title>
+      </svg>
+    </div>
+    <div id="psp-legend" class="mt-3 hidden text-xs text-stone-600"></div>
+
+    <div class="mt-6 rounded-2xl border border-blue-200 bg-blue-50/80 p-4">
+      <h3 class="text-sm font-bold text-stone-900">Normes applicables à votre configuration</h3>
+      <ul id="psp-norms" class="mt-3 space-y-2 text-sm text-stone-700"></ul>
+    </div>
+
+    <div class="mt-5 flex flex-wrap gap-3">
+      <button type="button" id="psp-print" class="rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-amber-700">Imprimer le plan (plaquiste / électricien)</button>
+      <button type="button" id="psp-reset" class="rounded-xl border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 hover:bg-stone-50">Réinitialiser</button>
+    </div>
+  </section>
+
+  <section id="psp-print-zone" class="print-only mt-10 hidden">
+    <div class="rounded-3xl border border-stone-300 bg-white p-6">
+      <header class="border-b border-stone-200 pb-3">
+        <p class="text-xs uppercase text-stone-500">1piece1ampoule.fr — plan spots plafond</p>
+        <h2 class="text-xl font-bold" id="psp-print-title">Plan d'implantation</h2>
+      </header>
+      <div id="psp-print-kpis" class="mt-4 grid grid-cols-2 gap-2 text-sm"></div>
+      <div id="psp-print-svg-wrap" class="mt-4"></div>
+      <div id="psp-print-shop" class="mt-4 text-sm"></div>
+      <ul id="psp-print-norms" class="mt-4 list-disc pl-5 text-xs text-stone-700"></ul>
+    </div>
+  </section>
+
+  <section id="normes" class="mt-14 prose prose-stone max-w-none">
+    <h2>Normes, volumes et éclairement : ce qu’il faut retenir</h2>
+    <p>
+      Installer des spots au plafond touche à la fois au <strong>confort visuel</strong> et à la <strong>sécurité électrique</strong>.
+      En France, la <strong>NF C 15-100</strong> encadre les circuits d’éclairage, les volumes de salle de bain et, depuis la révision 2024
+      (applicable au <strong>1<sup>er</sup> septembre 2025</strong>), la coexistence des luminaires avec l’<strong>isolation thermique</strong> en combles.
+      Notre <a href="/outils/planificateur-spots-plafond/#planificateur">planificateur</a> traduit ces règles en repères visuels ; ce chapitre les détaille pour votre dossier artisan.
+    </p>
+
+    <h3>Circuits d’éclairage et DCL (NF C 15-100)</h3>
+    <p>
+      Un circuit d’éclairage domestique classique est protégé par un <strong>disjoncteur 16 A</strong>, des conducteurs en <strong>1,5 mm²</strong>
+      et un <strong>différentiel 30 mA</strong>. La norme limite à <strong>8 points lumineux maximum</strong> par circuit dédié : chaque spot compte
+      comme un point si son culot est câblé individuellement ou via un bornier. Au-delà, répartissez sur deux départs (par exemple zone séjour / zone circulation).
+      Pour les <strong>spots groupés</strong> (encastrés), la règle des <strong>300 VA par local</strong> reste un repère courant : si vous dépassez
+      cette puissance apparente cumulée, un second circuit est prudent même sous 8 points.
+      Les points doivent idéalement aboutir en <strong>DCL</strong> (Dispositif de Connexion pour Luminaire) pour faciliter la maintenance.
+      Dans un logement hors T1, prévoyez <strong>au moins deux circuits d’éclairage</strong> pour ne pas plonger toute la pièce dans le noir en cas de défaut.
+    </p>
+
+    <table class="not-prose w-full text-left text-sm border border-stone-200">
+      <thead class="bg-stone-100">
+        <tr>
+          <th class="p-2 font-bold">Règle</th>
+          <th class="p-2 font-bold">Valeur / obligation</th>
+          <th class="p-2 font-bold">Commentaire</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="border-t border-stone-200"><td class="p-2">Disjoncteur</td><td class="p-2">16 A max.</td><td class="p-2">Circuit éclairage dédié</td></tr>
+        <tr class="border-t border-stone-200"><td class="p-2">Section</td><td class="p-2">1,5 mm² cuivre</td><td class="p-2">Liaison terre obligatoire (sauf TBTS bien isolée)</td></tr>
+        <tr class="border-t border-stone-200"><td class="p-2">Différentiel</td><td class="p-2">30 mA</td><td class="p-2">Type A si électronique variable</td></tr>
+        <tr class="border-t border-stone-200"><td class="p-2">Points / circuit</td><td class="p-2">8 max.</td><td class="p-2">Alerte planificateur si dépassement</td></tr>
+        <tr class="border-t border-stone-200"><td class="p-2">Spots groupés</td><td class="p-2">300 VA / local</td><td class="p-2">Second circuit si puissance cumulée élevée</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="mt-8">Volumes 0, 1, 2 et hors volume (NF C 15-100-7-701)</h3>
+    <p>
+      La salle de bain est découpée en volumes selon la proximité de l’eau. Le <strong>volume 0</strong> correspond à l’intérieur de la baignoire
+      ou du receveur de douche : <strong>IPX7</strong>, alimentation <strong>TBTS ≤ 12 V AC / 30 V DC</strong> en <strong>classe III</strong>, transformateur hors volumes.
+      Le <strong>volume 1</strong> s’étend au-dessus du receveur jusqu’à <strong>2,25 m</strong> de hauteur, ou dans un rayon de <strong>1,20 m</strong>
+      depuis le pommeau fixe pour une douche à l’italienne : <strong>IPX4 minimum</strong> (IPX5 si jets d’eau dirigés), toujours en TBTS ≤ 12 V, classe III.
+      Le <strong>volume 2</strong> forme une bande de <strong>60 cm</strong> autour du volume 1, jusqu’à 2,25 m : <strong>IPX4 min.</strong>,
+      <strong>classe II</strong> (double isolation) ou TBTS classe III. <strong>Hors volume</strong> : au-delà de ces contours ou au-dessus de 2,25 m,
+      classe I ou II avec IP20 théorique, mais <strong>IP44 au plafond</strong> reste la recommandation professionnelle contre vapeur et condensation.
+      Voir le guide <a href="/guides/zones-salle-de-bain-ip44-ip65-norme-nfc-15-100/">zones IP salle de bain</a>.
+    </p>
+
+    <table class="not-prose mt-4 w-full text-left text-sm border border-stone-200">
+      <thead class="bg-stone-100">
+        <tr>
+          <th class="p-2 font-bold">Volume</th>
+          <th class="p-2 font-bold">Géométrie (repères)</th>
+          <th class="p-2 font-bold">IP min.</th>
+          <th class="p-2 font-bold">Classe / tension</th>
+          <th class="p-2 font-bold">Transformateur</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="border-t border-stone-200"><td class="p-2">0</td><td class="p-2">Intérieur receveur / baignoire</td><td class="p-2">IPX7</td><td class="p-2">TBTS ≤ 12 V, classe III</td><td class="p-2">Hors volumes</td></tr>
+        <tr class="border-t border-stone-200"><td class="p-2">1</td><td class="p-2">Au-dessus receveur jusqu’à 2,25 m ou R = 1,20 m (douche italienne)</td><td class="p-2">IPX4 (IPX5 jets)</td><td class="p-2">TBTS ≤ 12 V, classe III</td><td class="p-2">Hors volumes</td></tr>
+        <tr class="border-t border-stone-200"><td class="p-2">2</td><td class="p-2">60 cm autour du vol. 1, h ≤ 2,25 m</td><td class="p-2">IPX4</td><td class="p-2">Classe II ou TBTS III</td><td class="p-2">Si TBTS : hors volumes</td></tr>
+        <tr class="border-t border-stone-200"><td class="p-2">Hors volume</td><td class="p-2">Reste de la pièce / plafond &gt; 2,25 m</td><td class="p-2">IP20 (IP44 plafond conseillé)</td><td class="p-2">Classe I ou II</td><td class="p-2">230 V possible</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="mt-8">Niveaux d’éclairement recommandés</h3>
+    <p>
+      Les lux cibles pour la maison relèvent surtout de <strong>repères résidentiels</strong> (usages courants, fiches AFE) : ils ne constituent pas une obligation
+      réglementaire comme en ERP. Pour un <strong>lieu de travail</strong>, la <strong>NF EN 12464-1</strong> fixe des niveaux plus élevés (souvent <strong>500 lx</strong>
+      sur le plan de travail) : pertinent pour un bureau ou un atelier, mais excessif si appliqué mécaniquement à tout le logement.
+      Croisez ces valeurs avec notre <a href="/outils/convertisseur-lux-lumens-watts-surface/">convertisseur lux ↔ lumens</a> et le tutoriel
+      <a href="/tutoriels/calculer-eclairage-piece-lux/">calculer l’éclairage d’une pièce</a>.
+    </p>
+
+    <table class="not-prose mt-4 w-full text-left text-sm border border-stone-200">
+      <thead class="bg-stone-100">
+        <tr>
+          <th class="p-2 font-bold">Pièce</th>
+          <th class="p-2 font-bold">Repère résidentiel (lx)</th>
+          <th class="p-2 font-bold">Précision</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="border-t border-stone-200"><td class="p-2">Salon</td><td class="p-2">150–200</td><td class="p-2">Ambiance + points d’appoint</td></tr>
+        <tr class="border-t border-stone-200"><td class="p-2">Chambre</td><td class="p-2">100–150</td><td class="p-2">Dimmable recommandé</td></tr>
+        <tr class="border-t border-stone-200"><td class="p-2">Couloir</td><td class="p-2">100–150</td><td class="p-2">Éclairage de circulation</td></tr>
+        <tr class="border-t border-stone-200"><td class="p-2">Cuisine</td><td class="p-2">300 général / 500 plan de travail</td><td class="p-2">Combiner spots + ruban sous meuble</td></tr>
+        <tr class="border-t border-stone-200"><td class="p-2">Salle de bain</td><td class="p-2">300 général / 500 miroir</td><td class="p-2">IP selon volumes</td></tr>
+        <tr class="border-t border-stone-200"><td class="p-2">Bureau / Atelier</td><td class="p-2">500 (EN 12464-1)</td><td class="p-2">Repère travail sur poste</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="mt-8">Isolation thermique, faux plafonds et chaleur des spots</h3>
+    <p>
+      Lorsque l’isolant est posé au contact du luminaire, la température à la surface du spot augmente. Avec un <strong>isolant déroulé</strong> (laine de verre ou de roche),
+      seuls les modèles <strong>marqués « recouvrable d’isolant »</strong> (souvent IC ou équivalent fabricant) peuvent être en contact direct ; sinon, installez un
+      <strong>capot ou une entretoise</strong> de protection thermique homologuée qui maintient le dégagement imposé par le fabricant.
+      Avec un <strong>isolant soufflé</strong> (ouate, laine en vrac), les poussières fines s’infiltrent : le spot ou son driver doit être protégé en <strong>IP5X</strong>
+      ou placé sous <strong>cloche étanche</strong> avant remblai. La norme exige en outre une <strong>fixation sur un élément stable</strong> du plafond
+      (structure, chevron, ossature faux plafond) : l’ancienne tolérance pour luminaires très légers sans fixation solide n’est plus admise.
+      Les LED chauffent peu au rayonnement, mais l’électronique en souffre si l’air est confiné : respectez les fiches techniques et l’espace libre autour du driver.
+    </p>
+    <p>
+      Pour une cuisine ouverte, pensez aussi à la coordination avec le <a href="/outils/generateur-plan-eclairage-cuisine-pdf/">générateur de plan cuisine PDF</a>
+      (zones 500 lx plan de travail) et au choix culot <a href="/articles/gu10-ou-gu5-3/">GU10 ou GU5.3</a> selon volumes et hauteur.
+    </p>
+
+    <figure class="not-prose mt-6">
+      <img src="/pins/spots.png" width="640" height="400" loading="lazy" alt="Schéma de spots encastrables répartis au plafond avec entraxe et distance aux murs" class="rounded-xl border border-stone-200" />
+      <figcaption class="mt-2 text-sm text-stone-600">Répartition type : entraxe régulier et marge aux murs égale à la demi-entraxe (ici valeurs indicatives).</figcaption>
+    </figure>
+    <figure class="not-prose mt-6">
+      <img src="/pins/salle-bain.png" width="640" height="400" loading="lazy" alt="Illustration des volumes électriques 0, 1 et 2 dans une salle de bain selon la NF C 15-100" class="rounded-xl border border-stone-200" />
+      <figcaption class="mt-2 text-sm text-stone-600">Volumes d’eau en salle de bain : le plafond au-dessus de la douche impose IP et classe selon la hauteur et la position des spots.</figcaption>
+    </figure>
+  </section>
+
+  <section id="selection" class="mt-14 no-print">
+    <h2 class="text-2xl font-extrabold text-stone-900">Récapitulatif d’achat et spots vérifiés</h2>
+    <div id="psp-shop-dyn" class="mt-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-sm text-stone-800" aria-live="polite">
+      Configurez le planificateur ci-dessus pour voir la liste de courses mise à jour (nombre de spots, lumens, Kelvin, IP, variateur, capot…).
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <h3 class="font-bold text-stone-900">{p('B0C4LCT7J7').name}</h3>
+        <p class="mt-2 text-sm text-stone-600">650 lm, dimmable, perçage 68 mm — lot de 10 spots orientables.</p>
+        <div class="mt-4"><AmazonButton asin="B0C4LCT7J7" product={p('B0C4LCT7J7').name} label="Voir sur Amazon" placement="planificateur-spots" /></div>
+      </article>
+      <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <h3 class="font-bold text-stone-900">{p('B073FT1QT2').name}</h3>
+        <p class="mt-2 text-sm text-stone-600">345 lm, 2200–2700 K WarmGlow — idéal salon/chambre sur variateur.</p>
+        <div class="mt-4"><AmazonButton asin="B073FT1QT2" product={p('B073FT1QT2').name} label="Voir sur Amazon" placement="planificateur-spots" /></div>
+      </article>
+      <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <h3 class="font-bold text-stone-900">{p('B0F62SG8Z9').name}</h3>
+        <p class="mt-2 text-sm text-stone-600">805 lm, 4000 K, faisceau 36° — cuisine, plan de travail, couloir.</p>
+        <div class="mt-4"><AmazonButton asin="B0F62SG8Z9" product={p('B0F62SG8Z9').name} label="Voir sur Amazon" placement="planificateur-spots" /></div>
+      </article>
+      <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <h3 class="font-bold text-stone-900">{p('B07MRBVNWM').name}</h3>
+        <p class="mt-2 text-sm text-stone-600">Variateur 2 fils sans neutre — si l’option variateur est cochée.</p>
+        <div class="mt-4"><AmazonButton asin="B07MRBVNWM" product={p('B07MRBVNWM').name} label="Voir sur Amazon" placement="planificateur-spots" /></div>
+      </article>
+    </div>
+
+    <div id="tbts" class="mt-8 rounded-2xl border border-blue-300 bg-blue-50/80 p-5">
+      <h3 class="font-bold text-stone-900">TBTS 12 V — volumes 0 et 1 (transformateur hors volumes)</h3>
+      <p class="mt-2 text-sm text-stone-600">Alimentation basse tension pour zones douche : ampoules GU5.3 et driver 12 V DC.</p>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <article class="rounded-xl border border-stone-200 bg-white p-4">
+          <h4 class="text-sm font-bold">{p('B09534N6WS').name}</h4>
+          <p class="mt-1 text-xs text-stone-600">GU5.3 12 V 2700 K — lot de 6.</p>
+          <div class="mt-3"><AmazonButton asin="B09534N6WS" product={p('B09534N6WS').name} label="Voir sur Amazon" placement="planificateur-spots-tbts" /></div>
+        </article>
+        <article class="rounded-xl border border-stone-200 bg-white p-4">
+          <h4 class="text-sm font-bold">{p('B0B3MHF5NV').name}</h4>
+          <p class="mt-1 text-xs text-stone-600">Driver LED 12 V DC 30 W.</p>
+          <div class="mt-3"><AmazonButton asin="B0B3MHF5NV" product={p('B0B3MHF5NV').name} label="Voir sur Amazon" placement="planificateur-spots-tbts" /></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div id="faq">
+    <FaqBlock title="FAQ : implantation de spots au plafond" items={faqItems} />
+  </div>
+
+  <section class="mt-10 rounded-2xl border border-stone-200 bg-white shadow-sm p-6 no-print">
+    <h2 class="text-lg font-bold">Aller plus loin sur le site</h2>
+    <ul class="mt-3 space-y-1 text-sm text-stone-600">
+      <li><a class="font-semibold text-amber-700 hover:text-amber-800" href="/articles/choisir-spots-encastrables/">Choisir des spots encastrables</a></li>
+      <li><a class="font-semibold text-amber-700 hover:text-amber-800" href="/meilleur/meilleur-spot-gu10/">Comparatif spots GU10</a></li>
+      <li><a class="font-semibold text-amber-700 hover:text-amber-800" href="/outils/generateur-plan-eclairage-cuisine-pdf/">Plan éclairage cuisine PDF</a></li>
+      <li><a class="font-semibold text-amber-700 hover:text-amber-800" href="/outils/convertisseur-lux-lumens-watts-surface/">Convertisseur lux ↔ lumens</a></li>
+    </ul>
+  </section>
+
+  <ToolTeaser />
+
+  <MobileStickyPick
+    asin="B0C4LCT7J7"
+    product="Bojim spots LED encastrables (lot de 10)"
+    label="Voir sur Amazon"
+    storageKey="mobile_pick_planificateur_spots"
+    placement="planificateur-spots-sticky"
+  />
+
+  <style>
+    @media print {
+      body * { visibility: hidden; }
+      #psp-print-zone, #psp-print-zone * { visibility: visible; }
+      #psp-print-zone {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+      }
+      header[data-site-header], footer, .no-print, [data-tool-teaser], [data-byline], #mobile-sticky-pick { display: none !important; }
+      main { max-width: none !important; padding: 0 !important; }
+    }
+    .print-only { display: none; }
+    @media print { .print-only { display: block; } }
+  </style>
+
+  <script is:inline src="/scripts/planificateur-spots-plafond.js"></script>
+</Layout>
