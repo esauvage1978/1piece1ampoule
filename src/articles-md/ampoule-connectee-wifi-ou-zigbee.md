@@ -1,5 +1,9 @@
 Tu veux piloter ta lumière avec ton téléphone ou la voix, mais entre **Wi-Fi**, **Zigbee**, **Bluetooth** et **Matter**, c’est le brouillard. On compare ici les deux approches les plus courantes : les ampoules **Wi-Fi sans pont** (type Tapo) et l’écosystème **Zigbee avec pont** (type Philips Hue). Pour juger une remise, le critère n’est pas le prix barré : voir [bon plan ampoule connectée](/articles/bon-plan-ampoule-connectee/).
 
+<figure class="en-fig"><img src="/images/illustrations/eclairage-connecte-hub-720.webp" alt="Ampoules connectées Wi-Fi ou Zigbee : pilotage depuis un téléphone, pont Hue et ampoules dans une pièce" width="720" height="542" loading="lazy" decoding="async" /><figcaption class="en-note">Wi-Fi (direct à la box) ou Zigbee (réseau maillé via un pont) : deux façons de piloter la même ampoule depuis l’application.</figcaption></figure>
+
+<figure class="en-fig"><img src="/images/models/philips-hue-bridge-v2.webp" alt="Philips Hue Bridge v2, pont Zigbee pour ampoules et accessoires Hue" width="400" height="260" loading="lazy" decoding="async" /><figcaption class="en-note">Un pont Hue centralise les ampoules Zigbee ; les ampoules Wi-Fi comme Tapo s’en passent.</figcaption></figure>
+
 ## Wi-Fi (Tapo et consorts) : simple et pas cher
 
 - **Comment ça marche** : l’ampoule se connecte directement à ta box. Une appli, et c’est parti.
