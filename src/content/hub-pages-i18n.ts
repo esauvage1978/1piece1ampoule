@@ -42,6 +42,7 @@ export const HUB_TOOLS: Record<HubLang, {
     depannageLabel: 'répertoire des codes erreurs',
     illuAlt: 'Schéma : curseurs lumens, Kelvin et IRC pour une pièce type',
     tools: [
+      { href: '/outils/planificateur-spots-plafond/', title: 'Planificateur de spots au plafond 2D', desc: 'Plan coté au cm, entraxe, lumens et normes NF C 15-100 (volumes salle de bain, IP, isolation).' },
       { href: '/peinture/preparation-murs-poncage-enduit-sous-couche/#calculateur', title: 'Calculateur quantité peinture', desc: 'Litres selon m², couches et rendement m²/L.' },
       { href: '/outils/convertisseur-lux-lumens-watts-surface/', title: 'Convertisseur Lux ↔ Lumens ↔ Watts', desc: 'Surface, type de pièce et couleur des murs.' },
       { href: '/outils/equivalence-halogene-led-gu10-e27-lumens/', title: 'Équivalence halogène / LED', desc: 'Watts halogène → lumens LED, angle et IRC.' },

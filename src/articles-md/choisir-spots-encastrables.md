@@ -16,7 +16,7 @@ C’est le premier critère, surtout en rénovation. Les standards : **68 mm** (
 
 ## 4. Combien de spots, et où ?
 
-Règle pratique : **un spot de 500–650 lm tous les 1,2 à 1,5 m** pour un éclairage général, à environ **60 cm des murs**. Dans une cuisine, place-les **au-dessus du bord du plan de travail**, pas au milieu de la pièce : sinon ton corps fait de l’ombre sur ce que tu coupes. Calcule le total avec [combien de lumens par pièce](/tutoriels/calculer-eclairage-piece-lux/).
+Règle pratique : **un spot de 500–650 lm tous les 1,2 à 1,5 m** pour un éclairage général, à environ **60 cm des murs**. Dans une cuisine, place-les **au-dessus du bord du plan de travail**, pas au milieu de la pièce : sinon ton corps fait de l’ombre sur ce que tu coupes. Pour visualiser l’entraxe et les cotes au centimètre sur un plan imprimable, utilise [notre planificateur de spots au plafond 2D coté](/outils/planificateur-spots-plafond/). Calcule le total avec [combien de lumens par pièce](/tutoriels/calculer-eclairage-piece-lux/).
 
 ## 5. L’indice IP
 

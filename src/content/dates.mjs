@@ -101,6 +101,7 @@ export const MODIFIED_BY_PATH = {
   '/outils/convertisseur-lux-lumens-watts-surface/': '2026-10-24',
   '/outils/equivalence-halogene-led-gu10-e27-lumens/': '2026-10-24',
   '/outils/calculateur-ruban-led-alimentation-24v/': '2026-10-24',
+  '/outils/planificateur-spots-plafond/': '2026-12-19',
   '/outils/generateur-plan-eclairage-cuisine-pdf/': '2026-10-24',
   '/outils/calculateur-roi-relamping-led-professionnel/': '2026-10-24',
   '/guides/detecteurs-de-mouvement/': '2026-10-23',
