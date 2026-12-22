@@ -50,7 +50,7 @@ const swatches = ['#c8352b', '#d9a184', '#4d7a35', '#5b8fc9', '#e8c637', '#8a6bb
       <div class="min-w-0">
         <div class="relative overflow-hidden rounded-2xl bg-black shadow-lg ring-1 ring-stone-200" style="aspect-ratio:1200/640">
           <div id="sceneWrap" class="absolute inset-0 will-change-[filter]" style="transition:filter .15s linear">
-            <img id="sceneImg" src="/illustrations/salon.svg?v=3" alt="" class="absolute left-0 top-0 w-full" width="1200" height="780" />
+            <img id="sceneImg" src="/illustrations/salon.svg?v=3" alt={lang === 'en' ? 'Interactive room lighting preview showing brightness and color temperature' : 'Aperçu interactif de l’éclairage d’une pièce selon les lumens et la température Kelvin'} class="absolute left-0 top-0 w-full" width="1200" height="780" />
             <div id="tint" class="absolute inset-0" style="mix-blend-mode:multiply"></div>
             <div id="glowL" class="absolute inset-0" style="mix-blend-mode:screen"></div>
           </div>
