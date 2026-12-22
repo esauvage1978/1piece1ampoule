@@ -25,7 +25,9 @@ const isRegletteSousMeuble = c.slug === 'meilleure-reglette-led-sous-meuble';
 const isRubanLed = c.slug === 'meilleur-ruban-led';
 const tableLabels = isConnectee
   ? ['Notre choix', 'Wi-Fi sans pont', 'Wi-Fi lot de 2', 'Kit couleur Hue', 'Petit budget Hue']
-  : undefined;
+  : isRubanLed
+    ? ['Notre choix · COB intérieur', 'Étanche IP65 · Cuisine / SDB', 'Profilé alu + diffuseur']
+    : undefined;
 const faqs = [...c.faq, ...(HIVER_FAQ[c.slug] ?? [])];
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -67,7 +69,7 @@ const breadcrumbTitle = c.h1.replace(/ en 2026$/, '');
   </p>
 
   <section class="mt-6 rounded-3xl border border-stone-200 bg-white shadow-sm p-6 sm:p-8">
-    <p class="text-sm font-semibold text-amber-700">Comparatif mis à jour en octobre 2026</p>
+    <p class="text-sm font-semibold text-amber-700">{isRubanLed ? 'Comparatif mis à jour en décembre 2026' : 'Comparatif mis à jour en octobre 2026'}</p>
     <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{c.h1}</h1>
     {products[0] && (
       <div class="mt-4 flex flex-col gap-4 rounded-2xl border-2 border-amber-400 bg-gradient-to-br from-amber-50 to-orange-50 p-4 shadow-sm sm:flex-row sm:items-start sm:p-5">
@@ -85,9 +87,61 @@ const breadcrumbTitle = c.h1.replace(/ en 2026$/, '');
     )}
     <p class="mt-4 max-w-3xl text-stone-600" set:html={c.intro} />
     {isRubanLed && (
-      <p class="mt-4 max-w-3xl text-sm text-stone-600">
-        <strong>COB</strong> (Chip on Board) : les diodes sont soudées en bande continue sur la carte, avec un diffuseur qui masque les points — la ligne paraît homogène, sans effet « guirlande » des rubans SMD classiques.
-      </p>
+      <>
+        <figure class="mt-5 overflow-hidden rounded-2xl border border-stone-200 bg-stone-50 shadow-sm">
+          <img
+            src="/pins/ruban.png"
+            alt="Schéma comparatif : ruban LED COB 24 V sans points, version étanche IP65 et profilé aluminium avec diffuseur"
+            width="640"
+            height="400"
+            loading="eager"
+            decoding="async"
+            class="mx-auto max-h-56 w-auto object-contain p-4"
+          />
+        </figure>
+        <nav class="sommaire mt-5" aria-label="Sommaire du comparatif">
+          <p class="font-semibold text-stone-900">Sommaire</p>
+          <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm text-stone-700">
+            <li><a class="font-medium text-amber-800 underline hover:text-amber-900" href="#choix-rapide">Quel ruban LED choisir en 10 secondes ?</a></li>
+            <li><a class="font-medium text-amber-800 underline hover:text-amber-900" href="#tableau-comparatif">Tableau comparatif des 3 références</a></li>
+            <li><a class="font-medium text-amber-800 underline hover:text-amber-900" href="#criteres">Critères clés avant d’acheter</a></li>
+            <li><a class="font-medium text-amber-800 underline hover:text-amber-900" href="#faq">Questions fréquentes</a></li>
+          </ol>
+        </nav>
+        <p class="mt-4 max-w-3xl text-sm text-stone-600">
+          <strong>COB</strong> (Chip on Board) : les diodes sont soudées en bande continue sur la carte, avec un diffuseur qui masque les points — la ligne paraît homogène, sans effet « guirlande » des rubans SMD classiques. Pour dimensionner votre transformateur, utilisez notre <a class="font-semibold text-amber-800 underline" href="/outils/calculateur-ruban-led-alimentation-24v/">calculateur d’alimentation 24 V</a>.
+        </p>
+        {products.length >= 3 && (
+          <section id="choix-rapide" class="product-card mt-6 scroll-mt-24">
+            <h2 class="text-xl font-bold text-stone-900">Quel ruban LED choisir en 10 secondes ?</h2>
+            <div class="mt-4 grid gap-4 md:grid-cols-3">
+              {[
+                { badge: '1 · Intérieur sans points', p: products[0], cta: 'Voir le prix (COB 24 V)' },
+                { badge: '2 · Cuisine / SDB (IP65)', p: products[1], cta: 'Voir le prix (IP65)' },
+                { badge: '3 · Finition pro (profilé)', p: products[2], cta: 'Voir le prix (profilé alu)' },
+              ].map((card, idx) => (
+                <article class:list={['flex flex-col justify-between rounded-2xl border bg-white p-4 shadow-sm', idx === 0 ? 'border-amber-300 ring-1 ring-amber-200' : 'border-stone-200']}>
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wide text-amber-700">{card.badge}</p>
+                    <h3 class="mt-1.5 text-sm font-bold text-stone-900">{card.p.name}</h3>
+                    <p class="mt-1 text-xs text-stone-600">{card.p.specs}</p>
+                    <p class="mt-1 text-xs text-stone-500">Idéal : {card.p.usage}</p>
+                  </div>
+                  <div class="mt-4">
+                    <AmazonButton
+                      asin={card.p.asin}
+                      product={card.p.name}
+                      label={card.cta}
+                      placement={`meilleur-ruban-quick-${idx + 1}`}
+                      class="min-h-11 w-full text-xs"
+                    />
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+      </>
     )}
     {c.enBref && (
       <div class="mt-5 rounded-2xl border-l-4 border-amber-500 bg-stone-50 p-4 ring-1 ring-stone-200" data-en-bref>
@@ -126,13 +180,15 @@ const breadcrumbTitle = c.h1.replace(/ en 2026$/, '');
   {isConnectee && <AwinPartnerProminent />}
   <ToolTeaser />
 
-  <ComparisonTable
-    products={products}
-    title={`Tableau comparatif — ${c.h1.replace(/ en 2026$/, '')}`}
-    labels={tableLabels}
-    placement={isConnectee ? 'meilleure-ampoule-connectee' : 'table'}
-    sectionId={isRegletteSousMeuble ? 'tableau-comparatif' : undefined}
-  />
+  <div class="comparateur">
+    <ComparisonTable
+      products={products}
+      title={`Tableau comparatif — ${c.h1.replace(/ en 2026$/, '')}`}
+      labels={tableLabels}
+      placement={isConnectee ? 'meilleure-ampoule-connectee' : isRubanLed ? 'meilleur-ruban-led-table' : 'table'}
+      sectionId={isRegletteSousMeuble || isRubanLed ? 'tableau-comparatif' : undefined}
+    />
+  </div>
 
   {isRegletteSousMeuble && products.length > 0 && (
     <nav class="mt-6 rounded-2xl border border-stone-200 bg-stone-50 p-5" aria-label="Accès rapide au tableau">

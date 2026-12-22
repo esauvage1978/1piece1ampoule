@@ -146,6 +146,18 @@ const ACCES_GUIDE_LINKS =
   <section class="mx-auto max-w-6xl px-4 py-8">
     <h1 class="text-3xl font-extrabold tracking-tight text-stone-900">{t.title}</h1>
     <p class="mt-3 max-w-3xl text-stone-600">{t.intro}</p>
+    {lang === 'fr' && (
+      <div class="mt-5 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 shadow-sm">
+        <p class="text-xs font-bold uppercase tracking-wide text-amber-800">Accès rapide par besoin</p>
+        <div class="mt-2.5 flex flex-wrap gap-2">
+          <a href="#comparatif-rapide" class="rounded-xl bg-amber-500 px-3.5 py-2 text-sm font-semibold text-white shadow-sm no-underline hover:bg-amber-600">Top produits recommandés ↓</a>
+          <button type="button" data-quick-cat="Ampoule E27 dimmable" class="rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-800 hover:border-amber-300 hover:bg-amber-50">Ampoules E27 dimmables</button>
+          <button type="button" data-quick-cat="Ampoule GU10 dimmable" class="rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-800 hover:border-amber-300 hover:bg-amber-50">Spots GU10</button>
+          <button type="button" data-quick-cat="Variateur" class="rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-800 hover:border-amber-300 hover:bg-amber-50">Variateurs &amp; modules</button>
+          <a href="/meilleur/meilleur-ruban-led/" class="rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm font-semibold text-amber-800 no-underline hover:bg-amber-50">Comparatif rubans LED →</a>
+        </div>
+      </div>
+    )}
     {lang === 'fr' && accesTopItems.length > 0 && (
       <nav class="sommaire" aria-label="Sommaire de la page">
         <p class="font-semibold text-stone-900">Sommaire</p>
@@ -162,6 +174,7 @@ const ACCES_GUIDE_LINKS =
           items={accesTopItems}
           title="Les plus demandés par usage"
           placement="accessoires-fr-top"
+          labels={{ buyButton: 'Voir le prix Amazon' }}
         />
         {ACCES_GUIDE_LINKS.length > 0 && (
           <nav class="mt-6 rounded-2xl border border-stone-200 bg-stone-50 p-4 text-sm" aria-label="Guides et comparatifs">
@@ -202,7 +215,8 @@ const ACCES_GUIDE_LINKS =
         )}
       </>
     )}
-    <form id="catalogue" class="mt-6 flex flex-wrap items-end gap-4">
+    <h2 id="catalogue" class="mt-10 scroll-mt-24 text-2xl font-bold text-stone-900">{lang === 'fr' ? 'Catalogue complet' : 'Full catalog'}</h2>
+    <form class="mt-4 flex flex-wrap items-end gap-4">
       <label class="grid gap-1 text-sm font-semibold">{t.cat}
         <select id="acc-cat" class="rounded-lg border border-stone-300 px-2 py-1 font-normal">
           <option value="tous">{t.tous}</option>
@@ -232,7 +246,7 @@ const ACCES_GUIDE_LINKS =
                 <figcaption class="text-xs text-stone-500">{t.photo} — ASIN {c.asin}</figcaption>
               </figure>
             )}
-            <h2 class="mt-2 text-base font-semibold text-stone-900">{c.nom}</h2>
+            <h3 class="mt-2 text-base font-semibold text-stone-900">{c.nom}</h3>
             {lang === 'fr' && <p class="mt-1 text-sm text-stone-600">{c.specs}</p>}
             {montant && <p class="mt-2 text-xl font-extrabold">{montant}{date && <span class="block text-xs font-medium text-stone-500">{date}</span>}</p>}
             {ficheLien && lang === 'fr' && c.marche?.titre && <p class="mt-1 text-xs text-stone-500">{c.marche.titre}</p>}
@@ -266,6 +280,17 @@ const ACCES_GUIDE_LINKS =
     }
     if (compte) compte.textContent = String(n);
   };
+  document.querySelectorAll<HTMLButtonElement>('[data-quick-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.quickCat || 'tous';
+      if (cat && [...cat.options].some((o) => o.value === val)) {
+        cat.value = val;
+        if (marque) marque.value = 'tous';
+        appliquer();
+      }
+      document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
   cat?.addEventListener('change', appliquer);
   marque?.addEventListener('change', appliquer);
   const q = new URLSearchParams(location.search);

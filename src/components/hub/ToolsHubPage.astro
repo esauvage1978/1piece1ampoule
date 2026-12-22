@@ -4,6 +4,8 @@ import LumensKelvinIrcTool from '../LumensKelvinIrcTool.astro';
 import FaqBlock from '../FaqBlock.astro';
 import CrossLinkOutilsDepannage from '../CrossLinkOutilsDepannage.astro';
 import PageFreshness from './PageFreshness.astro';
+import QuickCompare from '../QuickCompare.astro';
+import MobileStickyPick from '../MobileStickyPick.astro';
 import { HIVER_FAQ } from '../../content/hiver-faq';
 import { HUB_TOOLS, hubToolLang, type HubLang } from '../../content/hub-pages-i18n';
 
@@ -13,6 +15,30 @@ const t = HUB_TOOLS[lang];
 const toolLang = hubToolLang(lang);
 const prefix = lang === 'fr' ? '' : `/${lang}`;
 const g = t.linksGuide;
+const enQuickPicks = lang === 'en'
+  ? [
+      {
+        asin: 'B09F9MZ4PH',
+        name: 'Philips LED E27 100W-equivalent dimmable (1521 lm · 2700K)',
+        detail: 'Warm white 2700K · high output for living rooms & dining tables on a dimmer',
+      },
+      {
+        asin: 'B073FT1QT2',
+        name: 'Philips GU10 WarmGlow dimmable LED spotlights (pack of 6)',
+        detail: '345 lm · 2200–2700K · dims warmer like halogen for recessed ceiling spots',
+      },
+      {
+        asin: 'B073QSXXCH',
+        name: 'Osram Classic A E27 100W-equivalent 4000K (pack of 3)',
+        detail: '1521 lm · neutral white 4000K · crisp visibility for kitchens, garages & workshops',
+      },
+      {
+        asin: 'B0B9WSBMH4',
+        name: 'TOPAI COB LED Strip 24V 5m 3000K IP65 (CRI 90+)',
+        detail: 'Dotless continuous light · waterproof IP65 for under-cabinet & bathroom indirect lighting',
+      },
+    ]
+  : [];
 ---
 <Layout title={t.title} description={t.description}>
   <section class="mt-10">
@@ -36,7 +62,47 @@ const g = t.linksGuide;
     </p>
   </section>
   {fullIndex && lang === 'fr' && <CrossLinkOutilsDepannage variant="vers-depannage" />}
+  {lang === 'en' && (
+    <a href="#quick-picks" class="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm hover:bg-amber-100">
+      <span><strong class="text-amber-900">Already know your lumens &amp; Kelvin?</strong> Compare our top-rated bulbs and LED strips directly below the calculator.</span>
+      <span class="shrink-0 font-semibold text-amber-800">Jump to quick picks ↓</span>
+    </a>
+  )}
   <LumensKelvinIrcTool lang={toolLang} />
+  {lang === 'en' && enQuickPicks.length > 0 && (
+    <QuickCompare
+      items={enQuickPicks}
+      title="Quick Lighting Picks to Match Your Calculation"
+      placement="en-tools-top"
+      sectionId="quick-picks"
+      labels={{
+        ourPick: 'Our pick',
+        product: 'Bulb / LED strip',
+        forWhat: 'Best for & key specs',
+        buy: 'Shop',
+        buyButton: 'Check price on Amazon',
+      }}
+    />
+  )}
+  {lang === 'en' && (
+    <section class="mt-8 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+      <h2 class="text-xl font-bold text-stone-900">How to choose the right bulb after your calculation</h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-3 text-sm text-stone-600">
+        <div>
+          <h3 class="font-semibold text-stone-900">1. Match total lumens across fixtures</h3>
+          <p class="mt-1">Divide the calculator’s target lumens by the number of sockets in your room. For a 2,400 lm living room with three lamps, pick three 800 lm bulbs rather than one glaring overhead fixture.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-stone-900">2. Pick Kelvin by activity</h3>
+          <p class="mt-1">Stick to 2700K warm white for bedrooms and lounges, 3000K for hallways and bathrooms, and 4000K neutral white for kitchen counters, home offices and garages where contrast matters.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-stone-900">3. Check CRI and dimmer compatibility</h3>
+          <p class="mt-1">Choose CRI 90+ wherever colors matter (kitchen, vanity mirror, desk). If your wall switch has a dimmer, only buy explicitly dimmable LED bulbs to prevent flicker or buzzing.</p>
+        </div>
+      </div>
+    </section>
+  )}
   <section class="mt-10 grid gap-4 md:grid-cols-3">
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm"><h2 class="text-lg text-stone-900">{lang === 'fr' ? 'Garage / atelier' : lang === 'de' ? 'Garage und Werkstatt' : 'Garage'}</h2><p class="mt-2 text-sm text-stone-600">{t.garage}</p></div>
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm"><h2 class="text-lg text-stone-900">{lang === 'fr' ? 'Salon / chambre' : 'Living / bedroom'}</h2><p class="mt-2 text-sm text-stone-600">{t.living}</p></div>
@@ -68,4 +134,14 @@ const g = t.linksGuide;
     </p>
   )}
   <FaqBlock title={t.faqTitle} items={HIVER_FAQ.outils} />
+  {lang === 'en' && enQuickPicks[0] && (
+    <MobileStickyPick
+      asin={enQuickPicks[0].asin}
+      product={enQuickPicks[0].name}
+      label="Check price"
+      eyebrow="Top pick"
+      closeLabel="Dismiss suggestion"
+      placement="en-tools-sticky"
+    />
+  )}
 </Layout>
