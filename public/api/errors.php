@@ -85,38 +85,6 @@ function pdoConnect(): ?PDO
 	}
 }
 
-function sqlRoot(): string
-{
-	$candidates = [
-		dirname(__DIR__) . '/sql',
-		dirname(__DIR__, 2) . '/sql',
-		dirname(__DIR__) . '/../sql',
-		__DIR__ . '/../../sql',
-	];
-	foreach ($candidates as $path) {
-		if (is_dir($path)) {
-			return $path;
-		}
-	}
-	return dirname(__DIR__, 2) . '/sql';
-}
-
-function maybeInitDatabase(PDO $pdo): void
-{
-	$root = sqlRoot();
-	$schema = $root . '/schema_unified_errors.sql';
-	$seed = $root . '/seed_1p1a.sql';
-	if (!is_readable($seed)) {
-		$seed = $root . '/seed_wb.sql';
-	}
-	if (is_readable($schema)) {
-		$pdo->exec(file_get_contents($schema));
-	}
-	if (is_readable($seed)) {
-		$pdo->exec(file_get_contents($seed));
-	}
-}
-
 function tableExists(PDO $pdo, string $table): bool
 {
 	if (!preg_match('/^[a-z0-9_]+$/', $table)) {
@@ -232,17 +200,10 @@ function fetchCatalog(PDO $pdo, string $lang): array
 
 function getCatalog(string $lang): array
 {
-	$init = isset($_GET['init']) && ($_GET['init'] === '1' || $_GET['init'] === 'true');
 	$pdo = pdoConnect();
 	if ($pdo !== null) {
 		try {
-			if ($init) {
-				maybeInitDatabase($pdo);
-			}
 			if (tableExists($pdo, 'error_codes')) {
-				return fetchCatalog($pdo, $lang);
-			}
-			if ($init) {
 				return fetchCatalog($pdo, $lang);
 			}
 		} catch (Throwable $e) {
