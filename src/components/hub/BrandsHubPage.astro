@@ -1,5 +1,4 @@
 ---
-import Layout from '../../layouts/Layout.astro';
 import FaqBlock from '../FaqBlock.astro';
 import PageFreshness from './PageFreshness.astro';
 import { marquesFor } from '../../content/marques';
@@ -41,48 +40,46 @@ const faqTx = {
 } as Record<string, string[][]>;
 const faq = (faqTx[lang] ?? faqTx.en).map(([q, a]) => ({ q, a }));
 ---
-<Layout title={t.title} description={t.description}>
-  <section class="mt-10 rounded-3xl border border-stone-200 bg-white shadow-sm p-8">
-    <figure class="not-prose mb-6">
-      <img src="/pins/e27-b22.png" alt={t.illuAlt} width="560" height="320" loading="lazy" class="mx-auto max-h-36 object-contain" />
-    </figure>
-    <p class="text-sm font-semibold text-amber-700">{t.kicker}</p>
-    <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{t.h1}</h1>
-    <PageFreshness pathname={pathname} lang={lang} />
-    <p class="mt-4 max-w-3xl text-stone-600">{t.lead}</p>
-    <p class="mt-4 text-sm text-stone-600">
-      <a class="font-semibold text-amber-700 underline" href={t.osramHref} rel="sponsored nofollow noopener" target="_blank" data-awin-link data-awin-mid="98739">{t.osramCta}</a>
-      {' · '}
-      <a class="font-semibold text-amber-700 underline" href={t.promoPage}>{t.promoPageLabel}</a>
-    </p>
-  </section>
-  <section class="mt-10 overflow-x-auto rounded-2xl border border-stone-200 bg-white shadow-sm p-6">
-    <h2 class="text-lg font-bold">{t.tableTitle}</h2>
-    <table class="mt-4 w-full min-w-[640px] text-left text-sm">
-      <thead><tr class="border-b border-stone-200 text-stone-500">
-        {t.th.map((h) => <th class="py-2 pr-3">{h}</th>)}
-      </tr></thead>
-      <tbody>
-        {brandsListed.map((m) => (
-          <tr class="border-b border-stone-100 align-top">
-            <td class="py-2 pr-3">
-              <a class="font-semibold text-amber-800 underline" href={`${base}${m.slug}/`}>{m.name}</a>
-              {m.promoMid && mids.has(m.promoMid) && (
-                <>
-                  <br />
-                  <a class="text-xs font-semibold text-amber-700 underline" href={t.promoPage}>{t.promoLink}</a>
-                </>
-              )}
-            </td>
-            <td class="py-2 pr-3">{m.type}</td>
-            <td class="py-2 pr-3">{m.produits}</td>
-            <td class="py-2 pr-3">{m.garantie}</td>
-            <td class="py-2 pr-3">{m.avis}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-    <p class="mt-4 text-xs text-stone-500">{t.legalNote}</p>
-  </section>
-  <FaqBlock title={t.faqTitle} items={faq} />
-</Layout>
+<section class="mt-10 rounded-3xl border border-stone-200 bg-white shadow-sm p-8">
+  <figure class="not-prose mb-6">
+    <img src="/pins/e27-b22.png" alt={t.illuAlt} width="560" height="320" loading="lazy" class="mx-auto max-h-36 object-contain" />
+  </figure>
+  <p class="text-sm font-semibold text-amber-700">{t.kicker}</p>
+  <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{t.h1}</h1>
+  <PageFreshness pathname={pathname} lang={lang} />
+  <p class="mt-4 max-w-3xl text-stone-600">{t.lead}</p>
+  <p class="mt-4 text-sm text-stone-600">
+    <a class="font-semibold text-amber-700 underline" href={t.osramHref} rel="sponsored nofollow noopener" target="_blank" data-awin-link data-awin-mid="98739">{t.osramCta}</a>
+    {' · '}
+    <a class="font-semibold text-amber-700 underline" href={t.promoPage}>{t.promoPageLabel}</a>
+  </p>
+</section>
+<section class="mt-10 overflow-x-auto rounded-2xl border border-stone-200 bg-white shadow-sm p-6">
+  <h2 class="text-lg font-bold">{t.tableTitle}</h2>
+  <table class="mt-4 w-full min-w-[640px] text-left text-sm">
+    <thead><tr class="border-b border-stone-200 text-stone-500">
+      {t.th.map((h) => <th class="py-2 pr-3">{h}</th>)}
+    </tr></thead>
+    <tbody>
+      {brandsListed.map((m) => (
+        <tr class="border-b border-stone-100 align-top">
+          <td class="py-2 pr-3">
+            <a class="font-semibold text-amber-800 underline" href={`${base}${m.slug}/`}>{m.name}</a>
+            {m.promoMid && mids.has(m.promoMid) && (
+              <>
+                <br />
+                <a class="text-xs font-semibold text-amber-700 underline" href={t.promoPage}>{t.promoLink}</a>
+              </>
+            )}
+          </td>
+          <td class="py-2 pr-3">{m.type}</td>
+          <td class="py-2 pr-3">{m.produits}</td>
+          <td class="py-2 pr-3">{m.garantie}</td>
+          <td class="py-2 pr-3">{m.avis}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="mt-4 text-xs text-stone-500">{t.legalNote}</p>
+</section>
+<FaqBlock title={t.faqTitle} items={faq} />
