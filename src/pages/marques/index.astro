@@ -1,4 +1,10 @@
 ---
+import Layout from '../../layouts/Layout.astro';
 import BrandsHubPage from '../../components/hub/BrandsHubPage.astro';
+import { HUB_BRANDS } from '../../content/hub-pages-i18n';
+
+const { title, description } = HUB_BRANDS.fr;
 ---
-<BrandsHubPage lang="fr" pathname="/marques/" />
+<Layout title={title} description={description}>
+  <BrandsHubPage lang="fr" pathname="/marques/" />
+</Layout>

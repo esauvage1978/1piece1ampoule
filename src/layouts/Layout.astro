@@ -135,7 +135,12 @@ const allSchema = baseSchema.concat(schema ? (Array.isArray(schema) ? schema : [
     <link rel="canonical" href={canonical} />
     {!hasPair && /^\/(lampes-torches|eclairage-van-amenage)\//.test(_p) && <link rel="alternate" hreflang="fr" href={canonical} />}
     {!hasPair && /^\/(lampes-torches|eclairage-van-amenage)\//.test(_p) && <link rel="alternate" hreflang="x-default" href={canonical} />}
-    {hasPair && alts.map((a) => <link rel="alternate" hreflang={hrefLang(a.l)} href={siteUrl + a.href} />)}
+    {hasPair && alts.map((a) => (
+      <>
+        <link rel="alternate" hreflang={hrefLang(a.l)} href={siteUrl + a.href} />
+        {a.l === 'en' && <link rel="alternate" hreflang="en-US" href={siteUrl + a.href} />}
+      </>
+    ))}
     {hasPair && group && <link rel="alternate" hreflang="x-default" href={siteUrl + group.fr} />}
     {!hasPair && /^\/(peinture\/lumiere|eclairage-connecte)\//.test(_p) && <link rel="alternate" hreflang="fr" href={canonical} />}
     {!hasPair && /^\/(peinture\/lumiere|eclairage-connecte)\//.test(_p) && <link rel="alternate" hreflang="x-default" href={canonical} />}
@@ -182,6 +187,7 @@ const allSchema = baseSchema.concat(schema ? (Array.isArray(schema) ? schema : [
         }
       })();
     </script>
+    <script src="/geo-amazon.js" defer></script>
   </head>
   <body class="min-h-dvh overflow-x-hidden bg-[#fbf8f3] text-stone-800 antialiased">
     {showChrome && <Header lang={lang} alts={alts} />}
