@@ -10,7 +10,7 @@ export const MARQUES: Marque[] = [
 ];
 /** Libellés du tableau « Marques » par langue (fr = valeurs ci-dessus ; uk et ca réutilisent en). */
 type MarqueTxt = Pick<Marque, 'type' | 'produits' | 'garantie' | 'avis'>;
-export const MARQUES_I18N: Record<'en' | 'de' | 'es' | 'it', Record<string, MarqueTxt>> = {
+export const MARQUES_I18N: Record<'en' | 'de' | 'es' | 'it' | 'nl', Record<string, MarqueTxt>> = {
   en: {
     'philips-hue': { type: 'Manufacturer (smart lighting)', produits: '3 connected E27 bulbs', garantie: '2-year manufacturer warranty', avis: 'The benchmark for expandable smart lighting; CRI 80 only.' },
     'osram-ledvance': { type: 'Manufacturer + partner shop', produits: 'Star A75 radar bulb + official shop', garantie: '3 to 5 years depending on the range (lamps)', avis: 'Complete datasheets and long warranties on the ranges listed.' },
@@ -39,6 +39,13 @@ export const MARQUES_I18N: Record<'en' | 'de' | 'es' | 'it', Record<string, Marq
     'luminaire-fr': { type: 'Rivenditore partner', produits: 'Catalogo di lampadari, lampadine e illuminazione da esterni', garantie: 'Reso entro 30 giorni + garanzie dei produttori', avis: 'Vastissima scelta multimarca; spese di reso a carico tuo.' },
     steinel: { type: 'Produttore (sensori, esterni)', produits: '5 prodotti (applique solare, sensori, applique)', garantie: '3 anni di garanzia del produttore (5 anni su XLED home)', avis: 'Lo specialista dei sensori; leggi bene il ruolo di ogni prodotto.' },
     tapo: { type: 'Produttore (connesso Wi-Fi)', produits: 'Lampadina Wi-Fi L530E (singola o in confezione da 2)', garantie: '2 anni di garanzia TP-Link Francia', avis: 'La più economica per iniziare senza bridge; classe F.' },
+  },
+  nl: {
+    'philips-hue': { type: 'Fabrikant (slimme verlichting)', produits: '3 slimme E27-lampen', garantie: '2 jaar fabrieksgarantie', avis: 'Het referentiemerk voor uitbreidbare slimme verlichting; alleen CRI 80.' },
+    'osram-ledvance': { type: 'Fabrikant + partnerwinkel', produits: 'Star A75 radar-lamp + officiële winkel', garantie: '3 tot 5 jaar afhankelijk van de serie (lampen)', avis: 'Volledige technische fiches en lange garanties op de genoemde series.' },
+    'luminaire-fr': { type: 'Partnerwinkel', produits: 'Catalogus armaturen, lampen en buitenverlichting', garantie: '30 dagen retour + fabrieksgaranties', avis: 'Zeer brede multimerkenkeuze; retourverzending op eigen kosten.' },
+    steinel: { type: 'Fabrikant (sensoren, buiten)', produits: '5 producten (solar wandlamp, sensoren, wandlamp)', garantie: '3 jaar fabrieksgarantie (5 jaar op XLED home)', avis: 'De specialist in bewegingsdetectie; lees goed de rol van elk product.' },
+    tapo: { type: 'Fabrikant (Wi-Fi slimme verlichting)', produits: 'Wi-Fi-lamp L530E (enkel of 2-pack)', garantie: '2 jaar garantie via TP-Link Frankrijk', avis: 'De goedkoopste instap zonder hub; energieklasse F.' },
   },
 };
 export const marquesFor = (lang: string): Marque[] => {
