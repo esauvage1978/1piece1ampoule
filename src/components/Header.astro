@@ -2,6 +2,7 @@
 import Drapeau from './Drapeau.astro';
 import { groupOf } from '../content/i18n';
 import { langNavHref } from '../lib/lang-nav-href';
+import { isSearchPagePath, siteSearchConfig } from '../lib/siteSearch';
 
 const { lang = 'fr', alts = [] } = Astro.props as { lang?: string; alts?: { l: string; href: string }[] };
 const frPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -118,7 +119,9 @@ const nav =
               : lang === 'nl'
                 ? navNlBf
                 : navFr;
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const showSearchBtn = !isSearchPagePath(path);
+const searchCfg = siteSearchConfig(lang);
 const isOutil = (href: string) => /\/(outils|tools|werkzeuge|herramientas|strumenti)\//.test(href);
 const cta = nav.find((item) => isOutil(item.href));
 const liens = nav.filter((item) => item !== cta);
@@ -130,7 +133,7 @@ const currentHref = [...liens, ...(cta ? [cta] : [])]
 const navLabel = langNavLabel === 'Langue' ? 'Principale' : lang === 'de' ? 'Hauptnavigation' : lang === 'nl' ? 'Hoofdnavigatie' : lang === 'es' ? 'Principal' : lang === 'it' ? 'Principale' : 'Main';
 const brandLabel = ({ fr: '1 pièce 1 ampoule — accueil', en: '1 pièce 1 ampoule — home', uk: '1 pièce 1 ampoule — home', ca: '1 pièce 1 ampoule — home', de: '1 pièce 1 ampoule — Startseite', nl: '1 pièce 1 ampoule — home', es: '1 pièce 1 ampoule — inicio', it: '1 pièce 1 ampoule — home' } as Record<string, string>)[lang];
 ---
-<header class:list={['site-header', lang === 'fr' && 'nav-long']}>
+<header class:list={['site-header', lang === 'fr' && 'nav-long']} data-pagefind-ignore="all">
   <nav class="header-bar" aria-label={navLabel}>
     <a href={homes[lang]} class="brand" aria-label={brandLabel}>
       <span class="brand-mark" aria-hidden="true">
@@ -145,6 +148,17 @@ const brandLabel = ({ fr: '1 pièce 1 ampoule — accueil', en: '1 pièce 1 ampo
     </div>
     <div class="header-actions">
       {cta && <a class="header-cta desktop-only" href={cta.href} aria-current={currentHref === cta.href ? 'page' : undefined}>{navLabelText(cta, true)}</a>}
+      {showSearchBtn && (
+        <button
+          type="button"
+          class="header-search-btn"
+          data-search-open
+          aria-label={searchCfg.openLabel}
+          title={searchCfg.openLabel}
+        >
+          <span class="header-search-icon" aria-hidden="true"></span>
+        </button>
+      )}
       <div class="lang-dropdown header-dropdown" data-header-dropdown>
         <button type="button" class="lang-dropdown__trigger" data-dropdown-trigger aria-expanded="false" aria-controls="lang-switch-menu" aria-haspopup="true" aria-label={langNavLabel}>
           <Drapeau code={activeLang.code} />
@@ -187,6 +201,26 @@ const brandLabel = ({ fr: '1 pièce 1 ampoule — accueil', en: '1 pièce 1 ampo
   .internal-links > a.nav-bf, .mobile-menu > a.nav-bf { background: #111827; color: #ffb020; border-radius: 999px; font-weight: 800; }
   .internal-links > a.nav-bf:hover, .internal-links > a.nav-bf[aria-current='page'], .mobile-menu > a.nav-bf:hover { background: #1f2937; color: #ffe08a; }
   .header-actions { display: flex; align-items: center; gap: .45rem; margin-left: auto; flex-shrink: 0; }
+  .header-search-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; flex-shrink: 0;
+    border: 1px solid rgb(214 211 209); border-radius: 50%; background: #fff; color: rgb(28 25 23);
+    padding: 0; cursor: pointer; font-family: inherit;
+  }
+  .header-search-btn:hover { background: rgb(255 251 235); color: rgb(146 64 14); border-color: rgb(253 230 138); }
+  .header-search-btn:focus-visible { outline: 2px solid rgb(245 158 11); outline-offset: 2px; }
+  .header-search-icon {
+    position: relative; display: block;
+    width: 13px; height: 13px;
+    border: 2px solid currentColor; border-radius: 50%; box-sizing: border-box;
+    transform: translate(-1.5px, -1.5px);
+  }
+  .header-search-icon::after {
+    content: ''; position: absolute;
+    width: 7px; height: 2px; background: currentColor; border-radius: 2px;
+    right: -1.5px; bottom: -1.5px;
+    transform: rotate(45deg); transform-origin: 0% 50%;
+  }
   .header-cta { display: inline-flex; align-items: center; background: rgb(217 119 6); color: #fff; padding: .45rem .85rem; border-radius: 999px; font-weight: 700; font-size: .8125rem; text-decoration: none; white-space: nowrap; position: relative; z-index: 1; }
   .header-cta:hover { background: rgb(180 83 9); color: #fff; }
   .mobile-menu-toggle { display: none; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid rgb(214 211 209); border-radius: 50%; background: #fff; color: rgb(28 25 23); font-size: 1.05rem; padding: 0; cursor: pointer; font-family: inherit; }
@@ -201,7 +235,11 @@ const brandLabel = ({ fr: '1 pièce 1 ampoule — accueil', en: '1 pièce 1 ampo
     .mobile-menu-toggle { display: inline-flex; }
     .brand-text { font-size: .95rem; }
   }
-  @media (max-width: 1340px) {
+  @media (min-width: 1440px) {
+    .nav-long .internal-links > a { font-size: .78rem; padding-left: .24rem; padding-right: .24rem; }
+    .nav-long .header-cta { font-size: .75rem; padding: .4rem .6rem; }
+  }
+  @media (max-width: 1439px) {
     .nav-long .desktop-only { display: none !important; }
     .nav-long .mobile-menu-toggle { display: inline-flex; }
   }

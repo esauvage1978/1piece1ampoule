@@ -5,6 +5,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ArticleQuestionForm from '../components/ArticleQuestionForm.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import SiteSearchDialog from '../components/SiteSearchDialog.astro';
+import { isSearchPagePath, siteSearchConfig } from '../lib/siteSearch';
 import { pageDates, frDate, MODIFIED_BY_PATH } from '../content/dates.mjs';
 import { langOf, groupOf } from '../content/i18n';
 import { LOT3_EN_GROUPS } from '../content/tr-lot3-en';
@@ -57,6 +59,8 @@ const dates = LOT3_NEW
       ? { published: '2026-11-09', modified: '2026-11-09' }
       : pageDates(path);
 const lang = langOf(path);
+const isSearchPage = isSearchPagePath(path);
+const searchCfg = siteSearchConfig(lang);
 const htmlLang = ({ fr: 'fr', en: 'en', uk: 'en-GB', ca: 'en-CA', de: 'de', nl: 'nl', es: 'es', it: 'it' } as Record<string, string>)[lang] ?? lang;
 const hrefLang = (l: string) => ({ fr: 'fr', en: 'en', uk: 'en-GB', ca: 'en-CA', de: 'de', nl: 'nl', es: 'es', it: 'it' } as Record<string, string>)[l] ?? l;
 const pr = PAGE_RATING[ratingLangOf(lang)];
@@ -111,7 +115,21 @@ if (showCrumbs) {
     itemListElement: crumbsF.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
   });
 } else {
-  baseSchema.push({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${siteUrl}/#website`, name: 'Choisir son ampoule', alternateName: '1 pièce 1 ampoule', url: `${siteUrl}/`, inLanguage: 'fr-FR', publisher: { '@id': `${siteUrl}/#organization` } });
+  baseSchema.push({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    name: 'Choisir son ampoule',
+    alternateName: '1 pièce 1 ampoule',
+    url: `${siteUrl}/`,
+    inLanguage: 'fr-FR',
+    publisher: { '@id': `${siteUrl}/#organization` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${siteUrl}${searchCfg.path}?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  });
   baseSchema.push({ '@context': 'https://schema.org', ...org, description: 'Guides indépendants pour choisir ses ampoules et son éclairage LED pièce par pièce.', founder: author });
 }
 const allSchema = baseSchema.concat(schema ? (Array.isArray(schema) ? schema : [schema]) : []);
@@ -153,7 +171,7 @@ const allSchema = baseSchema.concat(schema ? (Array.isArray(schema) ? schema : [
     <meta property="og:title" content={title} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={ogImage} data-pagefind-meta="image[content]" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     {description && <meta name="twitter:description" content={description} />}
@@ -189,9 +207,13 @@ const allSchema = baseSchema.concat(schema ? (Array.isArray(schema) ? schema : [
     </script>
     <script src="/geo-amazon.js" defer></script>
   </head>
-  <body class="min-h-dvh overflow-x-hidden bg-[#fbf8f3] text-stone-800 antialiased">
+  <body class="min-h-dvh overflow-x-hidden bg-[#fbf8f3] text-stone-800 antialiased" data-pagefind-ignore={isSearchPage ? 'all' : undefined}>
     {showChrome && <Header lang={lang} alts={alts} />}
-    <main class="mx-auto max-w-6xl min-w-0 overflow-x-clip px-4">
+    <main
+      class="mx-auto max-w-6xl min-w-0 overflow-x-clip px-4"
+      data-pagefind-body={!noindex ? '' : undefined}
+      data-pagefind-filter={!noindex ? `market:${lang}` : undefined}
+    >
       {type === 'article' && byline && lang === 'en' && (
         <p class="mt-6 text-sm text-stone-500" data-byline>
           By <a class="font-semibold text-stone-800 hover:text-amber-700" href="/en/legal-notice/" rel="author">Emmanuel Sauvage</a>
@@ -230,7 +252,7 @@ const allSchema = baseSchema.concat(schema ? (Array.isArray(schema) ? schema : [
       )}
       <slot />
       {(showQuestion || showQuestionNomade) && <!-- page-rating-v1 -->
-<section id="pr-widget" class="pr-widget" aria-labelledby="pr-title">
+<section id="pr-widget" class="pr-widget" aria-labelledby="pr-title" data-pagefind-ignore="all">
 <style>#pr-widget{margin:1.6rem 0 1rem;padding:1rem 1.1rem;border-radius:12px;border:1px solid rgba(43,125,233,.22);background:linear-gradient(135deg,rgba(43,125,233,.07),rgba(43,125,233,.02));max-width:100%;box-sizing:border-box}#pr-title{margin:0 0 .55rem;font-size:1.05rem;line-height:1.35;font-weight:700}#pr-stars{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem}.pr-star{font:inherit;cursor:pointer;border:1px solid rgba(0,0,0,.12);background:#fff;border-radius:8px;padding:.25rem .45rem;line-height:1;font-size:1.35rem;color:#c4c9d4;transition:transform .12s,color .12s}.pr-star.on{color:#f5b301;border-color:rgba(245,179,1,.45)}.pr-star:focus-visible{outline:2px solid #2b7de9;outline-offset:2px}#pr-avg{font-size:.88rem;opacity:.85;margin-left:.25rem}#pr-thx,#pr-feed{margin-top:.65rem;font-size:.92rem}#pr-feed[hidden],#pr-thx[hidden],#pr-stars[hidden]{display:none!important}.pr-reasons{display:flex;flex-wrap:wrap;gap:.4rem;margin:.45rem 0}.pr-reasons button{font:inherit;font-size:.82rem;padding:.35rem .55rem;border-radius:999px;border:1px solid rgba(0,0,0,.14);background:#fff;cursor:pointer}.pr-reasons button.on{background:#2b7de9;color:#fff;border-color:#2b7de9}#pr-txt{width:100%;max-width:420px;margin:.45rem 0;padding:.45rem .55rem;border-radius:8px;border:1px solid rgba(0,0,0,.15);font:inherit;font-size:.88rem}#pr-send{font:inherit;font-size:.88rem;padding:.4rem .75rem;border-radius:8px;border:0;background:#2b7de9;color:#fff;cursor:pointer}@media(max-width:600px){.pr-star{font-size:1.55rem;padding:.35rem .55rem}#pr-txt{max-width:100%}}</style>
 <p id="pr-title">{pr.title}</p>
 <div id="pr-stars" role="group" aria-label="Rating">
@@ -249,6 +271,7 @@ const allSchema = baseSchema.concat(schema ? (Array.isArray(schema) ? schema : [
 <!-- /page-rating-v1 -->
 <ArticleQuestionForm lang={lang} title={title} topic={/^\/peinture\//.test(path) ? 'paint' : 'lighting'} />}
     </main>
+    {showChrome && !isSearchPage && <SiteSearchDialog locale={lang} />}
     {showChrome && <Footer lang={lang} />}
 
     <CookieConsent lang={lang} />
