@@ -37,6 +37,11 @@ const faqTx = {
     ['C’è un codice promozionale OSRAM attivo?', 'Le offerte con data sono elencate nella pagina dei codici promozionali. Uno sconto conta solo se compare nel carrello prima del pagamento.'],
     ['Hue o Tapo per iniziare?', 'Tapo (Wi-Fi) per una o due lampadine senza bridge; Hue (Zigbee) per tutta la casa e bianchi più affidabili.'],
   ],
+  nl: [
+    ['Welke garantie geldt voor LED-lampen in de EU?', 'Twee jaar wettelijke conformiteitsgarantie bij de verkoper in de EU, plus een eventuele fabrieksgarantie op de verpakking.'],
+    ['Is er een actieve OSRAM-actiecode?', 'Gedateerde aanbiedingen staan op de pagina met actiecodes. Een korting telt alleen als hij in het winkelmandje staat vóór het afrekenen.'],
+    ['Hue of Tapo om te beginnen?', 'Tapo (Wi-Fi) voor één of twee lampen zonder hub; Hue (Zigbee) voor het hele huis en betrouwbaardere wittonen.'],
+  ],
 } as Record<string, string[][]>;
 const faq = (faqTx[lang] ?? faqTx.en).map(([q, a]) => ({ q, a }));
 ---

@@ -54,31 +54,31 @@ export const TR_PRIORITY_NL: EnPage[] = [
     description: "Winkelfiche Lampenwelt/Luminaire.fr. Bijgewerkt 23/10/2026.",
     h1: "Luminaire.fr: onze winkelbeoordeling",
     lead: "Franse shop van Lampenwelt GmbH (Fulda). Multimerken — breder assortiment hang- en wandlampen dan op Amazon.",
-    body: `<h2>Catalogue</h2>
-<p>Indoor fittings (pendants, ceiling, wall, floor, spots), outdoor lighting (bollards, solar, motion), bulbs, smart home and seasonal décor. Featured brands include Lindby, Lucande, Arcchio, Prios, EGLO, Paulmann, Philips, Philips Hue, OSRAM, SLV, <a href="/nl/merken/steinel/">Steinel</a>, plus design names (Artemide, FLOS, Louis Poulsen, Foscarini…).</p>
-<h2>Delivery (France mainland — source Luminaire.fr, 23/10/2026)</h2>
+    body: `<h2>Catalogus</h2>
+<p>Binnenverlichting (hang-, plafond-, wand-, vloer- en spotarmaturen), buitenverlichting (paaltjes, solar, beweging), lampen, slim huis en seizoensdecor. Merken o. a. Lindby, Lucande, Arcchio, Prios, EGLO, Paulmann, Philips, Philips Hue, OSRAM, SLV, <a href="/nl/merken/steinel/">Steinel</a>, plus designnamen (Artemide, FLOS, Louis Poulsen, Foscarini…).</p>
+<h2>Levering (Frankrijk vasteland — bron Luminaire.fr, 23/10/2026)</h2>
 <ul>
-<li>Standard DPD, or GLS parcel shop (held 5–8 days depending on shop).</li>
-<li><strong>Bulky items: €39.90 per order</strong>, even when standard delivery is free; no parcel shop for bulky lines.</li>
-<li>Metropolitan France only (no overseas territories).</li>
-<li>Lead time depends on stock; tracking email when shipped. Prices incl. French VAT.</li>
+<li>Standaard DPD of GLS-pakketpunt (5–8 dagen bewaring afhankelijk van het punt).</li>
+<li><strong>Grote/volumineuze artikelen: € 39,90 per bestelling</strong>, ook als standaardlevering gratis is; geen pakketpunt voor volumineuze artikelen.</li>
+<li>Alleen Europees Frankrijk (geen overzeese gebieden).</li>
+<li>Levertijd afhankelijk van voorraad; trackingmail bij verzending. Prijzen incl. Franse btw.</li>
 </ul>
-<h2>Returns and support</h2>
+<h2>Retour en support</h2>
 <ul>
-<li><strong>30 days to return</strong> without giving a reason: 14 days legal withdrawal plus 16 days voluntary return.</li>
-<li>Return shipping paid by the customer (shown on the returns portal).</li>
-<li>Legal conformity warranty from Lampenwelt, plus manufacturers’ warranties (dedicated page on the site).</li>
-<li>Customer service: phone +33 9 77 55 39 95, email or contact form.</li>
+<li><strong>30 dagen retour</strong> zonder opgave van reden: 14 dagen wettelijke bedenktijd plus 16 dagen vrijwillige retour.</li>
+<li>Retourverzending op kosten van de klant (staat op het retourportaal).</li>
+<li>Wettelijke conformiteitsgarantie van Lampenwelt, plus fabrieksgaranties (eigen pagina op de site).</li>
+<li>Klantenservice: telefoon +33 9 77 55 39 95, e-mail of contactformulier.</li>
 </ul>
-<p class="en-note">Sources: luminaire.fr shipping and T&amp;C (art. 7), checked 23/10/2026. UK readers: this merchant ships within France; use it when buying for a French property or compare UK retailers locally.</p>
-<h2>Strengths and limits</h2>
-<table><thead><tr><th>Strengths</th><th>Limits</th></tr></thead><tbody>
-<tr><td>Very wide range, entry level to design</td><td>Paid returns</td></tr>
-<tr><td>30-day return window (twice the legal minimum in France)</td><td>€39.90 bulky delivery fee</td></tr>
-<tr><td>Parcel shop for small parcels</td><td>No overseas French delivery</td></tr>
-<tr><td>Seasonal sales, when a dated offer is live</td><td>Promo codes often exclude design brands. None verified on 9 November 2026</td></tr>
+<p class="en-note">Bronnen: luminaire.fr verzending en algemene voorwaarden (art. 7), gecontroleerd op 23/10/2026. Deze winkel levert binnen Europees Frankrijk.</p>
+<h2>Sterke punten en beperkingen</h2>
+<table><thead><tr><th>Sterke punten</th><th>Beperkingen</th></tr></thead><tbody>
+<tr><td>Zeer breed assortiment, instap tot design</td><td>Betaalde retourzending</td></tr>
+<tr><td>30 dagen retourtermijn (twee keer het wettelijke minimum in Frankrijk)</td><td>€ 39,90 toeslag voor zware levering</td></tr>
+<tr><td>Pakketpunt voor kleine pakketten</td><td>Geen levering naar Franse overzeese gebieden</td></tr>
+<tr><td>Seizoensuitverkoop bij een gedateerde actie</td><td>Actiecodes sluiten vaak designmerken uit. Geen enkele gecontroleerd op 9 november 2026</td></tr>
 </tbody></table>
-<p>We use Luminaire.fr when we need a specific fitting (dining pendant, IP44 bathroom wall light, garden bollard) rather than a bulb alone. Measure before ordering large pieces. For bulbs only, Amazon UK or the <a href="/nl/merken/osram-ledvance/">OSRAM shop</a> is often simpler.</p>
+<p>We gebruiken Luminaire.fr als we een specifiek armatuur nodig hebben (eetkamerhanglamp, IP44 badkamerwandlamp, tuinpaaltje) en niet alleen een lamp. Meet grote armaturen op vóór het bestellen. Alleen voor lampen zijn Amazon.nl of de <a href="/nl/merken/osram-ledvance/">OSRAM-winkel</a> vaak eenvoudiger.</p>
 <p>Geen gecontroleerde code op 9 november 2026. De midseizoensactie eindigde op 25 oktober 2026. Een korting telt alleen als ze op het totaal staat. De winkel levert binnen Frankrijk. Acties, als die er zijn: <a href="/nl/actiecodes/">actiecodes</a>.</p>`,
   },
   {
@@ -99,28 +99,28 @@ export const TR_PRIORITY_NL: EnPage[] = [
     description: "Cadeau zonder verkeerde fitting: E27, GU10, Wi-Fi 2,4 GHz of Zigbee. Vier ideeën (Hue, Tapo).",
     h1: "Cadeau-ideeën: slimme lampen",
     lead: "Een slimme lamp is een goed cadeau als hij past en werkt met de router of telefoon van de ontvanger. Drie vragen volstaan.",
-    body: `<h2>Three questions before buying</h2>
+    body: `<h2>Drie vragen vóór de aankoop</h2>
 <ol>
-<li><strong>Which base?</strong> E27 in most pendants, E14 for small shades, GU10 for spot fittings. See <a href="/nl/gidsen/lampfittingen-e27-e14-gu10/">bulb bases</a>.</li>
-<li><strong>Which radio?</strong> Wi-Fi works without a hub but needs the router’s <strong>2.4 GHz Wi-Fi</strong> band (many IoT devices do not join 5 GHz). <strong>Zigbee</strong> needs a hub (Hue Bridge, some smart speakers) but scales better with many bulbs. Philips Hue also works over <strong>Bluetooth</strong> for up to about ten bulbs in one room.</li>
-<li><strong>White only or colour?</strong> Tunable white suits daily use; colour is mainly for mood and TV sync.</li>
+<li><strong>Welke fitting?</strong> E27 in de meeste hanglampen, E14 voor kleine kapjes, GU10 voor spots. Zie <a href="/nl/gidsen/lampfittingen-e27-e14-gu10/">lampfittingen</a>.</li>
+<li><strong>Welke draadloze techniek?</strong> Wi-Fi werkt zonder hub maar vereist de <strong>2,4 GHz Wi-Fi</strong> van de router (veel IoT-apparaten koppelen niet op 5 GHz). <strong>Zigbee</strong> vereist een hub (Hue Bridge, sommige slimme speakers) maar schaalt beter met veel lampen. Philips Hue werkt ook via <strong>Bluetooth</strong> met tot circa tien lampen in één ruimte.</li>
+<li><strong>Alleen wit of kleur?</strong> Instelbaar wit past bij dagelijks gebruik; kleur vooral voor sfeer en TV-sync.</li>
 </ol>
-<h2>Who gets what</h2>
-<table><thead><tr><th>Profile</th><th>Idea</th><th>Verified data</th></tr></thead><tbody>
-<tr><td>Beginner, no hub</td><td>Tapo L530E (Wi-Fi, colour)</td><td>8.7 W (60 W equivalent), dimmable, no hub</td></tr>
-<tr><td>Try Hue on a budget</td><td>Hue White E27 806 lm, 2-pack</td><td>EPREL 739280: 806 lm, 7.5 W, 2700 K, CRI 80, class F</td></tr>
-<tr><td>Dark winter mornings</td><td>Hue White Ambiance E27 1100 lm</td><td>EPREL 2187086: 1100 lm, 8.1 W, standby 0.1 W, class D</td></tr>
-<tr><td>Film and colour fan</td><td>Hue White &amp; Color starter kit E27</td><td>Model 9290024688A: 1055 lm, 11 W, 2000–6500 K + colours; bridge and remote in box</td></tr>
+<h2>Wie krijgt wat</h2>
+<table><thead><tr><th>Profiel</th><th>Idee</th><th>Geverifieerde gegevens</th></tr></thead><tbody>
+<tr><td>Beginner, zonder hub</td><td>Tapo L530E (Wi-Fi, kleur)</td><td>8,7 W (60 W-equivalent), dimbaar, zonder hub</td></tr>
+<tr><td>Hue goedkoop proberen</td><td>Hue White E27 806 lm, 2-pack</td><td>EPREL 739280: 806 lm, 7,5 W, 2700 K, CRI 80, klasse F</td></tr>
+<tr><td>Donkere winterochtenden</td><td>Hue White Ambiance E27 1100 lm</td><td>EPREL 2187086: 1100 lm, 8,1 W, standby 0,1 W, klasse D</td></tr>
+<tr><td>Film- en kleurfan</td><td>Hue White &amp; Color starterkit E27</td><td>Model 9290024688A: 1055 lm, 11 W, 2000–6500 K + kleuren; bridge en afstandsbediening in de doos</td></tr>
 </tbody></table>
-<h2>Verified picks (Amazon UK)</h2>
-<a class="en-amz" href="https://www.amazon.nl/dp/B08GDC99PX?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B08GDC99PX" data-product="Tapo L530E Wi-Fi colour E27">Prijs op Amazon.nl bekijken</a><a class="en-amz" href="https://www.amazon.nl/dp/B099NPGWCQ?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NPGWCQ" data-product="Hue White E27 2-pack">Prijs op Amazon.nl bekijken</a><a class="en-amz" href="https://www.amazon.nl/dp/B0FJ8VXHRX?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B0FJ8VXHRX" data-product="Hue White Ambiance 1100 lm">Prijs op Amazon.nl bekijken</a><a class="en-amz" href="https://www.amazon.nl/dp/B099NRLRG3?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NRLRG3" data-product="Hue White & Color starter kit">Prijs op Amazon.nl bekijken</a><p class="en-note">Listing data from manufacturer/Amazon pages checked 23 October 2026. Prices change — verify before buying. As an Amazon Associate I earn from qualifying purchases.</p>
-<h2>So it works on Christmas morning</h2>
+<h2>Gecontroleerde aanbevelingen (Amazon.nl)</h2>
+<a class="en-amz" href="https://www.amazon.nl/dp/B08GDC99PX?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B08GDC99PX" data-product="Tapo L530E Wi-Fi colour E27">Prijs op Amazon.nl bekijken</a><a class="en-amz" href="https://www.amazon.nl/dp/B099NPGWCQ?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NPGWCQ" data-product="Hue White E27 2-pack">Prijs op Amazon.nl bekijken</a><a class="en-amz" href="https://www.amazon.nl/dp/B0FJ8VXHRX?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B0FJ8VXHRX" data-product="Hue White Ambiance 1100 lm">Prijs op Amazon.nl bekijken</a><a class="en-amz" href="https://www.amazon.nl/dp/B099NRLRG3?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NRLRG3" data-product="Hue White & Color starter kit">Prijs op Amazon.nl bekijken</a><p class="en-note">Productgegevens van fabrikant- en Amazon-pagina’s, gecontroleerd op 23 oktober 2026. Prijzen wijzigen — controleer vóór aankoop. Als Amazon-partner verdienen wij aan in aanmerking komende aankopen.</p>
+<h2>Zo werkt het met Kerst</h2>
 <ul>
-<li>Include the gift receipt — wrong base means an easy swap.</li>
-<li>Smart bulbs need permanent power: the wall switch stays ON, or add a wireless remote. See <a href="/nl/gidsen/slimme-schakelaar-zonder-nul-compatibiliteit/">smart switch without neutral</a>.</li>
-<li>On a legacy dimmer, smart bulbs flicker — remove the dimmer or lock it at full.</li>
+<li>Cadeaubon bijvoegen — verkeerde fitting is makkelijk te ruilen.</li>
+<li>Slimme lampen hebben permanent stroom nodig: wandschakelaar blijft aan, of voeg een draadloze afstandsbediening toe. Zie <a href="/nl/gidsen/slimme-schakelaar-zonder-nul-compatibiliteit/">slimme schakelaar zonder nul</a>.</li>
+<li>Op een oude dimmer flikkeren slimme lampen — verwijder de dimmer of zet hem op maximum.</li>
 </ul>
-<p>More: <a href="/nl/merken/philips-hue/">Philips Hue brand page</a>, winter lighting on the French site.</p>`,
+<p>Meer: <a href="/nl/merken/philips-hue/">Philips Hue-merkpagina</a>, winterverlichting op de Franse site.</p>`,
   },
   {
     path: 'gidsen/slimme-schakelaar-zonder-nul-compatibiliteit',
@@ -156,29 +156,29 @@ export const TR_PRIORITY_NL: EnPage[] = [
     description: "Philips Hue (Signify): White, Ambiance, Color, Bluetooth vs bridge.",
     h1: "Philips Hue: merkoverzicht",
     lead: "Referentie voor slimme lampen in Europa. EPREL-cijfers, Hue Bridge, garantie.",
-    body: `<h2>Official EPREL data (bulbs we compare)</h2>
-<table><thead><tr><th>Model</th><th>Flux</th><th>Power</th><th>Colour</th><th>CRI</th><th>Class</th><th>EPREL</th></tr></thead><tbody>
-<tr><td>White E27 806 lm</td><td>806 lm</td><td>7.5 W on (9 W max listed)</td><td>2700 K fixed</td><td>80</td><td>F</td><td><a href="https://eprel.ec.europa.eu/qr/739280" rel="nofollow noopener" target="_blank">739280</a></td></tr>
-<tr><td>White Ambiance E27</td><td>1100 lm at 4000 K</td><td>8.1 W (0.1 W standby)</td><td>1000–20000 K tunable</td><td>≥80</td><td>D</td><td><a href="https://eprel.ec.europa.eu/qr/2187086" rel="nofollow noopener" target="_blank">2187086</a></td></tr>
-<tr><td>White &amp; Color kit</td><td>1055 lm useful</td><td>11 W (0.5 W network standby)</td><td>2000–6500 K + colour</td><td>80</td><td>F</td><td>9290024688A sheet</td></tr>
+    body: `<h2>Officiële EPREL-gegevens (lampen in vergelijking)</h2>
+<table><thead><tr><th>Model</th><th>Lichtstroom</th><th>Vermogen</th><th>Kleur</th><th>CRI</th><th>Klasse</th><th>EPREL</th></tr></thead><tbody>
+<tr><td>White E27 806 lm</td><td>806 lm</td><td>7,5 W aan (9 W max. vermeld)</td><td>2700 K vast</td><td>80</td><td>F</td><td><a href="https://eprel.ec.europa.eu/qr/739280" rel="nofollow noopener" target="_blank">739280</a></td></tr>
+<tr><td>White Ambiance E27</td><td>1100 lm bij 4000 K</td><td>8,1 W (0,1 W standby)</td><td>1000–20000 K instelbaar</td><td>≥80</td><td>D</td><td><a href="https://eprel.ec.europa.eu/qr/2187086" rel="nofollow noopener" target="_blank">2187086</a></td></tr>
+<tr><td>White &amp; Color-kit</td><td>1055 lm nuttig</td><td>11 W (0,5 W netwerk-standby)</td><td>2000–6500 K + kleur</td><td>80</td><td>F</td><td>9290024688A datasheet</td></tr>
 </tbody></table>
-<h2>Strengths</h2>
+<h2>Sterke punten</h2>
 <ul>
-<li>White Ambiance ≈136 lm/W (1100 lm / 8.1 W) — best energy class among our connected picks.</li>
-<li>No hub to start: Bluetooth controls up to ~10 bulbs from the phone.</li>
-<li>With Hue Bridge (Zigbee): remote access, automations, larger homes.</li>
-<li>White fixed, tunable white, or colour ranges.</li>
+<li>White Ambiance ≈136 lm/W (1100 lm / 8,1 W) — beste energieklasse onder onze verbonden keuzes.</li>
+<li>Start zonder hub: Bluetooth bestuurt tot circa 10 lampen vanaf de telefoon.</li>
+<li>Met Hue Bridge (Zigbee): op afstand, automatiseringen, grotere woningen.</li>
+<li>Vast wit, instelbaar wit of kleurbereik.</li>
 </ul>
-<h2>Limits</h2>
+<h2>Beperkingen</h2>
 <ul>
-<li>White 806 lm and Color ≈107 and 96 lm/W — class F.</li>
-<li>Standby 0.1–0.5 W per bulb (up to ~4.4 kWh/year each if always powered).</li>
-<li>CRI 80 — fine for living rooms, tight for kitchen worktops or mirrors.</li>
-<li>Remote access and advanced automations need the Bridge (included in starter kits).</li>
-<li>2-year manufacturer warranty on 3 h/day average use; software not covered.</li>
+<li>White 806 lm en Color ≈107 en 96 lm/W — klasse F.</li>
+<li>Standby 0,1–0,5 W per lamp (tot circa 4,4 kWh/jaar bij permanente spanning).</li>
+<li>CRI 80 — prima in de woonkamer, krap voor keukenblad of spiegel.</li>
+<li>Op afstand en geavanceerde automatisering vereisen de Bridge (in starterkits).</li>
+<li>2 jaar fabrieksgarantie bij gemiddeld 3 u/dag gebruik; software uitgesloten.</li>
 </ul>
-<p>Support: Philips Hue help line 00800 7445 4775 (EU). Our picks: <a class="en-amz" href="https://www.amazon.nl/dp/B099NPGWCQ?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NPGWCQ" data-product="Hue White 2-pack">Prijs op Amazon.nl bekijken</a> <a class="en-amz" href="https://www.amazon.nl/dp/B0FJ8VXHRX?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B0FJ8VXHRX" data-product="White Ambiance">Prijs op Amazon.nl bekijken</a> <a class="en-amz" href="https://www.amazon.nl/dp/B099NRLRG3?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NRLRG3" data-product="Color starter kit">Prijs op Amazon.nl bekijken</a><p class="en-note">Listing data from manufacturer/Amazon pages checked 23 October 2026. Prices change — verify before buying. As an Amazon Associate I earn from qualifying purchases.</p>
-<p>Compare Wi-Fi: <a href="/nl/gidsen/smarte-lampen-cadeau-ideeen/">cadeaugids slimme lampen</a>. Zigbee vs Wi-Fi on the French <a href="https://1piece1ampoule.fr/articles/ampoule-connectee-wifi-ou-zigbee/">article</a>.</p>`,
+<p>Support: Philips Hue-hulplijn 00800 7445 4775 (EU). Onze keuzes: <a class="en-amz" href="https://www.amazon.nl/dp/B099NPGWCQ?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NPGWCQ" data-product="Hue White 2-pack">Prijs op Amazon.nl bekijken</a> <a class="en-amz" href="https://www.amazon.nl/dp/B0FJ8VXHRX?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B0FJ8VXHRX" data-product="White Ambiance">Prijs op Amazon.nl bekijken</a> <a class="en-amz" href="https://www.amazon.nl/dp/B099NRLRG3?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NRLRG3" data-product="Color starter kit">Prijs op Amazon.nl bekijken</a><p class="en-note">Productgegevens van fabrikant- en Amazon-pagina’s, gecontroleerd op 23 oktober 2026. Prijzen wijzigen — controleer vóór aankoop. Als Amazon-partner verdienen wij aan in aanmerking komende aankopen.</p>
+<p>Wi-Fi vergelijken: <a href="/nl/gidsen/smarte-lampen-cadeau-ideeen/">cadeaugids slimme lampen</a>. Zigbee vs. Wi-Fi in het Franse <a href="https://1piece1ampoule.fr/articles/ampoule-connectee-wifi-ou-zigbee/">artikel</a>.</p>`,
   },
   {
     path: 'merken/osram-ledvance',
@@ -188,25 +188,25 @@ export const TR_PRIORITY_NL: EnPage[] = [
     description: "OSRAM Star A75 Motion Sensor: 1055 lm, radar 3 m.",
     h1: "OSRAM (LEDVANCE): merkoverzicht",
     lead: "Consumentenlampen van LEDVANCE GmbH. Radar-lamp voor gang of kelder zonder extra bedrading.",
-    body: `<h2>Featured product: Star A75 Motion Sensor E27</h2>
+    body: `<h2>Uitgelicht product: Star A75 Motion Sensor E27</h2>
 <table><tbody>
-<tr><th>Flux / power</th><td>1,055 lm for 10 W (105 lm/W), 75 W equivalent</td></tr>
-<tr><th>Colour / CRI</th><td>4000 K cool white, CRI 80</td></tr>
-<tr><th>Sensor</th><td>Radar (microwave), up to 3 m on 90°, works through glass/plastic shades</td></tr>
-<tr><th>Behaviour</th><td>On below 20 lx, off 30 s after last motion</td></tr>
-<tr><th>Limits</th><td>Not dimmable; wall switch must stay ON</td></tr>
+<tr><th>Lichtstroom / vermogen</th><td>1.055 lm bij 10 W (105 lm/W), 75 W-equivalent</td></tr>
+<tr><th>Kleur / CRI</th><td>4000 K koel wit, CRI 80</td></tr>
+<tr><th>Sensor</th><td>Radar (microgolf), tot 3 m op 90°, werkt door glas/plastic kappen</td></tr>
+<tr><th>Gedrag</th><td>Aan onder 20 lx, uit 30 s na laatste beweging</td></tr>
+<tr><th>Beperkingen</th><td>Niet dimbaar; wandschakelaar moet aan blijven</td></tr>
 </tbody></table>
-<p class="en-note">Source: LEDVANCE datasheet “LED Star Classic A 75 Motion Sensor 10W 840 E27”, 23/10/2026.</p>
+<p class="en-note">Bron: LEDVANCE-datasheet « LED Star Classic A 75 Motion Sensor 10W 840 E27 », 23/10/2026.</p>
 <a class="en-amz" href="https://www.amazon.nl/dp/B0FGD6H3NZ?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B0FGD6H3NZ" data-product="OSRAM Star A75 Motion Sensor E27">Prijs op Amazon.nl bekijken</a>
-<h2>Strengths and limits</h2>
+<h2>Sterke punten en beperkingen</h2>
 <ul>
-<li>Sensor inside the bulb — no extra wiring for cellar, hall or stairs.</li>
-<li>Radar sees through closed globes where PIR fails.</li>
-<li>Public datasheets and long commercial warranties (3–5 years on many lamp families).</li>
-<li>3 m range only — not for a long hallway; 4000 K is harsh for living rooms; 30 s off delay fixed.</li>
+<li>Sensor in de lamp — geen extra bedrading voor kelder, gang of trap.</li>
+<li>Radar ziet door gesloten kappen waar PIR faalt.</li>
+<li>Openbare datasheets en lange commerciële garanties (3–5 jaar op veel lampfamilies).</li>
+<li>Alleen 3 m bereik — niet voor een lange gang; 4000 K hard in woonkamers; vaste uit-vertraging van 30 s.</li>
 </ul>
-<h2>Warranty (LEDVANCE FR pages, 23/10/2026)</h2>
-<p>LED Classic Energy A/B/C up to 5 years; many STAR families 3 years; luminaires 3–10 years depending on range. Star A75 Motion family: rely on minimum 2-year seller conformity if not listed explicitly.</p>
+<h2>Garantie (LEDVANCE FR-pagina’s, 23/10/2026)</h2>
+<p>LED Classic Energy A/B/C tot 5 jaar; veel STAR-families 3 jaar; armaturen 3–10 jaar afhankelijk van serie. Star A75 Motion-familie: minimaal 2 jaar conformiteit bij verkoper als niet expliciet vermeld.</p>
 <p>Promo: code <strong>ALLSTARS</strong> −25% on OSRAM shop “All Stars” selection until 31/10/2026 — <a href="/nl/actiecodes/">details</a>.</p>`,
   },
   {
@@ -324,23 +324,23 @@ el('eq-result').innerHTML='<p><strong>Target flux:</strong> about <strong>'+lm.t
     description: "XSolar L-S ONE 150 lm, NightMatic, IS 360-1 — datasheet.",
     h1: "Steinel: merkoverzicht",
     lead: "Duits merk voor bewegingsmelder, schemerschakelaar en buitenlampen.",
-    body: `<h2>Products we cite (manufacturer datasheets, 23/10/2026)</h2>
-<table><thead><tr><th>Product</th><th>Role</th><th>Key data</th></tr></thead><tbody>
-<tr><td>XSolar L-S ONE (081973)</td><td>Solar wall with PIR</td><td>150 lm, 3000 K, 1.2 W; IR 140°, 8 m tangential / 2 m radial; LiFePO4 3000 mAh; IP44, IK03 — <a class="en-amz" href="https://www.amazon.nl/dp/B0B272H45X?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B0B272H45X" data-product="XSolar L-S ONE Amazon UK">Prijs op Amazon.nl bekijken</a></td></tr>
-<tr><td>XSolar LH-N (035730)</td><td>Solar house number</td><td>4 LEDs marker, 4000 K; dusk 2 lx; IP44</td></tr>
-<tr><td>L 12 M (069155)</td><td>E27 wall lamp, no sensor</td><td>Bulb not included, max 60 W; IP44</td></tr>
-<tr><td>NightMatic 2000 (550417)</td><td>Dusk switch</td><td>2–30 lx threshold; 1000 W resistive, max 4 LED lamps; 0.8 W; IP54</td></tr>
-<tr><td>IS 360-1 DE (032845)</td><td>Ceiling motion sensor</td><td>360°, Ø8 m / Ø4 m; 8 s–35 min; 2–2000 lx; LED &gt;8 W: 350 W; IP54</td></tr>
+    body: `<h2>Producten die we citeren (fabrikantdatasheets, 23/10/2026)</h2>
+<table><thead><tr><th>Product</th><th>Rol</th><th>Kerngegevens</th></tr></thead><tbody>
+<tr><td>XSolar L-S ONE (081973)</td><td>Solar-wandlamp met PIR</td><td>150 lm, 3000 K, 1,2 W; IR 140°, 8 m tangentieel / 2 m radiaal; LiFePO4 3000 mAh; IP44, IK03 — <a class="en-amz" href="https://www.amazon.nl/dp/B0B272H45X?tag=manuso0607-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B0B272H45X" data-product="XSolar L-S ONE">Prijs op Amazon.nl bekijken</a></td></tr>
+<tr><td>XSolar LH-N (035730)</td><td>Solar huisnummer</td><td>4 LED-markering, 4000 K; schemer 2 lx; IP44</td></tr>
+<tr><td>L 12 M (069155)</td><td>E27 wandlamp, geen sensor</td><td>Lamp niet inbegrepen, max. 60 W; IP44</td></tr>
+<tr><td>NightMatic 2000 (550417)</td><td>Schemerschakelaar</td><td>Drempel 2–30 lx; 1000 W ohmse last, max. 4 LED-lampen; 0,8 W; IP54</td></tr>
+<tr><td>IS 360-1 DE (032845)</td><td>Plafondbewegingssensor</td><td>360°, Ø8 m / Ø4 m; 8 s–35 min; 2–2000 lx; LED &gt;8 W: 350 W; IP54</td></tr>
 </tbody></table>
-<p class="en-note">EU list prices on 2echoix (second grade) were €70.59, €57.19, €23.39, €41.99 on 22/10/2026 — may change; not UK prices.</p>
-<h2>Strengths and limits</h2>
+<p class="en-note">EU-lijstprijzen op 2echoix (tweedekans) waren € 70,59, € 57,19, € 23,39 en € 41,99 op 22/10/2026 — kunnen wijzigen.</p>
+<h2>Sterke punten en beperkingen</h2>
 <ul>
-<li>Precise settings (IS 360-1: 8 s to 35 min, 2–2000 lx).</li>
-<li>Detailed LED load limits on datasheets.</li>
-<li>LiFePO4 on XSolar range; <strong>3-year manufacturer warranty</strong> in France (5 years XLED home line).</li>
-<li>XSolar 150 lm only finds the lock — not aisle lighting; L 12 M has <em>no</em> sensor despite similar names.</li>
+<li>Nauwkeurige instellingen (IS 360-1: 8 s tot 35 min, 2–2000 lx).</li>
+<li>Gedetailleerde LED-lastgrenzen op datasheets.</li>
+<li>LiFePO4 op XSolar-lijn; <strong>3 jaar fabrieksgarantie</strong> in Frankrijk (5 jaar XLED home-lijn).</li>
+<li>XSolar 150 lm vindt alleen het slot — geen gangverlichting; L 12 M heeft <em>geen</em> sensor ondanks vergelijkbare namen.</li>
 </ul>
-<p>Radar-in-bulb alternative: <a href="/nl/merken/osram-ledvance/">OSRAM motion bulb</a>. Outdoor guide on French site.</p>`,
+<p>Radar-in-de-lamp-alternatief: <a href="/nl/merken/osram-ledvance/">OSRAM-bewegingslamp</a>. Buitengids op de Franse site.</p>`,
   },
   {
     path: 'ruimtes',
@@ -413,26 +413,26 @@ el('eq-result').innerHTML='<p><strong>Target flux:</strong> about <strong>'+lm.t
     description: "Zones gang: entree, donker stuk, hoek, vloer.",
     h1: "Gangverlichting",
     lead: "Gang in zones — entree, donker stuk, hoek, vloer — kelvin en CRI afstemmen.",
-    body: `<h2>Quick summary</h2>
+    body: `<h2>Kort overzicht</h2>
 <ul>
-<li>Dark stretches: often <strong>3500–4000 K</strong> plus several sources to avoid pools of shadow.</li>
-<li>Corners: indirect wall light beats a single downlight.</li>
-<li>Floor: discreet skirting or marker lights for night trips.</li>
-<li>High <strong>CRI</strong> keeps door colours and paint true.</li>
+<li>Donkere stukken: vaak <strong>3500–4000 K</strong> plus meerdere bronnen om schaduwvlekken te vermijden.</li>
+<li>Hoeken: indirecte wandverlichting beter dan één downlight.</li>
+<li>Vloer: discrete plint- of markerlampen voor ’s nachts.</li>
+<li>Hoge <strong>CRI</strong> laat deuren en verfkleuren natuurlijk overkomen.</li>
 </ul>
-<h2>Long narrow hall — avoid the tunnel</h2>
+<h2>Lange smalle gang — vermijd het tunnelgevoel</h2>
 <ul>
-<li>Space luminaires along the length; large gaps create a “spot-spot” rhythm.</li>
-<li>Downlight-only schemes leave walls dark — use wall washers or LED strip behind a cornice.</li>
-<li>Low floor markers improve safety without glare.</li>
+<li>Armaturen over de lengte verdelen; grote tussenruimtes geven een «spot-spot»-ritme.</li>
+<li>Alleen downlights laat muren donker — gebruik wallwashers of LED-strip achter een koof.</li>
+<li>Lage vloermarkers verbeteren veiligheid zonder verblinding.</li>
 </ul>
-<h2>Common mistakes</h2>
+<h2>Veelgemaakte fouten</h2>
 <ul>
-<li>One ceiling spot: loses the bend and casts facial shadow.</li>
-<li>Too cool a white: feels flat and unwelcoming.</li>
-<li>No dimming: cannot soften light at night.</li>
+<li>Eén plafondspot: verliest de bocht en werpt schaduw in het gezicht.</li>
+<li>Te koel wit: voelt vlak en ongastvrij.</li>
+<li>Geen dimmen: ’s avonds het licht niet kunnen zachtzetten.</li>
 </ul>
-<p>Lux method: <a href="/nl/handleidingen/lux-lumen-per-ruimte-berekenen/">lumens and lux</a>. Motion bulb idea: <a href="/nl/merken/osram-ledvance/">OSRAM radar E27</a> (3 m range limit). French detail: <a href="https://1piece1ampoule.fr/pieces/couloir/">couloir page</a>.</p>`,
+<p>Lux-methode: <a href="/nl/handleidingen/lux-lumen-per-ruimte-berekenen/">lumen en lux</a>. Idee bewegingslamp: <a href="/nl/merken/osram-ledvance/">OSRAM-radar E27</a> (bereik max. 3 m). Frans detail: <a href="https://1piece1ampoule.fr/pieces/couloir/">couloir-pagina</a>.</p>`,
   },
   {
     path: 'artikelen/schemerlamp',

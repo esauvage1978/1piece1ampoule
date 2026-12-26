@@ -22,27 +22,27 @@ export const TR_PRIORITY_DE: EnPage[] = [
     lead: "Das Deckenlicht erhellt die Küche, aber Sie kochen mit dem Rücken zur Lampe — Ihr Körper wirft Schatten auf die Platte. Die Lösung: Licht unter den Hängeschränken, zwischen Ihnen und der Arbeitsfläche.",
     body: `<h2>Drei Zahlen merken</h2>
 <ul>
-<li><strong>500 lux</strong> auf der Arbeitsplatte zum Schneiden und Lesen von Rezepten — our “detailed task” benchmark in <a href="/de/anleitungen/lux-lumen-pro-raum-berechnen/">Lux pro Raum</a>.</li>
-<li><strong>420 lm per metre</strong> Mindestwert: for a 3.0 × 0.6 m worktop, 500 lx × 1.8 m² × factor 1.4 (close source) ≈ 1,260 lm, i.e. 420 lm/m of cabinet run.</li>
-<li><strong>4000 K and CRI (Farbwiedergabeindex (CRI)) ≥ 80</strong> (90 if you can) to judge food without a colour cast — see <a href="/de/ratgeber/farbtemperatur-kelvin/">Farbtemperatur</a> and <a href="/de/ratgeber/farbwiedergabe-cri-ra/">CRI</a>.</li>
+<li><strong>500 lux</strong> auf der Arbeitsplatte zum Schneiden und Lesen von Rezepten — unsere Richtwerte für Feinarbeit in <a href="/de/anleitungen/lux-lumen-pro-raum-berechnen/">Lux pro Raum</a>.</li>
+<li><strong>420 lm pro Meter</strong> Mindestwert: bei einer Platte 3,0 × 0,6 m gilt 500 lx × 1,8 m² × Faktor 1,4 (nahe Quelle) ≈ 1.260 lm, also 420 lm/m Schranklänge.</li>
+<li><strong>4000 K und CRI (Farbwiedergabeindex) ≥ 80</strong> (90 wenn möglich), um Lebensmittel ohne Farbstich zu beurteilen — siehe <a href="/de/ratgeber/farbtemperatur-kelvin/">Farbtemperatur</a> und <a href="/de/ratgeber/farbwiedergabe-cri-ra/">CRI</a>.</li>
 </ul>
 <h2>Drei Netz-LED-Leisten im Vergleich</h2>
-<p>Lumen pro Meter = angegebener Lichtstrom ÷ length (Herstellerangaben, geprüft 23.10.2026). Alle Leisten liegen über 420 lm/m; entscheidend sind Farbe, Montage und Länge.</p>
-<table><thead><tr><th>Product</th><th>Power</th><th>Lichtstrom</th><th>lm/m (berechnet)</th><th>Colour</th><th>Verkettbar</th></tr></thead><tbody>
-<tr><td>DA LIGHT swivel bar 56 cm <a class="en-amz" href="https://www.amazon.de/dp/B07H7HB6LG?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B07H7HB6LG" data-product="DA LIGHT 56 cm bar">Preis auf Amazon.de prüfen</a></td><td>230 V, switch</td><td>560 lm</td><td>1,000 lm/m</td><td>3000 / 4000 / 6000 K</td><td>Ja, verkettbar</td></tr>
-<tr><td>SEBSON kitchen bar 60 cm <a class="en-amz" href="https://www.amazon.de/dp/B01LZEWUT7?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B01LZEWUT7" data-product="SEBSON 60 cm bar">Preis auf Amazon.de prüfen</a></td><td>230 V, plug + switch</td><td>715 lm (11 W)</td><td>1,192 lm/m</td><td>3000 K</td><td>Eine Leiste pro Steckdose</td></tr>
+<p>Lumen pro Meter = angegebener Lichtstrom ÷ Länge (Herstellerangaben, geprüft 23.10.2026). Alle Leisten liegen über 420 lm/m; entscheidend sind Farbe, Montage und Länge.</p>
+<table><thead><tr><th>Produkt</th><th>Stromversorgung</th><th>Lichtstrom</th><th>lm/m (berechnet)</th><th>Farbe</th><th>Verkettbar</th></tr></thead><tbody>
+<tr><td>DA LIGHT schwenkbare Leiste 56 cm <a class="en-amz" href="https://www.amazon.de/dp/B07H7HB6LG?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B07H7HB6LG" data-product="DA LIGHT 56 cm bar">Preis auf Amazon.de prüfen</a></td><td>230 V, Schalter</td><td>560 lm</td><td>1,000 lm/m</td><td>3000 / 4000 / 6000 K</td><td>Ja, verkettbar</td></tr>
+<tr><td>SEBSON Küchenleiste 60 cm <a class="en-amz" href="https://www.amazon.de/dp/B01LZEWUT7?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B01LZEWUT7" data-product="SEBSON 60 cm bar">Preis auf Amazon.de prüfen</a></td><td>230 V, Stecker + Schalter</td><td>715 lm (11 W)</td><td>1,192 lm/m</td><td>3000 K</td><td>Eine Leiste pro Steckdose</td></tr>
 <tr><td>Oktaplex Riga 28 cm <a class="en-amz" href="https://www.amazon.de/dp/B0CGRC4GQ9?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B0CGRC4GQ9" data-product="Oktaplex Riga 28 cm">Preis auf Amazon.de prüfen</a></td><td>230 V</td><td>370 lm (4 W)</td><td>1,321 lm/m</td><td>4000 K</td><td>Ja, erweiterbar</td></tr>
 </tbody></table>
-<p><strong>Empfehlung:</strong> DA LIGHT — 1,000 lm/m (more than double the target), three whites including 4000 K, swivel head toward the splashback, linkable bars on one plug.</p>
+<p><strong>Empfehlung:</strong> DA LIGHT — 1.000 lm/m (mehr als doppelt so viel wie das Ziel), drei Weißtöne inkl. 4000 K, schwenkbarer Kopf zur Spritzwand, verkettbare Leisten an einer Steckdose.</p>
 <h2>Keine Steckdose unter den Schränken?</h2>
-<p>A rechargeable bar (e.g. OUILA 60 cm on the French site) suits backup use; if the maker does not publish lumens, do not rely on it as the main worktop light.</p>
+<p>Eine aufladbare Leiste (z. B. OUILA 60 cm auf der französischen Seite) eignet sich als Reserve; wenn der Hersteller keine Lumen angibt, nicht als Hauptlicht der Arbeitsplatte nutzen.</p>
 <h2>Leiste oder LED-Streifen?</h2>
-<p>A bar screws in and plugs in — about 15 minutes. Strip in an aluminium profile gives a continuous line but needs a sized 24 V driver. See <a href="/de/anleitungen/led-streifen-unter-haengeschraenken/">under-cabinet LED strip</a>.</p>
+<p>Eine Leiste schraubt und steckt man an — etwa 15 Minuten. Streifen im Aluminiumprofil ergibt eine durchgehende Linie, braucht aber einen passenden 24-V-Treiber. Siehe <a href="/de/anleitungen/led-streifen-unter-haengeschraenken/">LED-Streifen unter Hängeschränken</a>.</p>
 <h2>Montage</h2>
 <ul>
-<li>As far <strong>forward</strong> on the wall unit as possible so light hits the board, not only the splashback.</li>
-<li>One bar per cabinet run, leaving 2–3 cm at each end for end caps.</li>
-<li>Nothing over the sink without the right <a href="/de/ratgeber/ip-schutzarten-bad-aussen/">IP rating</a>.</li>
+<li>So weit wie möglich nach <strong>vorn</strong> am Hängeschrank, damit das Licht auf die Platte fällt, nicht nur auf die Spritzwand.</li>
+<li>Eine Leiste pro Schranklänge, 2–3 cm Platz an jedem Ende für Endkappen.</li>
+<li>Nichts über der Spüle ohne die passende <a href="/de/ratgeber/ip-schutzarten-bad-aussen/">IP-Schutzart</a>.</li>
 </ul>
 <p>Allgemeine Küchenbeleuchtung: siehe <a href="/de/zonen/kuechenarbeitsplatte/">Arbeitsplatte</a>. Weitere Zonen auf der französischen <a href="https://1piece1ampoule.fr/zones/">Übersicht</a>.</p>`,
   },
@@ -54,31 +54,31 @@ export const TR_PRIORITY_DE: EnPage[] = [
     description: "Händlersteckbrief Lampenwelt/Luminaire.fr: Katalog, DPD/GLS, 39,90 € Sperrgut, 30 Tage Rückgabe. Stand 23.10.2026.",
     h1: "Luminaire.fr: unser Händlerüberblick",
     lead: "Luminaire.fr ist der französische Shop der Lampenwelt GmbH (Fulda). Multimarken-Händler — größere Auswahl an Pendeln und Wandleuchten als bei Amazon, wenn ein bestimmter Stil gesucht wird.",
-    body: `<h2>Catalogue</h2>
-<p>Indoor fittings (pendants, ceiling, wall, floor, spots), outdoor lighting (bollards, solar, motion), bulbs, smart home and seasonal décor. Featured brands include Lindby, Lucande, Arcchio, Prios, EGLO, Paulmann, Philips, Philips Hue, OSRAM, SLV, <a href="/de/marken/steinel/">Steinel</a>, plus design names (Artemide, FLOS, Louis Poulsen, Foscarini…).</p>
-<h2>Delivery (France mainland — source Luminaire.fr, 23/10/2026)</h2>
+    body: `<h2>Katalog</h2>
+<p>Innenleuchten (Pendel, Decke, Wand, Stehleuchten, Spots), Außenbeleuchtung (Poller, Solar, Bewegung), Lampen, Smart Home und Saisondeko. Marken u. a. Lindby, Lucande, Arcchio, Prios, EGLO, Paulmann, Philips, Philips Hue, OSRAM, SLV, <a href="/de/marken/steinel/">Steinel</a>, dazu Designnamen (Artemide, FLOS, Louis Poulsen, Foscarini…).</p>
+<h2>Lieferung (Festland Frankreich — Quelle Luminaire.fr, 23/10/2026)</h2>
 <ul>
-<li>Standard DPD, or GLS parcel shop (held 5–8 days depending on shop).</li>
-<li><strong>Bulky items: €39.90 per order</strong>, even when standard delivery is free; no parcel shop for bulky lines.</li>
-<li>Metropolitan France only (no overseas territories).</li>
-<li>Lead time depends on stock; tracking email when shipped. Prices incl. French VAT.</li>
+<li>Standard DPD oder GLS-Paketshop (5–8 Tage Aufbewahrung je nach Shop).</li>
+<li><strong>Sperrgut: 39,90 € pro Bestellung</strong>, auch wenn Standardversand gratis ist; kein Paketshop für Sperrgut.</li>
+<li>Nur französisches Festland (keine Überseegebiete).</li>
+<li>Lieferzeit abhängig vom Lager; Tracking-E-Mail beim Versand. Preise inkl. französischer MwSt.</li>
 </ul>
-<h2>Returns and support</h2>
+<h2>Rückgabe und Support</h2>
 <ul>
-<li><strong>30 days to return</strong> without giving a reason: 14 days legal withdrawal plus 16 days voluntary return.</li>
-<li>Return shipping paid by the customer (shown on the returns portal).</li>
-<li>Legal conformity warranty from Lampenwelt, plus manufacturers’ warranties (dedicated page on the site).</li>
-<li>Customer service: phone +33 9 77 55 39 95, email or contact form.</li>
+<li><strong>30 Tage Rückgabe</strong> ohne Angabe von Gründen: 14 Tage gesetzliches Widerrufsrecht plus 16 Tage freiwillige Rückgabe.</li>
+<li>Rücksendung auf Kosten des Kunden (im Rückgabeportal angegeben).</li>
+<li>Gesetzliche Konformitätsgarantie von Lampenwelt plus Herstellergarantien (eigene Seite).</li>
+<li>Kundenservice: Telefon +33 9 77 55 39 95, E-Mail oder Kontaktformular.</li>
 </ul>
-<p class="en-note">Sources: luminaire.fr shipping and T&amp;C (art. 7), checked 23/10/2026. UK readers: this merchant ships within France; use it when buying for a French property or compare UK retailers locally.</p>
-<h2>Stärken and limits</h2>
+<p class="en-note">Quellen: luminaire.fr Versand und AGB (Art. 7), geprüft 23/10/2026. Dieser Händler liefert innerhalb des französischen Festlands.</p>
+<h2>Stärken und Grenzen</h2>
 <table><thead><tr><th>Stärken</th><th>Grenzen</th></tr></thead><tbody>
-<tr><td>Very wide range, entry level to design</td><td>Paid returns</td></tr>
-<tr><td>30-day return window (twice the legal minimum in France)</td><td>€39.90 bulky delivery fee</td></tr>
-<tr><td>Parcel shop for small parcels</td><td>No overseas French delivery</td></tr>
-<tr><td>Seasonal sales, when a dated offer is live</td><td>Promo codes often exclude design brands. None verified on 9 November 2026</td></tr>
+<tr><td>Sehr breites Sortiment, Einstieg bis Design</td><td>Rücksendung kostenpflichtig</td></tr>
+<tr><td>30 Tage Rückgabefrist (doppelt so lang wie das gesetzliche Minimum in Frankreich)</td><td>39,90 € Sperrgutgebühr</td></tr>
+<tr><td>Paketshop für kleine Pakete</td><td>Keine Lieferung in französische Überseegebiete</td></tr>
+<tr><td>Saisonale Aktionen, wenn ein befristetes Angebot läuft</td><td>Gutscheine schließen oft Designmarken aus. Am 9. November 2026 keiner verifiziert</td></tr>
 </tbody></table>
-<p>We use Luminaire.fr when we need a specific fitting (dining pendant, IP44 bathroom wall light, garden bollard) rather than a bulb alone. Measure before ordering large pieces. For bulbs only, Amazon UK or the <a href="/de/marken/osram-ledvance/">OSRAM shop</a> is often simpler.</p>
+<p>Wir nutzen Luminaire.fr, wenn wir eine bestimmte Leuchte brauchen (Esszimmerpendel, IP44-Badwandlampe, Gartenpoller) und nicht nur eine Lampe. Vor großen Stücken messen. Nur für Lampen sind oft Amazon.de oder der <a href="/de/marken/osram-ledvance/">OSRAM-Shop</a> einfacher.</p>
 <p>Kein geprüfter Gutscheincode am 9. November 2026. Das Zwischensaison-Angebot endete am 25. Oktober 2026. Ein Rabatt zählt nur, wenn er auf der Summe steht. Der Shop liefert innerhalb Frankreichs. Aktuelle Angebote, falls vorhanden: <a href="/de/aktionscodes/">Aktionscodes</a>.</p>`,
   },
   {
@@ -99,28 +99,28 @@ export const TR_PRIORITY_DE: EnPage[] = [
     description: "Verbundene Lampe verschenken: Sockel, Wi-Fi 2,4 GHz oder Zigbee, mit oder ohne Bridge. Vier geprüfte Ideen (Hue, Tapo).",
     h1: "Geschenkideen: smarte Lampen",
     lead: "Eine smarte Lampe ist ein gutes Geschenk, wenn sie in die Leuchte passt und mit Router oder Handy der beschenkten Person funktioniert. Drei Fragen reichen.",
-    body: `<h2>Three questions before buying</h2>
+    body: `<h2>Drei Fragen vor dem Kauf</h2>
 <ol>
-<li><strong>Welcher Sockel?</strong> E27 in most pendants, E14 for small shades, GU10 for spot fittings. See <a href="/de/ratgeber/lampensockel-e27-e14-gu10/">bulb bases</a>.</li>
-<li><strong>Welche Funkverbindung?</strong> Wi-Fi works without a hub but needs the router’s <strong>2.4 GHz Wi-Fi</strong> band (many IoT devices do not join 5 GHz). <strong>Zigbee</strong> needs a hub (Hue Bridge, some smart speakers) but scales better with many bulbs. Philips Hue also works over <strong>Bluetooth</strong> for up to about ten bulbs in one room.</li>
-<li><strong>Nur Weiß oder Farbe?</strong> Tunable white suits daily use; colour is mainly for mood and TV sync.</li>
+<li><strong>Welcher Sockel?</strong> E27 in den meisten Pendeln, E14 für kleine Schirme, GU10 für Spots. Siehe <a href="/de/ratgeber/lampensockel-e27-e14-gu10/">Lampensockel</a>.</li>
+<li><strong>Welche Funkverbindung?</strong> WLAN funktioniert ohne Bridge, braucht aber das <strong>2,4-GHz-WLAN</strong> des Routers (viele IoT-Geräte nutzen kein 5 GHz). <strong>Zigbee</strong> braucht einen Hub (Hue Bridge, manche Smart Speaker), skaliert aber besser mit vielen Lampen. Philips Hue geht auch per <strong>Bluetooth</strong> mit bis zu etwa zehn Lampen in einem Raum.</li>
+<li><strong>Nur Weiß oder Farbe?</strong> Einstellbares Weiß passt zum Alltag; Farbe vor allem für Stimmung und TV-Sync.</li>
 </ol>
 <h2>Welches Geschenk für wen</h2>
-<table><thead><tr><th>Profile</th><th>Idea</th><th>Verified data</th></tr></thead><tbody>
-<tr><td>Beginner, no hub</td><td>Tapo L530E (Wi-Fi, colour)</td><td>8.7 W (60 W equivalent), dimmable, no hub</td></tr>
-<tr><td>Try Hue on a budget</td><td>Hue White E27 806 lm, 2-pack</td><td>EPREL 739280: 806 lm, 7.5 W, 2700 K, CRI 80, class F</td></tr>
-<tr><td>Dark winter mornings</td><td>Hue White Ambiance E27 1100 lm</td><td>EPREL 2187086: 1100 lm, 8.1 W, standby 0.1 W, class D</td></tr>
-<tr><td>Film and colour fan</td><td>Hue White &amp; Color starter kit E27</td><td>Model 9290024688A: 1055 lm, 11 W, 2000–6500 K + colours; bridge and remote in box</td></tr>
+<table><thead><tr><th>Profil</th><th>Idee</th><th>Geprüfte Daten</th></tr></thead><tbody>
+<tr><td>Einsteiger, ohne Hub</td><td>Tapo L530E (WLAN, Farbe)</td><td>8,7 W (60-W-Äquivalent), dimmbar, ohne Hub</td></tr>
+<tr><td>Hue günstig testen</td><td>Hue White E27 806 lm, 2er-Pack</td><td>EPREL 739280: 806 lm, 7,5 W, 2700 K, CRI 80, Klasse F</td></tr>
+<tr><td>Dunkle Wintermorgen</td><td>Hue White Ambiance E27 1100 lm</td><td>EPREL 2187086: 1100 lm, 8,1 W, Standby 0,1 W, Klasse D</td></tr>
+<tr><td>Film- und Farbfan</td><td>Hue White &amp; Color Starter-Kit E27</td><td>Modell 9290024688A: 1055 lm, 11 W, 2000–6500 K + Farben; Bridge und Fernbedienung in der Box</td></tr>
 </tbody></table>
-<h2>Geprüfte Empfehlungen (Amazon UK)</h2>
-<a class="en-amz" href="https://www.amazon.de/dp/B08GDC99PX?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B08GDC99PX" data-product="Tapo L530E Wi-Fi colour E27">Preis auf Amazon.de prüfen</a><a class="en-amz" href="https://www.amazon.de/dp/B099NPGWCQ?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NPGWCQ" data-product="Hue White E27 2-pack">Preis auf Amazon.de prüfen</a><a class="en-amz" href="https://www.amazon.de/dp/B0FJ8VXHRX?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B0FJ8VXHRX" data-product="Hue White Ambiance 1100 lm">Preis auf Amazon.de prüfen</a><a class="en-amz" href="https://www.amazon.de/dp/B099NRLRG3?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NRLRG3" data-product="Hue White & Color starter kit">Preis auf Amazon.de prüfen</a><p class="en-note">Listing data from manufacturer/Amazon pages checked 23 October 2026. Prices change — verify before buying. As an Amazon Associate I earn from qualifying purchases.</p>
+<h2>Geprüfte Empfehlungen (Amazon.de)</h2>
+<a class="en-amz" href="https://www.amazon.de/dp/B08GDC99PX?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B08GDC99PX" data-product="Tapo L530E Wi-Fi colour E27">Preis auf Amazon.de prüfen</a><a class="en-amz" href="https://www.amazon.de/dp/B099NPGWCQ?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NPGWCQ" data-product="Hue White E27 2-pack">Preis auf Amazon.de prüfen</a><a class="en-amz" href="https://www.amazon.de/dp/B0FJ8VXHRX?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B0FJ8VXHRX" data-product="Hue White Ambiance 1100 lm">Preis auf Amazon.de prüfen</a><a class="en-amz" href="https://www.amazon.de/dp/B099NRLRG3?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NRLRG3" data-product="Hue White & Color starter kit">Preis auf Amazon.de prüfen</a><p class="en-note">Produktdaten von Hersteller- und Amazon-Seiten, geprüft am 23. Oktober 2026. Preise ändern sich — vor dem Kauf prüfen. Als Amazon-Partner verdienen wir an qualifizierten Käufen.</p>
 <h2>Damit es am Feiertag funktioniert</h2>
 <ul>
-<li>Include the gift receipt — wrong base means an easy swap.</li>
-<li>Smart bulbs need permanent power: the wall switch stays ON, or add a wireless remote. See <a href="/de/ratgeber/smarter-schalter-ohne-neutral-kompatibilitaet/">smart switch without neutral</a>.</li>
-<li>On a legacy dimmer, smart bulbs flicker — remove the dimmer or lock it at full.</li>
+<li>Geschenkbeleg beilegen — falscher Sockel lässt sich leicht tauschen.</li>
+<li>Smarte Lampen brauchen Dauerstrom: Wandschalter bleibt an oder Funk-Fernbedienung nutzen. Siehe <a href="/de/ratgeber/smarter-schalter-ohne-neutral-kompatibilitaet/">smarter Schalter ohne Neutralleiter</a>.</li>
+<li>Am alten Dimmer flackern smarte Lampen — Dimmer entfernen oder auf Maximum stellen.</li>
 </ul>
-<p>More: <a href="/de/marken/philips-hue/">Philips Hue brand page</a>, winter lighting on the French site.</p>`,
+<p>Mehr: <a href="/de/marken/philips-hue/">Philips-Hue-Markenseite</a>, Winterbeleuchtung auf der französischen Seite.</p>`,
   },
   {
     path: 'ratgeber/smarter-schalter-ohne-neutral-kompatibilitaet',
@@ -156,29 +156,29 @@ export const TR_PRIORITY_DE: EnPage[] = [
     description: "Philips Hue (Signify): White, Ambiance, Color E27, Bluetooth vs Bridge, Standby, Garantie EU.",
     h1: "Philips Hue: unsere Markeneinschätzung",
     lead: "Philips Hue ist Signifys verbundene Beleuchtung — Referenz für smarte Lampen in Europa. Modelle, EPREL-Zahlen, Nutzen der Hue Bridge, Garantie.",
-    body: `<h2>Offizielle EPREL-Daten (bulbs we compare)</h2>
-<table><thead><tr><th>Model</th><th>Flux</th><th>Power</th><th>Colour</th><th>CRI</th><th>Class</th><th>EPREL</th></tr></thead><tbody>
-<tr><td>White E27 806 lm</td><td>806 lm</td><td>7.5 W on (9 W max listed)</td><td>2700 K fixed</td><td>80</td><td>F</td><td><a href="https://eprel.ec.europa.eu/qr/739280" rel="nofollow noopener" target="_blank">739280</a></td></tr>
-<tr><td>White Ambiance E27</td><td>1100 lm at 4000 K</td><td>8.1 W (0.1 W standby)</td><td>1000–20000 K tunable</td><td>≥80</td><td>D</td><td><a href="https://eprel.ec.europa.eu/qr/2187086" rel="nofollow noopener" target="_blank">2187086</a></td></tr>
-<tr><td>White &amp; Color kit</td><td>1055 lm useful</td><td>11 W (0.5 W network standby)</td><td>2000–6500 K + colour</td><td>80</td><td>F</td><td>9290024688A sheet</td></tr>
+    body: `<h2>Offizielle EPREL-Daten (Lampen im Vergleich)</h2>
+<table><thead><tr><th>Modell</th><th>Lichtstrom</th><th>Leistung</th><th>Farbe</th><th>CRI</th><th>Klasse</th><th>EPREL</th></tr></thead><tbody>
+<tr><td>White E27 806 lm</td><td>806 lm</td><td>7,5 W im Betrieb (9 W max. angegeben)</td><td>2700 K fest</td><td>80</td><td>F</td><td><a href="https://eprel.ec.europa.eu/qr/739280" rel="nofollow noopener" target="_blank">739280</a></td></tr>
+<tr><td>White Ambiance E27</td><td>1100 lm bei 4000 K</td><td>8,1 W (0,1 W Standby)</td><td>1000–20000 K einstellbar</td><td>≥80</td><td>D</td><td><a href="https://eprel.ec.europa.eu/qr/2187086" rel="nofollow noopener" target="_blank">2187086</a></td></tr>
+<tr><td>White &amp; Color Kit</td><td>1055 lm nutzbar</td><td>11 W (0,5 W Netzwerk-Standby)</td><td>2000–6500 K + Farbe</td><td>80</td><td>F</td><td>9290024688A Datenblatt</td></tr>
 </tbody></table>
 <h2>Stärken</h2>
 <ul>
-<li>White Ambiance ≈136 lm/W (1100 lm / 8.1 W) — best energy class among our connected picks.</li>
-<li>No hub to start: Bluetooth controls up to ~10 bulbs from the phone.</li>
-<li>With Hue Bridge (Zigbee): remote access, automations, larger homes.</li>
-<li>White fixed, tunable white, or colour ranges.</li>
+<li>White Ambiance ≈136 lm/W (1100 lm / 8,1 W) — beste Energieklasse unter unseren verbundenen Tipps.</li>
+<li>Start ohne Bridge: Bluetooth steuert bis zu etwa 10 Lampen vom Handy.</li>
+<li>Mit Hue Bridge (Zigbee): Fernzugriff, Automationen, größere Wohnungen.</li>
+<li>Festes Weiß, einstellbares Weiß oder Farbgamut.</li>
 </ul>
 <h2>Grenzen</h2>
 <ul>
-<li>White 806 lm and Color ≈107 and 96 lm/W — class F.</li>
-<li>Standby 0.1–0.5 W per bulb (up to ~4.4 kWh/year each if always powered).</li>
-<li>CRI 80 — fine for living rooms, tight for kitchen worktops or mirrors.</li>
-<li>Remote access and advanced automations need the Bridge (included in starter kits).</li>
-<li>2-year manufacturer warranty on 3 h/day average use; software not covered.</li>
+<li>White 806 lm und Color ≈107 bzw. 96 lm/W — Klasse F.</li>
+<li>Standby 0,1–0,5 W pro Lampe (bis etwa 4,4 kWh/Jahr bei Dauerstrom).</li>
+<li>CRI 80 — gut fürs Wohnzimmer, knapp für Küchenplatte oder Spiegel.</li>
+<li>Fernzugriff und erweiterte Automationen brauchen die Bridge (in Starter-Kits enthalten).</li>
+<li>2 Jahre Herstellergarantie bei 3 h/Tag Durchschnitt; Software ausgeschlossen.</li>
 </ul>
-<p>Support: Philips Hue help line 00800 7445 4775 (EU). Our picks: <a class="en-amz" href="https://www.amazon.de/dp/B099NPGWCQ?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NPGWCQ" data-product="Hue White 2-pack">Preis auf Amazon.de prüfen</a> <a class="en-amz" href="https://www.amazon.de/dp/B0FJ8VXHRX?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B0FJ8VXHRX" data-product="White Ambiance">Preis auf Amazon.de prüfen</a> <a class="en-amz" href="https://www.amazon.de/dp/B099NRLRG3?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NRLRG3" data-product="Color starter kit">Preis auf Amazon.de prüfen</a><p class="en-note">Listing data from manufacturer/Amazon pages checked 23 October 2026. Prices change — verify before buying. As an Amazon Associate I earn from qualifying purchases.</p>
-<p>Compare Wi-Fi: <a href="/de/ratgeber/smarte-lampen-geschenkideen/">gift guide</a>. Zigbee vs Wi-Fi on the French <a href="https://1piece1ampoule.fr/articles/ampoule-connectee-wifi-ou-zigbee/">article</a>.</p>`,
+<p>Support: Philips-Hue-Hotline 00800 7445 4775 (EU). Unsere Tipps: <a class="en-amz" href="https://www.amazon.de/dp/B099NPGWCQ?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NPGWCQ" data-product="Hue White 2-pack">Preis auf Amazon.de prüfen</a> <a class="en-amz" href="https://www.amazon.de/dp/B0FJ8VXHRX?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B0FJ8VXHRX" data-product="White Ambiance">Preis auf Amazon.de prüfen</a> <a class="en-amz" href="https://www.amazon.de/dp/B099NRLRG3?tag=roboteducat00-21" rel="nofollow sponsored noopener" target="_blank" data-asin="B099NRLRG3" data-product="Color starter kit">Preis auf Amazon.de prüfen</a><p class="en-note">Produktdaten von Hersteller- und Amazon-Seiten, geprüft am 23. Oktober 2026. Preise ändern sich — vor dem Kauf prüfen. Als Amazon-Partner verdienen wir an qualifizierten Käufen.</p>
+<p>WLAN vergleichen: <a href="/de/ratgeber/smarte-lampen-geschenkideen/">Geschenkratgeber</a>. Zigbee vs. WLAN im französischen <a href="https://1piece1ampoule.fr/articles/ampoule-connectee-wifi-ou-zigbee/">Artikel</a>.</p>`,
   },
   {
     path: 'marken/osram-ledvance',
