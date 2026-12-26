@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { pageDates } from './src/content/dates.mjs';
 import { sitemapLinks } from './src/i18n/sitemap-links.mjs';
+import { isSearchPagePath } from './src/lib/siteSearch.ts';
 
 const SITE = process.env.SITE ?? 'https://1piece1ampoule.fr';
 /** @type {Set<string>} */
@@ -23,7 +24,9 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => {
-        const m = new URL(page).pathname.match(/^\/meilleur\/([^/]+)\/$/);
+        const pathname = new URL(page).pathname;
+        if (isSearchPagePath(pathname)) return false;
+        const m = pathname.match(/^\/meilleur\/([^/]+)\/$/);
         const ok = !m || MEILLEUR_INDEXABLES.includes(m[1]);
         if (ok) sitemapPaths.add(new URL(page).pathname);
         return ok;

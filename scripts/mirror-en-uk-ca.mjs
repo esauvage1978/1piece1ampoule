@@ -28,6 +28,23 @@ const LOCS = {
 };
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+const SEARCH_SITEMAP_SKIP = /^\/(en|uk|ca)\/search\/$/;
+
+/** Attributs Pagefind / recherche : EN → miroir UK ou CA. */
+function applySearchMirror(html, loc) {
+  if (loc !== 'uk' && loc !== 'ca') return html;
+  return html
+    .replaceAll('data-pagefind-filter="market:en"', `data-pagefind-filter="market:${loc}"`)
+    .replaceAll('data-search-locale="en"', `data-search-locale="${loc}"`)
+    .replaceAll('data-search-path="/en/search/"', `data-search-path="/${loc}/search/"`)
+    .replaceAll('&quot;market&quot;:&quot;en&quot;', `&quot;market&quot;:&quot;${loc}&quot;`)
+    .replaceAll('&quot;locale&quot;:&quot;en&quot;', `&quot;locale&quot;:&quot;${loc}&quot;`)
+    .replaceAll('&quot;/en/search/&quot;', `&quot;/${loc}/search/&quot;`)
+    .replaceAll('"market":"en"', `"market":"${loc}"`)
+    .replaceAll('"locale":"en"', `"locale":"${loc}"`)
+    .replaceAll('"/en/search/"', `"/${loc}/search/"`);
+}
+
 function walk(dir, out = []) {
   if (!existsSync(dir)) return out;
   for (const n of readdirSync(dir)) {
@@ -86,6 +103,7 @@ function rewrite(html, loc) {
     pageExists(`/${loc}/${rest}`) || pageExists(`/en/${rest}`) ? `${a}=${q}/${loc}/${rest}${q}` : m,
   );
   out = goMarche(amazonMarche(out, loc), loc);
+  out = applySearchMirror(out, loc);
   return out.replace(/\u0000ALT(\d+)\u0000/g, (_, i) => alts[Number(i)]);
 }
 
@@ -97,6 +115,7 @@ function normaliser(html, loc) {
   const alts = [];
   out = out.replace(HREF_ALT, (t) => `\u0000ALT${alts.push(t) - 1}\u0000`);
   out = goMarche(amazonMarche(out, loc), loc);
+  out = applySearchMirror(out, loc);
   return out.replace(/\u0000ALT(\d+)\u0000/g, (_, i) => alts[Number(i)]);
 }
 
@@ -172,8 +191,11 @@ for (const f of readdirSync(DIST).filter((n) => /^sitemap.*\.xml$/.test(n) && !/
   const ajout = [];
   for (const [, bloc, loc] of xml.matchAll(/(<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>)/g)) {
     if (!loc.startsWith(`${SITE}/en/`)) continue;
+    const relLoc = loc.slice(SITE.length);
+    if (SEARCH_SITEMAP_SKIP.test(relLoc)) continue;
     for (const l of Object.keys(LOCS)) {
       const u = loc.replace(`${SITE}/en/`, `${SITE}/${l}/`);
+      if (SEARCH_SITEMAP_SKIP.test(u.slice(SITE.length))) continue;
       if (existing.has(u) || !pageExists(u.slice(SITE.length))) continue;
       ajout.push(bloc.replace(`<loc>${loc}</loc>`, `<loc>${u}</loc>`));
       existing.add(u);
