@@ -18,7 +18,7 @@ const href = asin ? amazonProductUrl(asin, locale) : keywords ? amazonSearchUrl(
 {href ? <a
   href={href}
   class:list={[
-    'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-amber-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300',
+    'amazon-btn inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold shadow-sm focus:outline-none',
     className,
   ]}
   rel="sponsored nofollow noopener"
@@ -31,3 +31,44 @@ const href = asin ? amazonProductUrl(asin, locale) : keywords ? amazonSearchUrl(
   {label}
   <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M11 3h6v6h-2V6.4l-6.3 6.3-1.4-1.4L13.6 5H11V3ZM4 5h5v2H5v8h8v-4h2v6H3V5h1Z"/></svg>
 </a> : null}
+
+<style is:global>
+  a.amazon-btn {
+    background: #f59e0b !important;
+    background-image: none !important;
+    color: #0c0a09 !important;
+    text-decoration: none !important;
+    -webkit-text-decoration: none !important;
+  }
+  a.amazon-btn:hover,
+  a.amazon-btn:active,
+  a.amazon-btn:focus-visible:hover,
+  a.amazon-btn:focus-visible:active {
+    background: #fbbf24 !important;
+    color: #0c0a09 !important;
+  }
+  a.amazon-btn:focus-visible {
+    background: #f59e0b !important;
+    color: #0c0a09 !important;
+    box-shadow: 0 0 0 2px #fafaf9, 0 0 0 4px #0c0a09;
+  }
+  a.amazon-btn:focus-visible:hover,
+  a.amazon-btn:focus-visible:active {
+    box-shadow: 0 0 0 2px #fafaf9, 0 0 0 4px #0c0a09;
+  }
+  .prose-article a.amazon-btn,
+  .prose-article a.amazon-btn:hover,
+  .prose-article a.amazon-btn:active,
+  .prose-article a.amazon-btn:focus-visible,
+  .tableau.empile tbody tr a.amazon-btn,
+  html[data-theme="dark"] a.amazon-btn,
+  html[data-theme="dark"] .prose-article a.amazon-btn,
+  [style*="background:#0f172a"] a.amazon-btn,
+  [style*="background: #0f172a"] a.amazon-btn,
+  [style*="background:#1e293b"] a.amazon-btn,
+  [style*="background:#11222d"] a.amazon-btn,
+  [style*="background:#0f1e26"] a.amazon-btn {
+    color: #0c0a09 !important;
+    text-decoration: none !important;
+  }
+</style>
