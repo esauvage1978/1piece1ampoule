@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import HeroAmazonPair from '../HeroAmazonPair.astro';
 import LumensKelvinIrcTool from '../LumensKelvinIrcTool.astro';
 import FaqBlock from '../FaqBlock.astro';
 import CrossLinkOutilsDepannage from '../CrossLinkOutilsDepannage.astro';
@@ -39,9 +40,22 @@ const enQuickPicks = lang === 'en'
       },
     ]
   : [];
+const enToolsHeroAmazon = enQuickPicks.slice(0, 2).map((pick) => ({
+  asin: pick.asin,
+  product: pick.name,
+  placement: 'en-tools-hero',
+}));
 ---
 <Layout title={t.title} description={t.description}>
   <section class="mt-10">
+    {lang === 'en' && (
+      <div class="mb-4">
+        <HeroAmazonPair items={enToolsHeroAmazon} lang="en" />
+        <p class="mt-2 text-sm">
+          <a class="font-semibold text-amber-700 underline hover:text-amber-800" href="#quick-picks">See all quick picks ↓</a>
+        </p>
+      </div>
+    )}
     <figure class="not-prose mb-6 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
       <img src="/pins/lumens.png" alt={t.illuAlt} width="640" height="400" loading="lazy" class="mx-auto max-h-48 w-auto object-contain p-6" />
     </figure>

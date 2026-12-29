@@ -1,3 +1,10 @@
+export type ArticleHeroCta = {
+  asin: string;
+  label: string;
+  placement: string;
+  decision?: { badge: string; label: string; placement: string };
+};
+
 export type Article = {
   slug: string;
   short: string;
@@ -8,6 +15,8 @@ export type Article = {
   asins: string[];
   related: string[];
   faq: { q: string; a: string }[];
+  heroCtas?: ArticleHeroCta[];
+  heroDecisionTitle?: string;
 };
 
 export const CATEGORIES = ['Dépannage', 'Comparer', 'Meilleurs choix', 'Guides pratiques'] as const;
@@ -69,6 +78,13 @@ export const ARTICLES: Article[] = [
     title: 'GU10 ou GU5.3 (MR16) : différences et lequel choisir', h1: 'GU10 ou GU5.3 : quelle ampoule pour tes spots ?',
     description: 'GU10 en 230 V ou GU5.3 en 12 V : reconnaître les broches, le problème du transformateur, l’angle d’éclairage et notre sélection.',
     asins: ['B0F62SG8Z9', 'B073FT1QT2', 'B09534N6WS', 'B08R6V74XD'], related: ['choisir-spots-encastrables', 'ampoule-led-gresille-bourdonne', 'economies-led-calcul'],
+    heroDecisionTitle: 'Quel culot avez-vous ? Choix direct',
+    heroCtas: [
+      { asin: 'B0F62SG8Z9', label: 'Prix Amazon GU10 (230 V)', placement: 'article-gu10-ou-gu5-3-hero-top-gu10',
+        decision: { badge: 'GU10 · 230 V (2 ergots)', label: 'Voir le prix Amazon (GU10)', placement: 'article-gu10-ou-gu5-3-hero-gu10' } },
+      { asin: 'B09534N6WS', label: 'Prix Amazon GU5.3 (12 V)', placement: 'article-gu10-ou-gu5-3-hero-top-gu53',
+        decision: { badge: 'GU5.3 / MR16 · 12 V (2 picots)', label: 'Voir le prix Amazon (GU5.3 12 V)', placement: 'article-gu10-ou-gu5-3-hero-gu53' } },
+    ],
     faq: [
       { q: 'Peut-on remplacer une GU5.3 par une GU10 ?', a: 'Oui, en retirant le transformateur 12 V et en changeant la douille, puisque la GU10 fonctionne directement en 230 V.' },
       { q: 'Pourquoi mes spots GU5.3 LED clignotent ?', a: 'Le transformateur halogène n’est pas adapté à la faible consommation des LED. Une alimentation LED 12 V règle le problème.' },
@@ -117,6 +133,10 @@ export const ARTICLES: Article[] = [
     title: 'Combien fait économiser la LED ? Calcul et exemples chiffrés', h1: 'Combien la LED fait-elle économiser ?',
     description: 'La formule de calcul, un tableau incandescent/halogène/LED, le cas des spots, le retour sur investissement et la vérification au wattmètre.',
     asins: ['B0BN18B6F4', 'B0BD3X5XGQ', 'B0F62SG8Z9'], related: ['gu10-ou-gu5-3'],
+    heroCtas: [
+      { asin: 'B0BN18B6F4', label: 'Prix Amazon : wattmètre', placement: 'article-economies-led-calcul-hero-top-wattmetre' },
+      { asin: 'B0F62SG8Z9', label: 'Prix Amazon : spot GU10 LED', placement: 'article-economies-led-calcul-hero-top-gu10' },
+    ],
     faq: [
       { q: 'Combien coûte une LED allumée toute la nuit ?', a: 'Une LED de 8 W allumée 10 h consomme 0,08 kWh, soit environ 1,6 centime au tarif réglementé EDF (0,2001 € TTC/kWh, option Base, depuis le 1er août 2026).' },
     ] },

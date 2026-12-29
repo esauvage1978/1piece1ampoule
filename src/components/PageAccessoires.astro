@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import HeroAmazonPair from './HeroAmazonPair.astro';
 import QuickCompare from './QuickCompare.astro';
 import MobileStickyPick from './MobileStickyPick.astro';
 import { PRODUCTS } from '../content/products';
@@ -102,6 +103,14 @@ const accesTopItems =
       }).filter(Boolean)
     : [];
 const accesSticky = lang === 'fr' && accesTopItems[0] ? accesTopItems[0] : undefined;
+const accesHeroAmazon =
+  lang === 'fr'
+    ? accesTopItems.slice(0, 2).map((item) => ({
+        asin: item.asin,
+        product: item.name,
+        placement: 'accessoires-fr-hero',
+      }))
+    : [];
 const ACCES_FAQ_FR =
   lang === 'fr'
     ? [
@@ -145,6 +154,7 @@ const ACCES_GUIDE_LINKS =
 <Layout title={t.title} description={t.description} schema={accesFaqSchema}>
   <section class="mx-auto max-w-6xl px-4 py-8">
     <h1 class="text-3xl font-extrabold tracking-tight text-stone-900">{t.title}</h1>
+    {lang === 'fr' && <HeroAmazonPair items={accesHeroAmazon} class="mt-3" />}
     <p class="mt-3 max-w-3xl text-stone-600">{t.intro}</p>
     {lang === 'fr' && (
       <div class="mt-5 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 shadow-sm">
