@@ -47,7 +47,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     offerTitle: 'Ce qui est proposé',
     offer: [
       'Un article sponsorisé, identifié comme tel, rédigé ou relu par la rédaction, sur la thématique de l’éclairage (ampoules, luminaires, installations et usages voisins).',
-      'L\'article sponsorisé est à 150 € HT. Ils peuvent varier selon le format et se discuter aussi via les plateformes de mise en relation.',
+      'L\'article sponsorisé est à 150 € HT. Les plateformes de mise en relation peuvent appliquer leurs propres frais.',
       'Cette offre est distincte de l’affiliation (Amazon, Awin) et de la page « Proposer un produit à tester », qui concerne les dons de produits pour des essais.',
     ],
     charterTitle: 'Charte des liens sponsorisés',
@@ -92,7 +92,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     offerTitle: 'What we offer',
     offer: [
       'A sponsored article, clearly identified as such, written or reviewed by the editorial team, on lighting (bulbs, luminaires, installation and closely related uses).',
-      'The sponsored article costs €150 excluding VAT. They may vary by format and can also be discussed through intermediary platforms.',
+      'The sponsored article costs €150 excluding VAT. Intermediary platforms may charge their own fees.',
       'This offer is separate from affiliate programmes (Amazon, Awin) and from the “Offer a product for testing” page, which covers product loans for reviews.',
     ],
     charterTitle: 'Sponsored-link policy',
@@ -136,7 +136,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     offerTitle: 'Was angeboten wird',
     offer: [
       'Ein gesponserter Artikel, als solcher gekennzeichnet, von der Redaktion verfasst oder gegengelesen, zum Thema Beleuchtung (Lampen, Leuchten, Installation und nahe verwandte Anwendungen).',
-      'Der gesponserte Artikel kostet 150 € zzgl. MwSt. Sie können je nach Format variieren und auch über Vermittlungsplattformen vereinbart werden.',
+      'Der gesponserte Artikel kostet 150 € zzgl. MwSt. Vermittlungsplattformen können ihre eigenen Gebühren erheben.',
       'Dieses Angebot ist getrennt von der Affiliate-Vermittlung (Amazon, Awin) und von der Seite „Produkt zum Testen anbieten“, die Produktleihgaben für Tests betrifft.',
     ],
     charterTitle: 'Richtlinie für gesponserte Links',
@@ -180,7 +180,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     offerTitle: 'Wat we aanbieden',
     offer: [
       'Een gesponsord artikel, als zodanig aangeduid, geschreven of nagelezen door de redactie, over verlichting (lampen, armaturen, installatie en nauw verwante toepassingen).',
-      'Het gesponsorde artikel kost 150 € exclusief btw. Ze kunnen per format verschillen en ook via bemiddelingsplatforms worden besproken.',
+      'Het gesponsorde artikel kost 150 € exclusief btw. Bemiddelingsplatforms kunnen hun eigen kosten rekenen.',
       'Dit aanbod staat los van affiliateprogramma’s (Amazon, Awin) en van de pagina „Een product aanbieden om te testen”, die gaat over productleningen voor tests.',
     ],
     charterTitle: 'Beleid voor gesponsorde links',
@@ -224,7 +224,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     offerTitle: 'Qué se propone',
     offer: [
       'Un artículo patrocinado, identificado como tal, redactado o revisado por la redacción, sobre iluminación (bombillas, luminarias, instalación y usos cercanos).',
-      'El artículo patrocinado cuesta 150 € + IVA. Pueden variar según el formato y también pactarse a través de plataformas intermediarias.',
+      'El artículo patrocinado cuesta 150 € + IVA. Las plataformas intermediarias pueden aplicar sus propias comisiones.',
       'Esta oferta es distinta de la afiliación (Amazon, Awin) y de la página «Proponer un producto para probarlo», que se refiere a cesiones de productos para pruebas.',
     ],
     charterTitle: 'Política de enlaces patrocinados',
@@ -268,7 +268,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     offerTitle: 'Cosa si propone',
     offer: [
       'Un articolo sponsorizzato, identificato come tale, redatto o riletto dalla redazione, sul tema dell’illuminazione (lampadine, apparecchi, installazione e usi strettamente correlati).',
-      'L’articolo sponsorizzato costa 150 € + IVA. Possono variare in base al formato e essere discusse anche tramite piattaforme di intermediazione.',
+      'L’articolo sponsorizzato costa 150 € + IVA. Le piattaforme di intermediazione possono applicare le proprie commissioni.',
       'Questa offerta è distinta dall’affiliazione (Amazon, Awin) e dalla pagina «Proporre un prodotto da testare», che riguarda i prestiti di prodotti per i test.',
     ],
     charterTitle: 'Policy dei link sponsorizzati',
