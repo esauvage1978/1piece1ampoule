@@ -1,5 +1,6 @@
 ---
 import { amazonSearchUrl, amazonProductUrl, amazonLocaleOf, amazonStore } from '../lib/amazon';
+import { amazonBtnColorClasses } from '../lib/amazon-btn-classes';
 
 type Props = {
   keywords?: string;
@@ -18,7 +19,8 @@ const href = asin ? amazonProductUrl(asin, locale) : keywords ? amazonSearchUrl(
 {href ? <a
   href={href}
   class:list={[
-    'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-amber-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300',
+    'amazon-btn inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold shadow-sm focus:outline-none',
+    amazonBtnColorClasses,
     className,
   ]}
   rel="sponsored nofollow noopener"
