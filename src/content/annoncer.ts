@@ -17,6 +17,7 @@ export type AnnoncerCopy = {
   themes: string;
   refuseTitle: string;
   refuse: string;
+  extraRules: string[];
   volumeTitle: string;
   volume: string;
   reviewTitle: string;
@@ -38,7 +39,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
   fr: {
     title: 'Annoncer / Partenariats — 1 pièce 1 ampoule',
     description:
-      'Articles sponsorisés sur 1 pièce 1 ampoule à partir de 60 € HT. Charte des liens (rel="sponsored"), facturation par Sauvtek SARL, contact contact@1piece1ampoule.fr.',
+      'Articles sponsorisés sur 1 pièce 1 ampoule au prix fixe de 150 € HT. Charte des liens (rel="sponsored"), facturation par Sauvtek SARL, contact contact@1piece1ampoule.fr.',
     kicker: 'Partenariats',
     h1: 'Annoncer / Partenariats',
     lead:
@@ -46,7 +47,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     offerTitle: 'Ce qui est proposé',
     offer: [
       'Un article sponsorisé, identifié comme tel, rédigé ou relu par la rédaction, sur la thématique de l’éclairage (ampoules, luminaires, installations et usages voisins).',
-      'Les tarifs commencent à 60 € HT. Ils peuvent varier selon le format et se discuter aussi via les plateformes de mise en relation.',
+      'L\'article sponsorisé est à 150 € HT. Les plateformes de mise en relation peuvent appliquer leurs propres frais.',
       'Cette offre est distincte de l’affiliation (Amazon, Awin) et de la page « Proposer un produit à tester », qui concerne les dons de produits pour des essais.',
     ],
     charterTitle: 'Charte des liens sponsorisés',
@@ -62,6 +63,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     refuseTitle: 'Refus systématique',
     refuse:
       'Casinos et paris, crypto et trading douteux, CBD, santé douteuse ou médicaments, contenus pour adultes, prêts ou rachat de crédits, voyance, contenus haineux ou politiques, usurpation de marque.',
+    extraRules: ['1 à 2 liens, tous en rel="sponsored"', 'Publication sous 10 jours ouvrés après validation du texte'],
     volumeTitle: 'Volume',
     volume: 'Au maximum 1 à 2 articles sponsorisés par mois.',
     reviewTitle: 'Texte et durée',
@@ -82,7 +84,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
   en: {
     title: 'Advertise / Partnerships — 1 pièce 1 ampoule',
     description:
-      'Sponsored articles on 1 pièce 1 ampoule from €60 excl. VAT. Link policy (rel="sponsored"), invoiced by Sauvtek SARL, contact contact@1piece1ampoule.fr.',
+      'The sponsored article on 1 pièce 1 ampoule costs €150 excl. VAT. Link policy (rel="sponsored"), invoiced by Sauvtek SARL, contact contact@1piece1ampoule.fr.',
     kicker: 'Partnerships',
     h1: 'Advertise / Partnerships',
     lead:
@@ -90,7 +92,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     offerTitle: 'What we offer',
     offer: [
       'A sponsored article, clearly identified as such, written or reviewed by the editorial team, on lighting (bulbs, luminaires, installation and closely related uses).',
-      'Rates start at €60 excluding VAT. They may vary by format and can also be discussed through intermediary platforms.',
+      'The sponsored article costs €150 excluding VAT. Intermediary platforms may charge their own fees.',
       'This offer is separate from affiliate programmes (Amazon, Awin) and from the “Offer a product for testing” page, which covers product loans for reviews.',
     ],
     charterTitle: 'Sponsored-link policy',
@@ -106,6 +108,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     refuseTitle: 'Automatic refusal',
     refuse:
       'Casinos and betting, crypto and dubious trading, CBD, dubious health claims or medicines, adult content, loans or debt consolidation, fortune-telling, hateful or political content, and brand impersonation.',
+    extraRules: ['1 to 2 links, all with rel="sponsored"', 'Publication within 10 working days after the text is approved'],
     volumeTitle: 'Volume',
     volume: 'At most one or two sponsored articles per month.',
     reviewTitle: 'Copy and duration',
@@ -125,7 +128,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
   de: {
     title: 'Anzeigen / Partnerschaften — 1 pièce 1 ampoule',
     description:
-      'Gesponserte Artikel auf 1 pièce 1 ampoule ab 60 € zzgl. MwSt. Link-Richtlinie (rel="sponsored"), Abrechnung durch Sauvtek SARL, Kontakt contact@1piece1ampoule.fr.',
+      'Der gesponserte Artikel auf 1 pièce 1 ampoule kostet 150 € zzgl. MwSt. Link-Richtlinie (rel="sponsored"), Abrechnung durch Sauvtek SARL, Kontakt contact@1piece1ampoule.fr.',
     kicker: 'Partnerschaften',
     h1: 'Anzeigen / Partnerschaften',
     lead:
@@ -133,7 +136,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     offerTitle: 'Was angeboten wird',
     offer: [
       'Ein gesponserter Artikel, als solcher gekennzeichnet, von der Redaktion verfasst oder gegengelesen, zum Thema Beleuchtung (Lampen, Leuchten, Installation und nahe verwandte Anwendungen).',
-      'Die Preise beginnen bei 60 € zzgl. MwSt. Sie können je nach Format variieren und auch über Vermittlungsplattformen vereinbart werden.',
+      'Der gesponserte Artikel kostet 150 € zzgl. MwSt. Vermittlungsplattformen können ihre eigenen Gebühren erheben.',
       'Dieses Angebot ist getrennt von der Affiliate-Vermittlung (Amazon, Awin) und von der Seite „Produkt zum Testen anbieten“, die Produktleihgaben für Tests betrifft.',
     ],
     charterTitle: 'Richtlinie für gesponserte Links',
@@ -149,6 +152,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     refuseTitle: 'Systematische Ablehnung',
     refuse:
       'Casinos und Wetten, Krypto und dubioser Handel, CBD, zweifelhafte Gesundheitsversprechen oder Arzneimittel, Inhalte für Erwachsene, Kredite oder Umschuldung, Wahrsagen, hasserfüllte oder politische Inhalte sowie Markenmissbrauch.',
+    extraRules: ['1 bis 2 Links, alle mit rel="sponsored"', 'Veröffentlichung innerhalb von 10 Werktagen nach Freigabe des Textes'],
     volumeTitle: 'Umfang',
     volume: 'Höchstens ein bis zwei gesponserte Artikel pro Monat.',
     reviewTitle: 'Text und Dauer',
@@ -168,7 +172,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
   nl: {
     title: 'Adverteren / Partnerschappen — 1 pièce 1 ampoule',
     description:
-      'Gesponsorde artikelen op 1 pièce 1 ampoule vanaf 60 € excl. btw. Linkbeleid (rel="sponsored"), facturatie door Sauvtek SARL, contact contact@1piece1ampoule.fr.',
+      'Het gesponsorde artikel op 1 pièce 1 ampoule kost 150 € excl. btw. Linkbeleid (rel="sponsored"), facturatie door Sauvtek SARL, contact contact@1piece1ampoule.fr.',
     kicker: 'Partnerschappen',
     h1: 'Adverteren / Partnerschappen',
     lead:
@@ -176,7 +180,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     offerTitle: 'Wat we aanbieden',
     offer: [
       'Een gesponsord artikel, als zodanig aangeduid, geschreven of nagelezen door de redactie, over verlichting (lampen, armaturen, installatie en nauw verwante toepassingen).',
-      'De tarieven beginnen bij 60 € exclusief btw. Ze kunnen per format verschillen en ook via bemiddelingsplatforms worden besproken.',
+      'Het gesponsorde artikel kost 150 € exclusief btw. Bemiddelingsplatforms kunnen hun eigen kosten rekenen.',
       'Dit aanbod staat los van affiliateprogramma’s (Amazon, Awin) en van de pagina „Een product aanbieden om te testen”, die gaat over productleningen voor tests.',
     ],
     charterTitle: 'Beleid voor gesponsorde links',
@@ -192,6 +196,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     refuseTitle: 'Systematische weigering',
     refuse:
       'Casino’s en weddenschappen, crypto en twijfelachtige trading, CBD, twijfelachtige gezondheidsclaims of geneesmiddelen, content voor volwassenen, leningen of herfinanciering, waarzeggerij, haatzaaiende of politieke content, en merkimpersonatie.',
+    extraRules: ['1 tot 2 links, allemaal met rel="sponsored"', 'Publicatie binnen 10 werkdagen na goedkeuring van de tekst'],
     volumeTitle: 'Volume',
     volume: 'Maximaal één à twee gesponsorde artikelen per maand.',
     reviewTitle: 'Tekst en duur',
@@ -211,7 +216,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
   es: {
     title: 'Anunciar / Colaboraciones — 1 pièce 1 ampoule',
     description:
-      'Artículos patrocinados en 1 pièce 1 ampoule a partir de 60 € + IVA. Política de enlaces (rel="sponsored"), facturación por Sauvtek SARL, contacto contact@1piece1ampoule.fr.',
+      'El artículo patrocinado en 1 pièce 1 ampoule cuesta 150 € + IVA. Política de enlaces (rel="sponsored"), facturación por Sauvtek SARL, contacto contact@1piece1ampoule.fr.',
     kicker: 'Colaboraciones',
     h1: 'Anunciar / Colaboraciones',
     lead:
@@ -219,7 +224,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     offerTitle: 'Qué se propone',
     offer: [
       'Un artículo patrocinado, identificado como tal, redactado o revisado por la redacción, sobre iluminación (bombillas, luminarias, instalación y usos cercanos).',
-      'Las tarifas empiezan en 60 € + IVA. Pueden variar según el formato y también pactarse a través de plataformas intermediarias.',
+      'El artículo patrocinado cuesta 150 € + IVA. Las plataformas intermediarias pueden aplicar sus propias comisiones.',
       'Esta oferta es distinta de la afiliación (Amazon, Awin) y de la página «Proponer un producto para probarlo», que se refiere a cesiones de productos para pruebas.',
     ],
     charterTitle: 'Política de enlaces patrocinados',
@@ -235,6 +240,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     refuseTitle: 'Rechazo sistemático',
     refuse:
       'Casinos y apuestas, cripto y trading dudoso, CBD, salud dudosa o medicamentos, contenido para adultos, préstamos o reunificación de deudas, videncia, contenidos de odio o políticos, y usurpación de marca.',
+    extraRules: ['1 a 2 enlaces, todos con rel="sponsored"', 'Publicación en un plazo de 10 días laborables tras la validación del texto'],
     volumeTitle: 'Volumen',
     volume: 'Como máximo uno o dos artículos patrocinados al mes.',
     reviewTitle: 'Texto y duración',
@@ -254,7 +260,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
   it: {
     title: 'Annunciare / Partnership — 1 pièce 1 ampoule',
     description:
-      'Articoli sponsorizzati su 1 pièce 1 ampoule a partire da 60 € + IVA. Policy dei link (rel="sponsored"), fatturazione a cura di Sauvtek SARL, contatto contact@1piece1ampoule.fr.',
+      'L’articolo sponsorizzato su 1 pièce 1 ampoule costa 150 € + IVA. Policy dei link (rel="sponsored"), fatturazione a cura di Sauvtek SARL, contatto contact@1piece1ampoule.fr.',
     kicker: 'Partnership',
     h1: 'Annunciare / Partnership',
     lead:
@@ -262,7 +268,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     offerTitle: 'Cosa si propone',
     offer: [
       'Un articolo sponsorizzato, identificato come tale, redatto o riletto dalla redazione, sul tema dell’illuminazione (lampadine, apparecchi, installazione e usi strettamente correlati).',
-      'Le tariffe partono da 60 € + IVA. Possono variare in base al formato e essere discusse anche tramite piattaforme di intermediazione.',
+      'L’articolo sponsorizzato costa 150 € + IVA. Le piattaforme di intermediazione possono applicare le proprie commissioni.',
       'Questa offerta è distinta dall’affiliazione (Amazon, Awin) e dalla pagina «Proporre un prodotto da testare», che riguarda i prestiti di prodotti per i test.',
     ],
     charterTitle: 'Policy dei link sponsorizzati',
@@ -278,6 +284,7 @@ export const ANNONCER: Record<AnnoncerLang, AnnoncerCopy> = {
     refuseTitle: 'Rifiuto sistematico',
     refuse:
       'Casinò e scommesse, cripto e trading dubbi, CBD, salute dubbia o farmaci, contenuti per adulti, prestiti o consolidamento debiti, cartomanzia, contenuti d’odio o politici, e usurpazione di marchio.',
+    extraRules: ['Da 1 a 2 link, tutti con rel="sponsored"', 'Pubblicazione entro 10 giorni lavorativi dalla convalida del testo'],
     volumeTitle: 'Volume',
     volume: 'Al massimo uno o due articoli sponsorizzati al mese.',
     reviewTitle: 'Testo e durata',
