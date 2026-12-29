@@ -187,7 +187,7 @@ export const MODIFIED_BY_PATH = {
   '/articles/ampoule-crepusculaire/': '2026-12-03',
   '/articles/ampoule-four-frigo/': '2026-10-19',
   '/articles/ampoule-led-chauffe-duree-de-vie/': '2026-12-19',
-  '/articles/economies-led-calcul/': '2026-10-19',
+  '/articles/economies-led-calcul/': '2026-12-29',
   '/guides/culots-e27-e14-gu10/': '2026-11-09',
   '/guides/kelvin-temperature-couleur/': '2026-12-19',
   '/guides/irc-indice-rendu-couleur/': '2026-12-05',
