@@ -5,6 +5,15 @@
 // Pense à mettre à jour SITE_MODIFIED (ou MODIFIED_BY_PATH) quand tu révises une page.
 export const SITE_MODIFIED = '2026-10-18';
 export const MODIFIED_BY_PATH = {
+  // 29/12/2026 : pages annonceurs
+  '/annoncer/': '2026-12-29',
+  '/en/advertise/': '2026-12-29',
+  '/uk/advertise/': '2026-12-29',
+  '/ca/advertise/': '2026-12-29',
+  '/de/anzeigen/': '2026-12-29',
+  '/nl/adverteren/': '2026-12-29',
+  '/es/anunciar/': '2026-12-29',
+  '/it/annunciare/': '2026-12-29',
   // 05/12/2026 : rubriques Peinture et lumière et Éclairage connecté (lot 1) + liens depuis les pages voisines
   '/peinture/lumiere/': '2026-12-05',
   '/peinture/lumiere/couleur-peinture-temperature-ampoule/': '2026-12-05',
