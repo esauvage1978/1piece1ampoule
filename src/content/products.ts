@@ -7,6 +7,7 @@ export type Product = {
   type: string;
   specs: string;
   usage: string;
+  ctaName?: { fr?: string; en?: string };
   data?: { lm: string; w: string; k: string; irc: string; classe: string; eprel: string; source: string; sourceUrl: string };
 };
 
@@ -14,8 +15,8 @@ export const PRODUCTS: Record<string, Product> = {
   B0B3MHF5NV: { asin: 'B0B3MHF5NV', brand: 'JZK', name: 'JZK driver LED 12V DC 30W (2,5 A) pour MR16 / G4', type: 'Alimentation LED 12V', specs: '30 W • tension constante • non dimmable', usage: 'Remplacer un transfo halogène' },
   B0C5371TQL: { asin: 'B0C5371TQL', brand: 'SONOFF', name: 'SONOFF ZBMINIL2 module interrupteur Zigbee sans neutre', type: 'Module connecté sans neutre', specs: 'Zigbee 3.0 • dès 3 W • passerelle requise', usage: 'Rendre un interrupteur connecté sans neutre' },
   B0F4XTC2G4: { asin: 'B0F4XTC2G4', brand: 'Shelly', name: 'Shelly 1L Gen3 module Wi-Fi sans neutre + bypass', type: 'Module connecté sans neutre', specs: 'Wi-Fi • 200 W • bypass inclus', usage: 'Interrupteur connecté sans passerelle' },
-  B09F9MZ4PH: { asin: 'B09F9MZ4PH', brand: 'Philips', name: 'Philips LED E27 éq. 100W claire, compatible variateur', type: 'Ampoule E27 dimmable', specs: '1521 lm • 2700K • dimmable', usage: 'Salon, salle à manger sur variateur' },
-  B073FT1QT2: { asin: 'B073FT1QT2', brand: 'Philips', name: 'Philips spot LED GU10 WarmGlow dimmable – lot de 6', type: 'Ampoule GU10 dimmable', specs: '345 lm • 2200–2700K • dimmable', usage: 'Spots sur variateur, ambiance' },
+  B09F9MZ4PH: { asin: 'B09F9MZ4PH', brand: 'Philips', name: 'Philips LED E27 éq. 100W claire, compatible variateur', type: 'Ampoule E27 dimmable', specs: '1521 lm • 2700K • dimmable', usage: 'Salon, salle à manger sur variateur', ctaName: { en: 'E27 LED bulb' } },
+  B073FT1QT2: { asin: 'B073FT1QT2', brand: 'Philips', name: 'Philips spot LED GU10 WarmGlow dimmable – lot de 6', type: 'Ampoule GU10 dimmable', specs: '345 lm • 2200–2700K • dimmable', usage: 'Spots sur variateur, ambiance', ctaName: { en: 'GU10 spots' } },
   B0CNCDF1TD: { asin: 'B0CNCDF1TD', brand: 'GY', name: 'GY ampoule LED G9 3,2W 3000K 520 lm', type: 'Ampoule G9', specs: '520 lm • 3000K • 16 × 50 mm', usage: 'Lustres, appliques, petites lampes' },
   B0FS651RKH: { asin: 'B0FS651RKH', brand: 'AGOTD', name: 'AGOTD ampoule LED G9 2700K 650 lm – lot de 3', type: 'Ampoule G9', specs: '650 lm • 2700K • sans scintillement', usage: 'Suspensions design, lustres' },
   B09V1N212P: { asin: 'B09V1N212P', brand: 'V-TAC', name: 'V-TAC LED E27 8,5W 806 lm 4000K', type: 'Ampoule E27 4000K', specs: '806 lm • 4000K • 200°', usage: 'Cuisine, bureau, garage' },
@@ -51,7 +52,7 @@ export const PRODUCTS: Record<string, Product> = {
   B0FJ8VXHRX: { asin: 'B0FJ8VXHRX', brand: 'Philips Hue', name: 'Philips Hue White Ambiance E27 1100 lm', type: 'Ampoule connectée', specs: '1100 lm • blanc réglable • Bluetooth/Zigbee', usage: 'Salon, chambre, scénarios', data: { lm: '1 100 lm (à 4 000 K)', w: '8,1 W (veille 0,1 W)', k: '1 000 à 20 000 K réglable', irc: '≥ 80', classe: 'D', eprel: '2187086', source: 'Fiche produit Philips Hue FR (EAN 8720169364806), consultée le 22/10/2026', sourceUrl: 'https://eprel.ec.europa.eu/qr/2187086' } },
   B099NRLRG3: { asin: 'B099NRLRG3', brand: 'Philips Hue', name: 'Philips Hue White & Color Ambiance – kit de démarrage E27', type: 'Kit connecté couleur', specs: '1100 lm • couleurs • pont + télécommande', usage: 'Ambiance salon / TV', data: { lm: '1 055 lm utiles (360°)', w: '11 W (veille réseau 0,5 W)', k: '2 000 à 6 500 K + couleurs', irc: '80', classe: 'F', eprel: 'modèle 9290024688A', source: 'Fiche d’information produit (règlement UE 2019/2015) du modèle 9290024688A, consultée le 22/10/2026', sourceUrl: 'https://media.dustin.eu/media/d2000010011368366/hue-white-color-ambiance-e27-1100lm-2-pack-energy-document.pdf' } },
   B099NPGWCQ: { asin: 'B099NPGWCQ', brand: 'Philips Hue', name: 'Philips Hue White E27 800 lm – lot de 2', type: 'Ampoule connectée', specs: '800 lm • 2700K • dimmable', usage: 'Entrée de gamme connectée', data: { lm: '806 lm utiles (360°)', w: '7,5 W en marche (EPREL) ; 9 W max. annoncé', k: '2 700 K (fixe)', irc: '80', classe: 'F', eprel: '739280', source: 'Fiche EPREL n° 739280 (modèle 9290018886A), consultée le 22/10/2026', sourceUrl: 'https://eprel.ec.europa.eu/qr/739280' } },
-  B0F62SG8Z9: { asin: 'B0F62SG8Z9', brand: 'GY', name: 'GY GU10 LED 4,5W 805 lm 4000K – lot de 12', type: 'Ampoule GU10', specs: '805 lm • 4000K • classe A • 36°', usage: 'Cuisine, plan de travail, couloir' },
+  B0F62SG8Z9: { asin: 'B0F62SG8Z9', brand: 'GY', name: 'GY GU10 LED 4,5W 805 lm 4000K – lot de 12', type: 'Ampoule GU10', specs: '805 lm • 4000K • classe A • 36°', usage: 'Cuisine, plan de travail, couloir', ctaName: { fr: 'spot GU10' } },
   B0BNDC7BPV: { asin: 'B0BNDC7BPV', brand: 'GY', name: 'GY GU10 LED 4,9W 790 lm 4000K – lot de 10', type: 'Ampoule GU10', specs: '790 lm • 4000K • 120°', usage: 'Éclairage large et homogène' },
   B07665H9B7: { asin: 'B07665H9B7', brand: 'Philips', name: 'Philips spot LED GU10 4,6W blanc chaud – lot de 10', type: 'Ampoule GU10', specs: '355 lm • 2700K', usage: 'Salon, chambre, ambiance' },
   B0919GN6FK: { asin: 'B0919GN6FK', brand: 'DiCUNO', name: 'DiCUNO GU10 6W 550 lm 2700K – lot de 6', type: 'Ampoule GU10', specs: '550 lm • 2700K • 120°', usage: 'Spots d’ambiance' },
@@ -65,7 +66,7 @@ export const PRODUCTS: Record<string, Product> = {
   B0CGRC4GQ9: { asin: 'B0CGRC4GQ9', brand: 'Oktaplex', name: 'Oktaplex Riga réglette sous meuble 28 cm 4000K', type: 'Réglette sous meuble 230V', specs: '370 lm • 4000K • extensible', usage: 'Petits plans de travail' },
   B01LZEWUT7: { asin: 'B01LZEWUT7', brand: 'SEBSON', name: 'SEBSON réglette LED cuisine 60 cm avec interrupteur', type: 'Réglette sous meuble 230V', specs: '715 lm • 3000K', usage: 'Cuisine, bureau' },
   B08NWLXPMC: { asin: 'B08NWLXPMC', brand: 'Chesbung', name: 'Chesbung profilé aluminium en V pour ruban LED (20 × 1 m)', type: 'Profilé ruban LED', specs: 'Diffuseur opale • pose en angle', usage: 'Finition “pro” du ruban' },
-  B09TQZVFY7: { asin: 'B09TQZVFY7', brand: 'BTF-LIGHTING', name: 'BTF-LIGHTING ruban LED COB 24V 5 m 3000K IRC 90+', type: 'Ruban LED COB', specs: '480 LED/m • sans points • IRC 90+', usage: 'Sous meuble, TV, corniche' },
+  B09TQZVFY7: { asin: 'B09TQZVFY7', brand: 'BTF-LIGHTING', name: 'BTF-LIGHTING ruban LED COB 24V 5 m 3000K IRC 90+', type: 'Ruban LED COB', specs: '480 LED/m • sans points • IRC 90+', usage: 'Sous meuble, TV, corniche', ctaName: { fr: 'Ruban LED COB' } },
   B0B9WSBMH4: { asin: 'B0B9WSBMH4', brand: 'TOPAI', name: 'TOPAI ruban LED COB 24V 5 m 3000K IP65', type: 'Ruban LED COB étanche', specs: 'IP65 • IRC 90+', usage: 'Salle de bain, extérieur abrité' },
   B0CRL387FM: { asin: 'B0CRL387FM', brand: 'slochi', name: 'slochi plafonnier LED 24W dimmable avec télécommande', type: 'Plafonnier LED', specs: '2800 lm • 3000–6500K • veilleuse', usage: 'Salon, chambre, bureau' },
   B0DHRX4CJZ: { asin: 'B0DHRX4CJZ', brand: 'Générique', name: 'Plafonnier LED 24W 2800 lm dimmable (Ø30 cm)', type: 'Plafonnier LED', specs: '2800 lm • 3000–6500K', usage: 'Chambre enfant, couloir' },

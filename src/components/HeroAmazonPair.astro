@@ -1,0 +1,42 @@
+---
+import AmazonButton from './AmazonButton.astro';
+import { PRODUCTS } from '../content/products';
+
+type HeroAmazonPairItem = {
+  asin: string;
+  product: string;
+  label?: string;
+  placement: string;
+};
+
+interface Props {
+  items: HeroAmazonPairItem[];
+  class?: string;
+  lang?: 'fr' | 'en';
+}
+
+const { items, class: className, lang = 'fr' } = Astro.props;
+const pair = items.slice(0, 2);
+const HERO_BTN = 'min-h-11 px-2 text-xs sm:text-sm';
+const PREFIX = { fr: 'Prix Amazon : ', en: 'Amazon price: ' } as const;
+
+const btnLabel = (item: HeroAmazonPairItem) => {
+  if (item.label) return item.label;
+  const short = PRODUCTS[item.asin]?.ctaName?.[lang];
+  return short ? `${PREFIX[lang]}${short}` : item.product;
+};
+---
+
+{pair.length >= 2 && (
+  <div class:list={['grid max-w-lg grid-cols-2 gap-2', className]}>
+    {pair.map((item) => (
+      <AmazonButton
+        asin={item.asin}
+        product={item.product}
+        label={btnLabel(item)}
+        placement={item.placement}
+        class={HERO_BTN}
+      />
+    ))}
+  </div>
+)}

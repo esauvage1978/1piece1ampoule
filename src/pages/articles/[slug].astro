@@ -9,6 +9,7 @@ import BrandLinks from '../../components/BrandLinks.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import QuickCompare from '../../components/QuickCompare.astro';
 import AmazonButton from '../../components/AmazonButton.astro';
+import HeroAmazonPair from '../../components/HeroAmazonPair.astro';
 import MobileStickyPick from '../../components/MobileStickyPick.astro';
 import PageBreadcrumb from '../../components/PageBreadcrumb.astro';
 import ProductVisual from '../../components/ProductVisual.astro';
@@ -97,6 +98,12 @@ const sommaireHeadings = SOMMAIRE_SLUGS.has(a.slug) ? articleH2Headings : [];
 const quickItems = ctaTop
   ? products.map((p) => ({ asin: p.asin, name: p.name, detail: `${p.specs} — ${p.usage}` }))
   : [];
+const heroCtas = (a.heroCtas ?? []).flatMap((cta) => {
+  const product = products.find((p) => p.asin === cta.asin);
+  return product ? [{ ...cta, product }] : [];
+});
+const heroPairItems = heroCtas.map(({ product, label, placement }) => ({ asin: product.asin, product: product.name, label, placement }));
+const showHeroDecision = !!a.heroDecisionTitle && heroCtas.length > 0 && heroCtas.length === a.heroCtas?.length && heroCtas.every((cta) => cta.decision);
 ---
 
 <Layout title={a.title} description={a.description} type="article" schema={faqSchema} byline={false}>
@@ -140,43 +147,7 @@ const quickItems = ctaTop
     <p class="text-sm font-semibold text-amber-700">{a.category}</p>
     <h1 class="mt-2 text-3xl leading-tight text-stone-900 sm:text-[2.6rem]">{a.h1}</h1>
 
-    {a.slug === 'economies-led-calcul' && products[0] && products[2] && (
-      <div class="mt-3 grid max-w-lg grid-cols-2 gap-2">
-        <AmazonButton
-          asin={products[0].asin}
-          product={products[0].name}
-          label="Prix Amazon : wattmètre"
-          placement="article-economies-led-calcul-hero-top-wattmetre"
-          class="min-h-11 px-2 text-xs sm:text-sm"
-        />
-        <AmazonButton
-          asin={products[2].asin}
-          product={products[2].name}
-          label="Prix Amazon : spot GU10 LED"
-          placement="article-economies-led-calcul-hero-top-gu10"
-          class="min-h-11 px-2 text-xs sm:text-sm"
-        />
-      </div>
-    )}
-
-    {a.slug === 'gu10-ou-gu5-3' && products.length >= 3 && (
-      <div class="mt-3 grid max-w-lg grid-cols-2 gap-2">
-        <AmazonButton
-          asin={products[0].asin}
-          product={products[0].name}
-          label="Prix Amazon GU10 (230 V)"
-          placement="article-gu10-ou-gu5-3-hero-top-gu10"
-          class="min-h-11 px-2 text-xs sm:text-sm"
-        />
-        <AmazonButton
-          asin={products[2].asin}
-          product={products[2].name}
-          label="Prix Amazon GU5.3 (12 V)"
-          placement="article-gu10-ou-gu5-3-hero-top-gu53"
-          class="min-h-11 px-2 text-xs sm:text-sm"
-        />
-      </div>
-    )}
+    <HeroAmazonPair items={heroPairItems} class="mt-3" />
 
     {a.slug === 'lampe-de-chevet' && (
       <figure class="mt-4 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
@@ -206,42 +177,40 @@ const quickItems = ctaTop
       </figure>
     )}
 
-    {a.slug === 'gu10-ou-gu5-3' && products.length >= 3 ? (
+    {showHeroDecision ? (
       <section class="product-card mt-4 rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-50 to-white p-4 shadow-sm sm:p-5">
-        <p class="text-xs font-bold uppercase tracking-wide text-amber-800">Quel culot avez-vous ? Choix direct</p>
+        <p class="text-xs font-bold uppercase tracking-wide text-amber-800">{a.heroDecisionTitle}</p>
         <div class="mt-3 grid gap-3 sm:grid-cols-2">
-          <div class="flex flex-col justify-between rounded-xl border border-amber-200 bg-white p-4 shadow-sm">
-            <div>
-              <span class="inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-900">GU10 · 230 V (2 ergots)</span>
-              <p class="mt-2 text-sm font-bold text-stone-900">{products[0].name}</p>
-              <p class="mt-1 text-xs text-stone-600">{products[0].specs} — {products[0].usage}</p>
+          {heroCtas.map((card, i) => (
+            <div
+              class:list={[
+                'flex flex-col justify-between rounded-xl border bg-white p-4 shadow-sm',
+                i === 0 ? 'border-amber-200' : 'border-stone-200',
+              ]}
+            >
+              <div>
+                <span
+                  class:list={[
+                    'inline-block rounded-full px-2.5 py-0.5 text-xs font-bold',
+                    i === 0 ? 'bg-amber-100 text-amber-900' : 'bg-stone-100 text-stone-800',
+                  ]}
+                >
+                  {card.decision!.badge}
+                </span>
+                <p class="mt-2 text-sm font-bold text-stone-900">{card.product.name}</p>
+                <p class="mt-1 text-xs text-stone-600">{card.product.specs} — {card.product.usage}</p>
+              </div>
+              <div class="mt-3">
+                <AmazonButton
+                  asin={card.product.asin}
+                  product={card.product.name}
+                  label={card.decision!.label}
+                  placement={card.decision!.placement}
+                  class="min-h-11 w-full"
+                />
+              </div>
             </div>
-            <div class="mt-3">
-              <AmazonButton
-                asin={products[0].asin}
-                product={products[0].name}
-                label="Voir le prix Amazon (GU10)"
-                placement="article-gu10-ou-gu5-3-hero-gu10"
-                class="min-h-11 w-full"
-              />
-            </div>
-          </div>
-          <div class="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
-            <div>
-              <span class="inline-block rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-bold text-stone-800">GU5.3 / MR16 · 12 V (2 picots)</span>
-              <p class="mt-2 text-sm font-bold text-stone-900">{products[2].name}</p>
-              <p class="mt-1 text-xs text-stone-600">{products[2].specs} — {products[2].usage}</p>
-            </div>
-            <div class="mt-3">
-              <AmazonButton
-                asin={products[2].asin}
-                product={products[2].name}
-                label="Voir le prix Amazon (GU5.3 12 V)"
-                placement="article-gu10-ou-gu5-3-hero-gu53"
-                class="min-h-11 w-full"
-              />
-            </div>
-          </div>
+          ))}
         </div>
       </section>
     ) : products[0] && a.slug !== 'ampoule-led-qui-clignote' && (
