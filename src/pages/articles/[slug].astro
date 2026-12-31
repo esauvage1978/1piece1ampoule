@@ -18,6 +18,7 @@ import { PRODUCTS } from '../../content/products';
 import GuidePilote from '../../components/guide-pilote/GuidePilote.astro';
 import { GUIDE_PILOTE_FR } from '../../content/guide-pilote';
 import ShareBarVisuel from '../../components/ShareBarVisuel.astro';
+import PartenairesPertinents from '../../components/PartenairesPertinents.astro';
 
 const mods = import.meta.glob('../../articles-md/*.md', { eager: true }) as Record<string, any>;
 export function getStaticPaths() {
@@ -90,7 +91,7 @@ const dates = pageDates(Astro.url.pathname);
 const pillar = articlePillar(a.slug, a.category);
 const breadcrumbTitle = a.h1.length > 52 ? a.short : a.h1;
 const CTA_TOP_SLUGS = new Set(['installer-ruban-led', 'gu10-ou-gu5-3']);
-const SOMMAIRE_SLUGS = new Set(['ampoule-connectee-wifi-ou-zigbee', 'ampoule-led-chauffe-duree-de-vie']);
+const SOMMAIRE_SLUGS = new Set(['ampoule-connectee-wifi-ou-zigbee', 'ampoule-led-chauffe-duree-de-vie', 'ampoule-four-frigo', 'ampoule-crepusculaire']);
 const ctaTop = CTA_TOP_SLUGS.has(a.slug);
 const articleH2Headings = ((mod.getHeadings?.() ?? []) as { depth: number; slug: string; text: string }[]).filter((h) => h.depth === 2);
 const ctaTopHeadings = ctaTop ? articleH2Headings : [];
@@ -325,7 +326,8 @@ const showHeroDecision = !!a.heroDecisionTitle && heroCtas.length > 0 && heroCta
 
   <BrandLinks brands={products.map((p) => p.brand)} />
   <HouseOfLampsPick />
-  <AwinPartner />
+  <PartenairesPertinents lang="fr" />
+    <AwinPartner />
   <div class="mx-auto max-w-5xl">
     {a.faq.length > 0 && (
       <section class="mt-10">

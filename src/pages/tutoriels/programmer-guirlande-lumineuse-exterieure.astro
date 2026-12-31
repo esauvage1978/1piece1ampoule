@@ -1,5 +1,6 @@
 ---
 import Tutorial from '../../components/Tutorial.astro';
+import PartenairesPertinents from '../../components/PartenairesPertinents.astro';
 import { TUTORIELS } from '../../content/tutoriels';
 const t = TUTORIELS.find((x) => x.slug === 'programmer-guirlande-lumineuse-exterieure')!;
 const SOLUTIONS = [
@@ -110,4 +111,5 @@ const CONSO = [
     <figcaption class="border-t border-stone-100 px-4 py-3 text-xs text-stone-500">Calcul : énergie (kWh) = puissance (W) × heures ÷ 1 000, puis × prix du kWh. Exemple à 0,20 €/kWh : remplace-le par le prix de ta facture et la puissance par celle écrite sur ton transformateur.</figcaption>
   </figure>
   <p>Avec des LED, la facture n’est plus vraiment le sujet : une guirlande programmée coûte quelques dizaines de centimes par saison. La programmation sert surtout à ne pas éclairer la rue toute la nuit et à ménager le transformateur. Un détail amusant : la veille d’une prise connectée peut coûter presque autant que la guirlande programmée elle-même. Si tu veux connaître la consommation exacte de ton installation, un <a href="/articles/economies-led-calcul/">calcul d’économies LED</a> ou un wattmètre branché une soirée donne la réponse.</p>
+  <PartenairesPertinents theme="guirlandes-exterieur" lang="fr" />
 </Tutorial>

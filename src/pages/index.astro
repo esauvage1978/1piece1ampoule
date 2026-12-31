@@ -8,15 +8,23 @@ import { PRODUCTS } from '../content/products';
 import WinterBlock from '../components/WinterBlock.astro';
 import QuickAccessHub from '../components/QuickAccessHub.astro';
 import BlackFridayStrip from '../components/BlackFridayStrip.astro';
+import PartenairesPertinents from '../components/PartenairesPertinents.astro';
+import FaqBlock from '../components/FaqBlock.astro';
 const short = (t: string) => t.split(/[:(?]/)[0].replace(/^Quelle ampoule (choisir )?pour (une |un |le |la |les )?/i, '').trim();
 const featured = ['B01KHIM7OG', 'B0F62SG8Z9', 'B0FJ8VXHRX'].map((a) => PRODUCTS[a]);
+const homeFaq = [
+  { q: 'Comment choisir le bon nombre de lumens pour une pièce ?', a: 'Comptez environ 100 à 150 lm/m² pour une chambre ou un salon, 250 à 300 lm/m² pour une cuisine ou une salle de bain, et 400 lm/m² sur un plan de travail ou un bureau.' },
+  { q: 'Quelle température de couleur choisir entre 2700 K, 3000 K et 4000 K ?', a: 'Le blanc chaud (2700 K) convient aux pièces de détente, le 3000 K offre un blanc chaud polyvalent et le blanc neutre (4000 K) favorise la précision visuelle en cuisine, bureau ou garage.' },
+  { q: 'Pourquoi privilégier un IRC supérieur ou égal à 90 ?', a: 'Un indice de rendu des couleurs (IRC ou CRI) de 90 ou plus restitue fidèlement les teintes des peintures, aliments et textiles, contrairement aux ampoules d’entrée de gamme à IRC 80.' },
+  { q: 'Comment vérifier qu’une ampoule LED fonctionne avec un variateur ?', a: 'Elle doit porter la mention explicite « dimmable » et être associée à un variateur compatible LED (à coupure de phase descendante / trailing edge) dont la charge minimale est respectée.' },
+];
 const problems = ['ampoule-led-qui-clignote', 'ampoule-led-reste-allumee-faiblement', 'ampoule-led-gresille-bourdonne', 'ampoule-dimmable-ou-non', 'ampoule-led-chauffe-duree-de-vie', 'e27-ou-b22'].map((s) => ARTICLES.find((a) => a.slug === s)!);
 ---
 <Layout title="Choisir son ampoule LED : guide pièce par pièce (2026)" description="Quelle ampoule choisir pour chaque pièce ? Zones, lumens, Kelvin, IRC, culots, dépannage et comparatifs 2026 des meilleures ampoules, spots et rubans LED.">
   <section class="mt-8 overflow-hidden rounded-[2rem] bg-stone-900 text-white shadow-xl">
     <div class="grid items-center gap-8 p-7 sm:p-10 lg:grid-cols-[1fr_1.1fr]">
       <div>
-        <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-amber-300">💡 Guides indépendants · mis à jour octobre 2026</p>
+        <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-amber-300">💡 Guides indépendants · mis à jour décembre 2026</p>
         <h1 class="mt-4 text-4xl leading-[1.05] text-white sm:text-5xl">La bonne ampoule,<br/><span class="text-amber-400">dans chaque pièce.</span></h1>
         <p class="mt-4 max-w-xl text-lg text-stone-300">On découpe ta pièce en zones (travail, ambiance, circulation) et on te dit quelle teinte, combien de lumens et quel produit choisir. Simple, sans jargon.</p>
         <div class="mt-6 flex flex-wrap gap-3">
@@ -33,6 +41,17 @@ const problems = ['ampoule-led-qui-clignote', 'ampoule-led-reste-allumee-faiblem
     </div>
   </section>
 
+  <nav id="sommaire" class="article-toc mt-6 rounded-2xl border border-stone-200 bg-white p-4 text-sm shadow-sm" aria-label="Sommaire">
+    <p class="font-semibold text-stone-900">Sommaire</p>
+    <ol class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-amber-800">
+      <li><a class="underline hover:text-amber-900" href="#par-piece">Par pièce</a></li>
+      <li><a class="underline hover:text-amber-900" href="#comparatifs-incontournables">Incontournables</a></li>
+      <li><a class="underline hover:text-amber-900" href="#depannage-comparatifs">Dépannage &amp; comparatifs</a></li>
+      <li><a class="underline hover:text-amber-900" href="#partenaires-pertinents">Partenaires</a></li>
+      <li><a class="underline hover:text-amber-900" href="#faq">Questions fréquentes</a></li>
+    </ol>
+  </nav>
+
   <QuickAccessHub mode="home" />
 
   <div class="mt-8">
@@ -47,7 +66,7 @@ const problems = ['ampoule-led-qui-clignote', 'ampoule-led-reste-allumee-faiblem
     <a class="mt-4 inline-flex font-semibold text-emerald-800 underline" href="/peinture/">Ouvrir le guide peinture</a>
   </section>
 
-  <section class="mt-14">
+  <section id="par-piece" class="mt-14">
     <div class="flex items-end justify-between gap-4">
       <div><h2 class="text-3xl text-stone-900">Par pièce</h2><p class="mt-1 text-stone-600">Un schéma par pièce, les zones à éclairer et les bons produits.</p></div>
       <a class="hidden text-sm font-semibold text-amber-700 hover:text-amber-800 sm:block" href="/pieces/">Toutes les pièces →</a>
@@ -69,9 +88,9 @@ const problems = ['ampoule-led-qui-clignote', 'ampoule-led-reste-allumee-faiblem
     <div><p class="text-2xl">🤝</p><h3 class="mt-1 font-semibold text-stone-900">Transparence</h3><p class="mt-1 text-sm text-stone-600">Liens affiliés sans surcoût pour toi. <a class="text-amber-700 underline" href="/a-propos/">Qui sommes-nous ?</a></p></div>
   </section>
 
-  <ComparisonTable products={featured} title="Les incontournables du moment" placement="home" labels={['Ampoule E27 polyvalente', 'Spots GU10 lumineux', 'Connectée premium']} />
+  <div id="comparatifs-incontournables"><ComparisonTable products={featured} title="Les incontournables du moment" placement="home" labels={['Ampoule E27 polyvalente', 'Spots GU10 lumineux', 'Connectée premium']} /></div>
 
-  <section class="mt-14 grid gap-8 lg:grid-cols-2">
+  <section id="depannage-comparatifs" class="mt-14 grid gap-8 lg:grid-cols-2">
     <div>
       <h2 class="text-3xl text-stone-900">Un souci avec une ampoule ?</h2>
       <ul class="mt-5 divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-white shadow-sm">
@@ -88,4 +107,6 @@ const problems = ['ampoule-led-qui-clignote', 'ampoule-led-reste-allumee-faiblem
       <a href="/meilleur/" class="mt-3 inline-block text-sm font-semibold text-amber-700">Tous les comparatifs →</a>
     </div>
   </section>
+  <PartenairesPertinents theme="accueil-eclairage" lang="fr" />
+  <div id="faq"><FaqBlock title="Questions fréquentes sur le choix d’une ampoule LED" items={homeFaq} /></div>
 </Layout>

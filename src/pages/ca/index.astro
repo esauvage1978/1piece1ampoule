@@ -1,0 +1,9 @@
+---
+import IntlHome from '../../components/IntlHome.astro';
+import Layout from '../../layouts/Layout.astro';
+import { EN_PAGES } from '../../content/en';
+const page = EN_PAGES.find((p) => p.path === '')!;
+---
+<Layout type="website" title={page.title} description={page.description}>
+  <IntlHome lang="en" marche="ca" pages={EN_PAGES} />
+</Layout>

@@ -7,72 +7,166 @@ import CrossLinkOutilsDepannage from '../CrossLinkOutilsDepannage.astro';
 import PageFreshness from './PageFreshness.astro';
 import QuickCompare from '../QuickCompare.astro';
 import MobileStickyPick from '../MobileStickyPick.astro';
+import PartenairesPertinents from '../PartenairesPertinents.astro';
 import { HIVER_FAQ } from '../../content/hiver-faq';
 import { HUB_TOOLS, hubToolLang, type HubLang } from '../../content/hub-pages-i18n';
 
-interface Props { lang: HubLang; pathname: string; fullIndex?: boolean }
-const { lang, pathname, fullIndex = false } = Astro.props;
+interface Props { lang: HubLang; pathname: string; fullIndex?: boolean; marche?: string }
+const { lang, pathname, fullIndex = false, marche = lang } = Astro.props;
 const t = HUB_TOOLS[lang];
 const toolLang = hubToolLang(lang);
-const prefix = lang === 'fr' ? '' : `/${lang}`;
+const prefix = lang === 'fr' ? '' : `/${marche === 'uk' || marche === 'ca' ? marche : lang}`;
+const lienMarche = (href: string) => ((marche === 'uk' || marche === 'ca') ? href.replace(/^\/en\//, '/' + marche + '/') : href);
+const PIN_LUMENS_ALT: Record<HubLang, string> = {
+  fr: 'Guide pratique : combien de lumens par pièce ? Salon 100-150 lux, cuisine 200-300 lux, bureau 300-500 lux, lumens = m² × lux',
+  en: 'Practical guide: how many lumens per room? Living room 100-150 lux, kitchen 200-300 lux, office 300-500 lux, lumens = m² × lux',
+  uk: 'Practical guide: how many lumens per room? Living room 100-150 lux, kitchen 200-300 lux, office 300-500 lux, lumens = m² × lux',
+  ca: 'Practical guide: how many lumens per room? Living room 100-150 lux, kitchen 200-300 lux, office 300-500 lux, lumens = m² × lux',
+  de: 'Praktischer Leitfaden: Wie viele Lumen pro Raum? Wohnzimmer 100-150 Lux, Küche 200-300 Lux, Büro 300-500 Lux, Lumen = m² × Lux',
+  nl: 'Praktische gids: hoeveel lumen per ruimte? Woonkamer 100-150 lux, keuken 200-300 lux, kantoor 300-500 lux, lumen = m² × lux',
+  es: 'Guía práctica: ¿cuántos lúmenes por estancia? Salón 100-150 lux, cocina 200-300 lux, despacho 300-500 lux, lúmenes = m² × lux',
+  it: 'Guida pratica: quanti lumen per stanza? Soggiorno 100-150 lux, cucina 200-300 lux, ufficio 300-500 lux, lumen = m² × lux',
+};
 const g = t.linksGuide;
-const enQuickPicks = lang === 'en'
-  ? [
-      {
-        asin: 'B09F9MZ4PH',
-        name: 'Philips LED E27 100W-equivalent dimmable (1521 lm · 2700K)',
-        detail: 'Warm white 2700K · high output for living rooms & dining tables on a dimmer',
-      },
-      {
-        asin: 'B073FT1QT2',
-        name: 'Philips GU10 WarmGlow dimmable LED spotlights (pack of 6)',
-        detail: '345 lm · 2200–2700K · dims warmer like halogen for recessed ceiling spots',
-      },
-      {
-        asin: 'B073QSXXCH',
-        name: 'Osram Classic A E27 100W-equivalent 4000K (pack of 3)',
-        detail: '1521 lm · neutral white 4000K · crisp visibility for kitchens, garages & workshops',
-      },
-      {
-        asin: 'B0B9WSBMH4',
-        name: 'TOPAI COB LED Strip 24V 5m 3000K IP65 (CRI 90+)',
-        detail: 'Dotless continuous light · waterproof IP65 for under-cabinet & bathroom indirect lighting',
-      },
-    ]
-  : [];
-const enToolsHeroAmazon = enQuickPicks.slice(0, 2).map((pick) => ({
+const TOOLS_PICKS: Record<HubLang, {
+  toc: string; tocCalc: string; tocPicks: string; tocMethod: string; tocTable: string; tocPartners: string; tocFaq: string;
+  qc: { ourPick: string; product: string; forWhat: string; buy: string }; closeLabel: string; picksTitle: string; buyBtn: string; seeAll: string; methodH: string; methodImgAlt: string;
+  m1h: string; m1p: string; m2h: string; m2p: string; m3h: string; m3p: string;
+  picks: { asin: string; name: string; detail: string }[];
+}> = {
+  fr: {
+    qc: { ourPick: 'Notre choix', product: 'Produit', forWhat: 'Pour quoi / caractéristiques', buy: 'Achat', }, closeLabel: 'Masquer cette suggestion',
+    toc: 'Sommaire', tocCalc: 'Calculateur lumens & Kelvin', tocPicks: 'Sélection rapide', tocMethod: 'Méthode de calcul', tocTable: 'Autres outils', tocPartners: 'Partenaires', tocFaq: 'FAQ',
+    picksTitle: 'Sélection rapide : 4 références fiables pour appliquer vos calculs', buyBtn: 'Voir le prix Amazon', seeAll: 'Voir la sélection rapide ↓',
+    methodH: 'Comment interpréter les résultats du calculateur ?', methodImgAlt: 'Comparaison visuelle des températures de couleur 2700 K, 3000 K et 4000 K',
+    m1h: '1. Convertir les lux visés en lumens totaux', m1p: 'Multipliez la surface en m² par l’éclairement cible (100–150 lux en salon ou chambre, 250–300 lux en cuisine ou salle de bain, 400–500 lux sur un plan de travail ou un bureau), puis répartissez ce flux sur plusieurs points lumineux pour éviter l’éblouissement.',
+    m2h: '2. Adapter la température de couleur (Kelvin) à la pièce', m2p: 'Le blanc chaud (2700 K) favorise la détente le soir ; le 3000 K offre un compromis naturel pour les pièces de vie ; le blanc neutre (4000 K) améliore la précision visuelle en cuisine, buanderie, bureau ou garage sans dénaturer les couleurs.',
+    m3h: '3. Vérifier l’IRC et la compatibilité variateur', m3p: 'Privilégiez un IRC (indice de rendu des couleurs) d’au moins 90 là où les teintes comptent (cuisine, miroir de salle de bain, bureau). Si le circuit comporte un variateur mural, choisissez exclusivement une ampoule LED dimmable compatible coupure de phase descendante.',
+    picks: [
+      { asin: 'B09F9MZ4PH', name: 'Philips LED E27 dimmable équiv. 100 W (1521 lm · 2700 K)', detail: 'Blanc chaud 2700 K · flux élevé pour salon et salle à manger sur variateur' },
+      { asin: 'B073FT1QT2', name: 'Philips GU10 WarmGlow dimmables (lot de 6)', detail: '345 lm · 2200–2700 K · teinte plus chaude en baissant l’intensité' },
+      { asin: 'B073QSXXCH', name: 'Osram Classic A E27 équiv. 100 W 4000 K (lot de 3)', detail: '1521 lm · blanc neutre 4000 K · visibilité nette en cuisine, garage ou atelier' },
+      { asin: 'B0B9WSBMH4', name: 'Ruban LED COB 24 V 5 m 3000 K IP65 (IRC 90+)', detail: 'Ligne continue sans points visibles · étanche IP65 pour cuisine et salle de bain' },
+    ],
+  },
+  en: {
+    qc: { ourPick: 'Our pick', product: 'Product', forWhat: 'Best for & key specs', buy: 'Shop', }, closeLabel: 'Dismiss suggestion',
+    toc: 'On this page', tocCalc: 'Lumens & Kelvin calculator', tocPicks: 'Quick picks', tocMethod: 'How to apply results', tocTable: 'All tools', tocPartners: 'Partner stores', tocFaq: 'FAQ',
+    picksTitle: 'Quick picks: 4 proven references to match your calculation', buyBtn: 'Check price on Amazon', seeAll: 'See all quick picks ↓',
+    methodH: 'How to turn your calculation into the right bulb', methodImgAlt: 'Visual comparison of 2700K warm white versus 4000K neutral white LED lighting',
+    m1h: '1. Match lumens to room area and task', m1p: 'Multiply room area by target lux (100–150 lux in bedrooms and lounges, 250–300 lux in kitchens and bathrooms, 400–500 lux on worktops or desks) and split the output across several fixtures for even coverage.',
+    m2h: '2. Choose Kelvin by room atmosphere', m2p: 'Warm white (2700K) suits relaxing evening rooms, 3000K works well for multi-purpose spaces, and neutral white (4000K) improves contrast in kitchens, utility rooms, offices and garages.',
+    m3h: '3. Check CRI 90+ and dimmer compatibility', m3p: 'Choose CRI 90+ wherever colors matter (kitchen, vanity mirror, desk). If your wall switch has a dimmer, only buy explicitly dimmable LED bulbs paired with a trailing-edge LED dimmer.',
+    picks: [
+      { asin: 'B09F9MZ4PH', name: 'Philips LED E27 100W-equivalent dimmable (1521 lm · 2700K)', detail: 'Warm white 2700K · high output for living rooms & dining tables on a dimmer' },
+      { asin: 'B073FT1QT2', name: 'Philips GU10 WarmGlow dimmable LED spotlights (pack of 6)', detail: '345 lm · 2200–2700K · dims warmer like halogen for recessed ceiling spots' },
+      { asin: 'B073QSXXCH', name: 'Osram Classic A E27 100W-equivalent 4000K (pack of 3)', detail: '1521 lm · neutral white 4000K · crisp visibility for kitchens, garages & workshops' },
+      { asin: 'B0B9WSBMH4', name: 'TOPAI COB LED Strip 24V 5m 3000K IP65 (CRI 90+)', detail: 'Dotless continuous light · waterproof IP65 for under-cabinet & bathroom indirect lighting' },
+    ],
+  },
+  de: {
+    qc: { ourPick: 'Unsere Empfehlung', product: 'Produkt', forWhat: 'Geeignet für', buy: 'Kaufen', }, closeLabel: 'Vorschlag ausblenden',
+    toc: 'Inhaltsverzeichnis', tocCalc: 'Lumen- & Kelvin-Rechner', tocPicks: 'Schnellauswahl', tocMethod: 'Berechnung anwenden', tocTable: 'Weitere Rechner', tocPartners: 'Partnershops', tocFaq: 'FAQ',
+    picksTitle: 'Schnellauswahl: 4 bewährte LED-Referenzen passend zur Berechnung', buyBtn: 'Preis auf Amazon ansehen', seeAll: 'Zur Schnellauswahl ↓',
+    methodH: 'So setzen Sie das Rechenergebnis richtig um', methodImgAlt: 'Vergleich der Farbtemperaturen 2700 K Warmweiß und 4000 K Neutralweiß',
+    m1h: '1. Ziel-Lux in Gesamt-Lumen umrechnen', m1p: 'Multiplizieren Sie die Raumfläche in m² mit dem Zielwert (100–150 Lux im Wohn- und Schlafzimmer, 250–300 Lux in Küche und Bad, 400–500 Lux auf Arbeitsflächen) und verteilen Sie den Lichtstrom auf mehrere Leuchten.',
+    m2h: '2. Farbtemperatur (Kelvin) passend zum Raum wählen', m2p: 'Warmweiß (2700 K) schafft abends Ruhe, 3000 K wirkt vielseitig in Wohnbereichen und Neutralweiß (4000 K) erleichtert präzises Arbeiten in Küche, Büro, Garage oder Werkstatt.',
+    m3h: '3. Farbwiedergabe (CRI ≥ 90) und Dimmer prüfen', m3p: 'Wählen Sie CRI 90+ überall dort, wo Farben natürlich wirken sollen (Küche, Spiegel, Schreibtisch). Bei vorhandenem Dimmer ausschließlich dimmbare LED-Lampen mit LED-kompatiblem Phasenabschnitt-Dimmer kombinieren.',
+    picks: [
+      { asin: 'B09F9MZ4PH', name: 'Philips LED E27 dimmbar 100W-Ersatz (1521 lm · 2700 K)', detail: 'Warmweiß 2700 K · hohe Lichtleistung für Wohn- und Esszimmer am Dimmer' },
+      { asin: 'B073FT1QT2', name: 'Philips GU10 WarmGlow dimmbar (6er-Pack)', detail: '345 lm · 2200–2700 K · wird beim Dimmen wärmer wie Halogen' },
+      { asin: 'B073QSXXCH', name: 'Osram Classic A E27 100W-Ersatz 4000 K (3er-Pack)', detail: '1521 lm · Neutralweiß 4000 K · klare Sicht in Küche, Garage und Werkstatt' },
+      { asin: 'B0B9WSBMH4', name: 'COB LED-Streifen 24 V 5 m 3000 K IP65 (CRI 90+)', detail: 'Durchgehendes Licht ohne sichtbare Lichtpunkte · IP65 für Küche und Bad' },
+    ],
+  },
+  nl: {
+    qc: { ourPick: 'Onze keuze', product: 'Product', forWhat: 'Geschikt voor', buy: 'Kopen', }, closeLabel: 'Suggestie verbergen',
+    toc: 'Inhoudsopgave', tocCalc: 'Lumen- & Kelvin-calculator', tocPicks: 'Snelle selectie', tocMethod: 'Resultaat toepassen', tocTable: 'Andere tools', tocPartners: 'Partnershops', tocFaq: 'FAQ',
+    picksTitle: 'Snelle selectie: 4 betrouwbare LED-keuzes bij uw berekening', buyBtn: 'Bekijk prijs op Amazon', seeAll: 'Naar snelle selectie ↓',
+    methodH: 'Zo vertaalt u de berekening naar de juiste lamp', methodImgAlt: 'Visuele vergelijking tussen 2700K warm wit en 4000K neutraal wit LED-licht',
+    m1h: '1. Lux-doel omrekenen naar totaal aantal lumen', m1p: 'Vermenigvuldig het vloeroppervlak (m²) met de gewenste verlichtingssterkte (100–150 lux in woon- en slaapkamer, 250–300 lux in keuken en badkamer, 400–500 lux op werkblad of bureau) en verdeel het licht over meerdere lichtpunten.',
+    m2h: '2. Kleurtemperatuur (Kelvin) afstemmen op de ruimte', m2p: 'Warm wit (2700K) geeft rust in de avond, 3000K is veelzijdig voor leefruimtes en neutraal wit (4000K) biedt helder zicht in keuken, bijkeuken, werkplek en garage.',
+    m3h: '3. Controleer CRI 90+ en dimmercompatibiliteit', m3p: 'Kies CRI 90+ op plekken waar kleurweergave telt (keuken, spiegel, bureau). Gebruikt u een wanddimmer, koop dan uitsluitend dimbare LED-lampen in combinatie met een fase-afsnijdingsdimmer.',
+    picks: [
+      { asin: 'B09F9MZ4PH', name: 'Philips LED E27 dimbaar 100W-vervanger (1521 lm · 2700K)', detail: 'Warm wit 2700K · hoge lichtopbrengst voor woon- en eetkamer op dimmer' },
+      { asin: 'B073FT1QT2', name: 'Philips GU10 WarmGlow dimbaar (6-pack)', detail: '345 lm · 2200–2700K · dimt warmer zoals halogeen voor inbouwspots' },
+      { asin: 'B073QSXXCH', name: 'Osram Classic A E27 100W-vervanger 4000K (3-pack)', detail: '1521 lm · neutraal wit 4000K · helder zicht in keuken, garage en werkplaats' },
+      { asin: 'B0B9WSBMH4', name: 'COB LED-strip 24V 5m 3000K IP65 (CRI 90+)', detail: 'Egaal licht zonder zichtbare puntjes · IP65 voor keuken en badkamer' },
+    ],
+  },
+  es: {
+    qc: { ourPick: 'Nuestra elección', product: 'Producto', forWhat: 'Uso recomendado', buy: 'Comprar', }, closeLabel: 'Ocultar esta sugerencia',
+    toc: 'Índice de contenidos', tocCalc: 'Calculadora lúmenes y kelvin', tocPicks: 'Selección rápida', tocMethod: 'Cómo aplicar el cálculo', tocTable: 'Otras herramientas', tocPartners: 'Tiendas asociadas', tocFaq: 'FAQ',
+    picksTitle: 'Selección rápida: 4 referencias fiables para aplicar tu cálculo', buyBtn: 'Ver precio en Amazon', seeAll: 'Ver selección rápida ↓',
+    methodH: 'Cómo interpretar el resultado de la calculadora', methodImgAlt: 'Comparación visual entre temperatura de color 2700 K blanco cálido y 4000 K neutro',
+    m1h: '1. Convertir los lux objetivo en lúmenes totales', m1p: 'Multiplica la superficie en m² por la iluminancia recomendada (100–150 lux en salón o dormitorio, 250–300 lux en cocina o baño y 400–500 lux sobre encimeras y escritorios) y reparte el flujo en varios puntos de luz.',
+    m2h: '2. Ajustar la temperatura de color (Kelvin) a cada estancia', m2p: 'El blanco cálido (2700 K) favorece el descanso nocturno, 3000 K resulta equilibrado en zonas comunes y el blanco neutro (4000 K) mejora la nitidez en cocina, despacho, garaje o taller.',
+    m3h: '3. Comprobar el IRC (CRI 90+) y la compatibilidad con regulador', m3p: 'Elige un IRC igual o superior a 90 donde importe el color real (cocina, espejo, estudio). Si tienes regulador de pared, compra únicamente bombillas LED regulables compatibles con corte de fase descendente.',
+    picks: [
+      { asin: 'B09F9MZ4PH', name: 'Philips LED E27 regulable equiv. 100 W (1521 lm · 2700 K)', detail: 'Blanco cálido 2700 K · alta luminosidad para salón y comedor con regulador' },
+      { asin: 'B073FT1QT2', name: 'Philips GU10 WarmGlow regulables (pack de 6)', detail: '345 lm · 2200–2700 K · calidez progresiva al atenuar como un halógeno' },
+      { asin: 'B073QSXXCH', name: 'Osram Classic A E27 equiv. 100 W 4000 K (pack de 3)', detail: '1521 lm · blanco neutro 4000 K · visibilidad clara en cocina, garaje y taller' },
+    ],
+  },
+  it: {
+    qc: { ourPick: 'La nostra scelta', product: 'Prodotto', forWhat: 'Uso consigliato', buy: 'Acquista', }, closeLabel: 'Nascondi questo suggerimento',
+    toc: 'Indice della pagina', tocCalc: 'Calcolatore lumen e kelvin', tocPicks: 'Selezione rapida', tocMethod: 'Come applicare i calcoli', tocTable: 'Altri strumenti', tocPartners: 'Negozi partner', tocFaq: 'FAQ',
+    picksTitle: 'Selezione rapida: 4 riferimenti affidabili per i tuoi calcoli', buyBtn: 'Vedi prezzo su Amazon', seeAll: 'Vai alla selezione rapida ↓',
+    methodH: 'Come tradurre il calcolo nella lampadina giusta', methodImgAlt: 'Confronto visivo tra luce calda 2700 K e luce neutra 4000 K',
+    m1h: '1. Convertire i lux consigliati in lumen totali', m1p: 'Moltiplica la superficie in m² per l’illuminamento target (100–150 lux in soggiorno o camera, 250–300 lux in cucina o bagno, 400–500 lux su piani di lavoro e scrivanie) e distribuisci il flusso su più punti luce.',
+    m2h: '2. Scegliere i Kelvin in base all’ambiente', m2p: 'Il bianco caldo (2700 K) accompagna il relax serale, il 3000 K è versatile negli spazi giorno e il bianco neutro (4000 K) aumenta la nitidezza in cucina, studio, garage e laboratorio.',
+    m3h: '3. Verificare CRI 90+ e compatibilità con il dimmer', m3p: 'Preferisci un CRI pari o superiore a 90 dove la fedeltà cromatica conta (cucina, specchio, scrivania). In presenza di un dimmer a parete, scegli solo lampadine LED dimmerabili abbinate a un dimmer a taglio di fase discendente.',
+    picks: [
+      { asin: 'B09F9MZ4PH', name: 'Philips LED E27 dimmerabile equiv. 100 W (1521 lm · 2700 K)', detail: 'Bianco caldo 2700 K · flusso elevato per soggiorno e tavolo da pranzo su dimmer' },
+      { asin: 'B073FT1QT2', name: 'Philips GU10 WarmGlow dimmerabili (confezione da 6)', detail: '345 lm · 2200–2700 K · tonalità più calda riducendo l’intensità' },
+      { asin: 'B073QSXXCH', name: 'Osram Classic A E27 equiv. 100 W 4000 K (confezione da 3)', detail: '1521 lm · bianco neutro 4000 K · visibilità netta in cucina, garage e officina' },
+      { asin: 'B0B9WSBMH4', name: 'Striscia LED COB 24 V 5 m 3000 K IP65 (CRI 90+)', detail: 'Luce continua senza puntini visibili · grado IP65 per cucina e bagno' },
+    ],
+  },
+};
+const tp = TOOLS_PICKS[lang];
+const heroAmazonItems = tp.picks.slice(0, 2).map((pick) => ({
   asin: pick.asin,
   product: pick.name,
-  placement: 'en-tools-hero',
+  placement: lang + '-tools-hero',
 }));
 ---
 <Layout title={t.title} description={t.description}>
   <section class="mt-10">
-    {lang === 'en' && (
-      <div class="mb-4">
-        <HeroAmazonPair items={enToolsHeroAmazon} lang="en" />
-        <p class="mt-2 text-sm">
-          <a class="font-semibold text-amber-700 underline hover:text-amber-800" href="#quick-picks">See all quick picks ↓</a>
-        </p>
-      </div>
-    )}
+    <div class="mb-4">
+      <HeroAmazonPair items={heroAmazonItems} lang={lang} />
+      <p class="mt-2 text-sm">
+        <a class="font-semibold text-amber-700 underline hover:text-amber-800" href="#quick-picks">{tp.seeAll}</a>
+      </p>
+    </div>
     <figure class="not-prose mb-6 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-      <img src="/pins/lumens.png" alt={t.illuAlt} width="640" height="400" loading="lazy" class="mx-auto max-h-48 w-auto object-contain p-6" />
+      <img src="/pins/lumens.png" alt={PIN_LUMENS_ALT[lang]} width="1000" height="1500" loading="lazy" class="mx-auto max-h-48 w-auto object-contain p-6" />
     </figure>
     <p class="text-sm font-semibold text-amber-700">{t.kicker}</p>
     <h1 class="mt-2 text-3xl text-stone-900 sm:text-4xl">{t.h1}</h1>
     <PageFreshness pathname={pathname} lang={lang} />
+    <nav id="sommaire" class="article-toc mt-4 rounded-2xl border border-stone-200 bg-white p-4 text-sm shadow-sm" aria-label={tp.toc}>
+      <p class="font-semibold text-stone-900">{tp.toc}</p>
+      <ol class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-amber-800">
+        <li><a class="underline hover:text-amber-900" href="#calculateur">{tp.tocCalc}</a></li>
+        <li><a class="underline hover:text-amber-900" href="#quick-picks">{tp.tocPicks}</a></li>
+        <li><a class="underline hover:text-amber-900" href="#methode">{tp.tocMethod}</a></li>
+        <li><a class="underline hover:text-amber-900" href="#autres-outils">{tp.tocTable}</a></li>
+        <li><a class="underline hover:text-amber-900" href="#partenaires-pertinents">{tp.tocPartners}</a></li>
+        <li><a class="underline hover:text-amber-900" href="#faq">{tp.tocFaq}</a></li>
+      </ol>
+    </nav>
     <p class="mt-3 max-w-3xl text-stone-600">
       {t.lead}
       {' '}
-      <a class="font-semibold text-amber-700" href={g.lumens}>{lang === 'fr' ? 'lumens vs watts' : 'lumens'}</a>,
-      <a class="font-semibold text-amber-700" href={g.kelvin}> Kelvin</a>,
-      <a class="font-semibold text-amber-700" href={g.cri}> {lang === 'fr' ? 'IRC' : 'CRI'}</a>,
-      <a class="font-semibold text-amber-700" href={g.lux}> {lang === 'fr' ? 'calculer l’éclairage d’une pièce' : '…'}</a>.
+      <a class="font-semibold text-amber-700" href={lienMarche(g.lumens)}>{lang === 'fr' ? 'lumens vs watts' : 'lumens'}</a>,
+      <a class="font-semibold text-amber-700" href={lienMarche(g.kelvin)}> Kelvin</a>,
+      <a class="font-semibold text-amber-700" href={lienMarche(g.cri)}> {lang === 'fr' ? 'IRC' : 'CRI'}</a>,
+      <a class="font-semibold text-amber-700" href={lienMarche(g.lux)}> {lang === 'fr' ? 'calculer l’éclairage d’une pièce' : '…'}</a>.
     </p>
     <p class="mt-2 text-xs text-stone-500">
-      {t.affNote} — <a class="font-semibold text-amber-700 underline" href={t.affHref}>{lang === 'fr' ? 'transparence affiliation' : '…'}</a>.
-      {lang === 'fr' ? '' : <> · <a class="font-semibold text-amber-700 underline" href={t.depannageHref}>{t.depannageLabel}</a></>}
+      {t.affNote} — <a class="font-semibold text-amber-700 underline" href={lienMarche(t.affHref)}>{lang === 'fr' ? 'transparence affiliation' : '…'}</a>.
+      {lang === 'fr' ? '' : <> · <a class="font-semibold text-amber-700 underline" href={lienMarche(t.depannageHref)}>{t.depannageLabel}</a></>}
     </p>
   </section>
   {fullIndex && lang === 'fr' && <CrossLinkOutilsDepannage variant="vers-depannage" />}
@@ -82,54 +176,39 @@ const enToolsHeroAmazon = enQuickPicks.slice(0, 2).map((pick) => ({
       <span class="shrink-0 font-semibold text-amber-800">Jump to quick picks ↓</span>
     </a>
   )}
-  <LumensKelvinIrcTool lang={toolLang} />
-  {lang === 'en' && enQuickPicks.length > 0 && (
+  <div id="calculateur"><LumensKelvinIrcTool lang={toolLang} /></div>
+  <section id="quick-picks" class="mt-10">
     <QuickCompare
-      items={enQuickPicks}
-      title="Quick Lighting Picks to Match Your Calculation"
-      placement="en-tools-top"
-      sectionId="quick-picks"
-      labels={{
-        ourPick: 'Our pick',
-        product: 'Bulb / LED strip',
-        forWhat: 'Best for & key specs',
-        buy: 'Shop',
-        buyButton: 'Check price on Amazon',
-      }}
+      items={tp.picks}
+      title={tp.picksTitle}
+      placement={lang + '-tools-quick'}
+      labels={{ ...tp.qc, buyButton: tp.buyBtn }}
     />
-  )}
-  {lang === 'en' && (
-    <section class="mt-8 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-      <h2 class="text-xl font-bold text-stone-900">How to choose the right bulb after your calculation</h2>
-      <div class="mt-4 grid gap-4 md:grid-cols-3 text-sm text-stone-600">
-        <div>
-          <h3 class="font-semibold text-stone-900">1. Match total lumens across fixtures</h3>
-          <p class="mt-1">Divide the calculator’s target lumens by the number of sockets in your room. For a 2,400 lm living room with three lamps, pick three 800 lm bulbs rather than one glaring overhead fixture.</p>
-        </div>
-        <div>
-          <h3 class="font-semibold text-stone-900">2. Pick Kelvin by activity</h3>
-          <p class="mt-1">Stick to 2700K warm white for bedrooms and lounges, 3000K for hallways and bathrooms, and 4000K neutral white for kitchen counters, home offices and garages where contrast matters.</p>
-        </div>
-        <div>
-          <h3 class="font-semibold text-stone-900">3. Check CRI and dimmer compatibility</h3>
-          <p class="mt-1">Choose CRI 90+ wherever colors matter (kitchen, vanity mirror, desk). If your wall switch has a dimmer, only buy explicitly dimmable LED bulbs to prevent flicker or buzzing.</p>
-        </div>
-      </div>
-    </section>
-  )}
+  </section>
+  <section id="methode" class="mt-10 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+    <h2 class="text-xl font-bold text-stone-900">{tp.methodH}</h2>
+    <figure class="my-4 overflow-hidden rounded-xl border border-stone-100 bg-stone-50">
+      <img src="/pins/2700-4000.png" alt={tp.methodImgAlt} width="1000" height="1500" loading="lazy" class="mx-auto max-h-48 w-auto object-contain p-4" />
+    </figure>
+    <div class="mt-4 grid gap-4 text-sm text-stone-700 md:grid-cols-3">
+      <div><h3 class="font-semibold text-stone-900">{tp.m1h}</h3><p class="mt-1">{tp.m1p}</p></div>
+      <div><h3 class="font-semibold text-stone-900">{tp.m2h}</h3><p class="mt-1">{tp.m2p}</p></div>
+      <div><h3 class="font-semibold text-stone-900">{tp.m3h}</h3><p class="mt-1">{tp.m3p}</p></div>
+    </div>
+  </section>
   <section class="mt-10 grid gap-4 md:grid-cols-3">
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm"><h2 class="text-lg text-stone-900">{lang === 'fr' ? 'Garage / atelier' : lang === 'de' ? 'Garage und Werkstatt' : 'Garage'}</h2><p class="mt-2 text-sm text-stone-600">{t.garage}</p></div>
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm"><h2 class="text-lg text-stone-900">{lang === 'fr' ? 'Salon / chambre' : 'Living / bedroom'}</h2><p class="mt-2 text-sm text-stone-600">{t.living}</p></div>
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm"><h2 class="text-lg text-stone-900">{lang === 'fr' ? 'Comment c’est calculé ?' : 'How it is calculated'}</h2><p class="mt-2 text-sm text-stone-600">{t.calc}</p></div>
   </section>
-  <section class="mt-10 overflow-x-auto rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+  <section id="autres-outils" class="mt-10 overflow-x-auto rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
     <h2 class="text-lg font-bold text-stone-900">{t.otherTitle}</h2>
     <table class="mt-4 w-full min-w-[480px] text-left text-sm">
       <thead class="bg-stone-50"><tr><th class="p-3">{lang === 'fr' ? 'Outil' : 'Tool'}</th><th class="p-3">{lang === 'fr' ? 'À quoi ça sert' : 'Purpose'}</th></tr></thead>
       <tbody>
         {t.tools.map((o) => (
           <tr class="border-t border-stone-100">
-            <td class="p-3"><a class="font-semibold text-amber-800 underline" href={o.href}>{o.title}</a></td>
+            <td class="p-3"><a class="font-semibold text-amber-800 underline" href={lienMarche(o.href)}>{o.title}</a></td>
             <td class="p-3 text-stone-600">{o.desc}</td>
           </tr>
         ))}
@@ -147,15 +226,16 @@ const enToolsHeroAmazon = enQuickPicks.slice(0, 2).map((pick) => ({
       Voir aussi le <a class="font-semibold text-amber-700 underline" href={`${prefix}/outils/`}>hub outils complet</a> avec la liste détaillée.
     </p>
   )}
-  <FaqBlock title={t.faqTitle} items={HIVER_FAQ.outils} />
-  {lang === 'en' && enQuickPicks[0] && (
+  <PartenairesPertinents theme="outils-eclairage" lang={marche} />
+  <div id="faq"><FaqBlock title={t.faqTitle} items={HIVER_FAQ.outils} /></div>
+  {tp.picks[0] && (
     <MobileStickyPick
-      asin={enQuickPicks[0].asin}
-      product={enQuickPicks[0].name}
-      label="Check price"
-      eyebrow="Top pick"
-      closeLabel="Dismiss suggestion"
-      placement="en-tools-sticky"
+      asin={tp.picks[0].asin}
+      product={tp.picks[0].name}
+      label={tp.buyBtn}
+      eyebrow={tp.tocPicks}
+      closeLabel={tp.closeLabel}
+      placement={lang + '-tools-sticky'}
     />
   )}
 </Layout>

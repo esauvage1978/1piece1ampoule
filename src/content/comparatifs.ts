@@ -10,6 +10,9 @@ export type Comparatif = {
   methode?: string[];
   enBref?: string;
   related: string[]; // slugs de pièces / guides (chemins)
+  illustrations?: { src: string; alt: string; caption?: string; width: number; height: number }[];
+  /** Sommaire du lot 1, uniquement sur le comparatif qui le déclare. */
+  sommaireLot?: boolean;
 };
 
 export const COMPARATIFS: Comparatif[] = [
@@ -82,6 +85,10 @@ export const COMPARATIFS: Comparatif[] = [
       { q: 'Ça marche dans une cave sans électricité ?', a: 'Oui, c’est même l’usage idéal : recharge-la à l’étage, fixe-la par aimant ou adhésif.' },
     ],
     related: ['/zones/placards-dressing/', '/tutoriels/eclairer-cave-sans-electricite/', '/pieces/couloir/', '/guides/detecteurs-de-mouvement/', '/zones/escaliers/'],
+    sommaireLot: true,
+    illustrations: [
+      { src: '/images/illustrations/regler-detecteur-mouvement-1200.webp', alt: 'Détecteur de mouvement mural blanc dans un couloir d’entrée, plafonnier allumé, à la tombée de la nuit', caption: 'Un détecteur de mouvement mural allume la lumière au passage dans un couloir ou une entrée.', width: 1200, height: 904 },
+    ],
   },
   {
     slug: 'meilleur-projecteur-led-exterieur-detecteur',

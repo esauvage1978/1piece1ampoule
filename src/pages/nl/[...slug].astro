@@ -2,6 +2,7 @@
 import IntlHome from '../../components/IntlHome.astro';
 import Layout from '../../layouts/Layout.astro';
 import TrPartner from '../../components/TrPartner.astro';
+import PartenairesPertinents from '../../components/PartenairesPertinents.astro';
 import ContactIntl from '../../components/intl/ContactIntl.astro';
 import PromoCodesIntl from '../../components/intl/PromoCodesIntl.astro';
 import BrandsHubPage from '../../components/hub/BrandsHubPage.astro';
@@ -53,7 +54,7 @@ const pilModified = pil ? pageDates(pilPath).modified : '';
         </div>
       </nav>
     )}
-    {!pil && <TrPartner />}
+    {!pil && <><PartenairesPertinents lang="nl" /><TrPartner /></>}
   </section>
   )}
 </Layout>

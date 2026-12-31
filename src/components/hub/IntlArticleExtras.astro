@@ -2,6 +2,7 @@
 import ErrorCodeExtras from './ErrorCodeExtras.astro';
 import LegalPageExtras from './LegalPageExtras.astro';
 import type { HubLang } from '../../content/hub-pages-i18n';
+import { lot1EnrichFor, lot1AmazonHref } from '../../content/lot1-intl-enrich';
 
 interface Props {
   lang: HubLang;
@@ -18,6 +19,7 @@ const legalAff = new Set(['affiliate-disclosure', 'werbehinweis', 'affiliatebele
 const isError = /(^|\/)(error-code|fehlercode|foutcode|codigo-error|codice-errore)(\/|$)/.test(path);
 const tail = path.split('/').pop() ?? path;
 const isPrivacy = legalPrivacy.has(tail) || path.endsWith('privacidad') || path.endsWith('datenschutz') || path === 'privacy';
+const lot1 = lot1EnrichFor(lang, path);
 const isAff = legalAff.has(tail) || path.includes('werbehinweis') || path.includes('affiliate');
 ---
 
@@ -36,4 +38,22 @@ const isAff = legalAff.has(tail) || path.includes('werbehinweis') || path.includ
     kind={isPrivacy ? 'privacy' : 'affiliate'}
     pathname={pathname}
   />
+)}
+{lot1 && (
+  <section class="mt-8 rounded-2xl border border-amber-200 bg-amber-50/70 p-5 shadow-sm">
+    <h2 class="text-lg font-bold text-stone-900">{lot1.picksTitle}</h2>
+    <div class="mt-3 grid gap-3 sm:grid-cols-2">
+      {lot1.amzPicks.map((pk) => (
+        <div class="flex flex-col justify-between gap-3 rounded-xl border border-amber-200 bg-white p-4">
+          <div>
+            <p class="font-semibold text-stone-900">{pk.label}</p>
+            <p class="mt-1 text-xs text-stone-600">{pk.detail}</p>
+          </div>
+          <a href={lot1AmazonHref(lang, pk.asin)} rel="sponsored nofollow noopener" target="_blank" data-amazon-link data-asin={pk.asin} data-product={pk.label} class="inline-flex min-h-10 items-center justify-center rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 no-underline shadow-sm hover:bg-amber-400">
+            {lot1.cta}
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
 )}

@@ -1,5 +1,6 @@
 ---
 import Tutorial from '../../components/Tutorial.astro';
+import PartenairesPertinents from '../../components/PartenairesPertinents.astro';
 import AmazonButton from '../../components/AmazonButton.astro';
 import { TUTORIELS } from '../../content/tutoriels';
 const t = TUTORIELS.find((x) => x.slug === 'reparer-guirlande-led-partie-eteinte')!;
@@ -81,4 +82,5 @@ const GROUPES = [
       <AmazonButton asin="B0CZ9B4C2B" product="Guirlande guinguette 10 m 24V" label="Guirlande 24 V de remplacement" placement="tuto-guirlande-diag-remplacement" class="text-xs" />
     </div>
   </div>
+  <PartenairesPertinents theme="guirlandes-reparation" lang="fr" />
 </Tutorial>
