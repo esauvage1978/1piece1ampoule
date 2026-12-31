@@ -51,6 +51,3 @@ Les LED GU10 et GU5.3 sont compactes, donc leur électronique chauffe. Dans des 
 ## Notre sélection
 
 Côté GU10, les packs GY 805 lm en 4000K offrent beaucoup de lumière pour une cuisine, et les Philips WarmGlow dimmables s’imposent pour une ambiance salon. En GU5.3, les EACLL 2700K et DiCUNO 4000K sont de bonnes valeurs. Pour des spots complets (support plus ampoule) à poser dans un plafond neuf, regarde [comment choisir ses spots encastrables](/articles/choisir-spots-encastrables/).
-
-
-<figure class="my-6 overflow-hidden rounded-2xl border border-stone-200 bg-white p-3 shadow-sm"><img src="/pins/spots.png" alt="Spots LED encastrables GU10 230 V et GU5.3 12 V au plafond" width="640" height="400" loading="lazy" class="mx-auto max-h-56 w-auto object-contain" /><figcaption class="mt-2 text-center text-xs text-stone-600">En rénovation de plafond, passer en GU10 230 V supprime le transformateur 12 V souvent à l’origine des scintillements.</figcaption></figure>

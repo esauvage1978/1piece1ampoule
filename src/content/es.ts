@@ -11,8 +11,8 @@ import { INTENT_ES } from './intentions-gsc';
 import type { EnPage } from './en';
 export const ES_PAGES: EnPage[] = [
 {
-path: '', kicker: 'Edición en español', title: 'Guías de iluminación LED: casquillos, lúmenes y kelvin',
-description: 'Guías LED independientes para España: E27/E14/GU10, lúmenes por estancia según UNE-EN 12464-1, temperatura de color, CRI, grados IP y volúmenes del baño.',
+path: '', kicker: 'Edición en español', title: 'Guías de iluminación con datos reales: casquillos, lúmenes, kelvin, CRI | 1 pièce 1 ampoule',
+description: 'Guías LED independientes para España: E27/E14/GU10, lúmenes por estancia según UNE-EN 12464-1, temperatura de color, CRI, grados IP y volúmenes del baño según la ITC-BT-27 del REBT.',
 h1: 'Elegir la bombilla adecuada, con cifras', lead: 'Nuestra web francesa ayuda desde 2020 a elegir bombillas estancia por estancia. Esta edición en español reúne nuestras guías más útiles, adaptadas a la normativa española (REBT, ITC-BT-27, UNE-EN 12464-1).',
 body: `<h2>Empiece aquí</h2>
 <div class="en-grid">

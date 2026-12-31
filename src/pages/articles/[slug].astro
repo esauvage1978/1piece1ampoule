@@ -27,7 +27,6 @@ export function getStaticPaths() {
 const a = ARTICLES.find((x) => x.slug === Astro.params.slug)!;
 const mod = mods[`../../articles-md/${a.slug}.md`];
 const Content = mod.Content;
-const articleHeadings = (mod.getHeadings?.() ?? []).filter((h: any) => h.depth === 2);
 const words = (mod.rawContent?.() ?? '').split(/\s+/).length;
 const minutes = Math.max(3, Math.round(words / 220));
 const products = a.asins.map((x) => PRODUCTS[x]).filter(Boolean);
@@ -92,7 +91,7 @@ const dates = pageDates(Astro.url.pathname);
 const pillar = articlePillar(a.slug, a.category);
 const breadcrumbTitle = a.h1.length > 52 ? a.short : a.h1;
 const CTA_TOP_SLUGS = new Set(['installer-ruban-led', 'gu10-ou-gu5-3']);
-const SOMMAIRE_SLUGS = new Set(['ampoule-connectee-wifi-ou-zigbee', 'ampoule-led-chauffe-duree-de-vie']);
+const SOMMAIRE_SLUGS = new Set(['ampoule-connectee-wifi-ou-zigbee', 'ampoule-led-chauffe-duree-de-vie', 'ampoule-four-frigo', 'ampoule-crepusculaire']);
 const ctaTop = CTA_TOP_SLUGS.has(a.slug);
 const articleH2Headings = ((mod.getHeadings?.() ?? []) as { depth: number; slug: string; text: string }[]).filter((h) => h.depth === 2);
 const ctaTopHeadings = ctaTop ? articleH2Headings : [];
@@ -316,16 +315,6 @@ const showHeroDecision = !!a.heroDecisionTitle && heroCtas.length > 0 && heroCta
           </table>
         </figure>
       </section>
-    )}
-    {articleHeadings.length >= 2 && ctaTopHeadings.length === 0 && sommaireHeadings.length === 0 && (
-      <nav id="sommaire" class="article-toc mt-6 rounded-2xl border border-stone-200 bg-stone-50 p-4 text-sm" aria-label="Sommaire">
-        <p class="font-semibold text-stone-900">Sommaire</p>
-        <ol class="mt-2 list-decimal space-y-1 pl-5 text-amber-800">
-          {articleHeadings.map((h: any) => (
-            <li><a class="underline hover:text-amber-900" href={'#' + h.slug}>{h.text}</a></li>
-          ))}
-        </ol>
-      </nav>
     )}
     <div class="prose-article mt-8"><Content /></div>
   </article>

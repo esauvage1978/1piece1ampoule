@@ -1,5 +1,5 @@
-﻿---
-import { normLang, partenairesPourTheme, themePourChemin } from '../data/partenaires/pertinence.mjs';
+---
+import { marcheDe, normLang, partenairesPourTheme, themePourChemin } from '../data/partenaires/pertinence.mjs';
 
 interface Props {
   theme?: string;
@@ -9,8 +9,9 @@ interface Props {
 
 const { theme: propTheme, lang: propLang = 'fr', pathname } = Astro.props;
 const l = normLang(propLang);
+const marche = marcheDe(propLang);
 const resolvedTheme = propTheme || themePourChemin(pathname || Astro.url.pathname);
-const list = resolvedTheme ? partenairesPourTheme(resolvedTheme, l) : [];
+const list = resolvedTheme ? partenairesPourTheme(resolvedTheme, marche) : [];
 
 const UI: Record<string, { title: string; lead: string; visit: (n: string) => string; card: string; note: string; more: string; moreHref: string }> = {
   fr: {
@@ -69,6 +70,7 @@ const UI: Record<string, { title: string; lead: string; visit: (n: string) => st
   },
 };
 const ui = UI[l] || UI.fr;
+const moreHref = marche === 'uk' ? '/uk/affiliate-disclosure/' : marche === 'ca' ? '/ca/affiliate-disclosure/' : ui.moreHref;
 ---
 
 {list.length > 0 && (
@@ -101,7 +103,7 @@ const ui = UI[l] || UI.fr;
     </ul>
     <p class="mt-3 text-xs text-stone-500">
       {ui.note}{' '}
-      <a class="underline hover:text-stone-700" href={ui.moreHref}>{ui.more}</a>.
+      <a class="underline hover:text-stone-700" href={moreHref}>{ui.more}</a>.
     </p>
   </section>
 )}

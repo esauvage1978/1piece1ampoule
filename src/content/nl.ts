@@ -10,8 +10,8 @@ import { INTENT_NL } from './intentions-gsc';
 import type { EnPage } from './en';
 export const NL_PAGES: EnPage[] = [
 {
-path: '', kicker: 'Nederlandstalige editie', title: 'LED-verlichtingsgidsen: fittingen, lumen, kelvin & CRI',
-description: 'Onafhankelijke LED-gidsen voor Nederland en Vlaanderen: E27/E14/GU10, lumen per ruimte, kleurtemperatuur, CRI, IP-codes en badkamerzones volgens NEN 1010 en.',
+path: '', kicker: 'Nederlandstalige editie', title: 'Verlichtingsgidsen met echte data: fittingen, lumen, kelvin, kleurweergave | 1 pièce 1 ampoule',
+description: 'Onafhankelijke LED-gidsen voor Nederland en Vlaanderen: E27/E14/GU10, lumen per ruimte, kleurtemperatuur, CRI, IP-codes en badkamerzones volgens NEN 1010 en het AREI.',
 h1: 'De juiste lamp kiezen, met cijfers', lead: 'Onze Franse site helpt sinds 2020 bij het kiezen van lampen, ruimte per ruimte. Deze Nederlandstalige editie bundelt onze nuttigste gidsen, aangepast aan de regels in Nederland (NEN 1010) en België (AREI/RGIE).',
 body: `<h2>Begin hier</h2>
 <div class="en-grid">

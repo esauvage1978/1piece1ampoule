@@ -11,19 +11,31 @@ import PartenairesPertinents from '../PartenairesPertinents.astro';
 import { HIVER_FAQ } from '../../content/hiver-faq';
 import { HUB_TOOLS, hubToolLang, type HubLang } from '../../content/hub-pages-i18n';
 
-interface Props { lang: HubLang; pathname: string; fullIndex?: boolean }
-const { lang, pathname, fullIndex = false } = Astro.props;
+interface Props { lang: HubLang; pathname: string; fullIndex?: boolean; marche?: string }
+const { lang, pathname, fullIndex = false, marche = lang } = Astro.props;
 const t = HUB_TOOLS[lang];
 const toolLang = hubToolLang(lang);
-const prefix = lang === 'fr' ? '' : `/${lang}`;
+const prefix = lang === 'fr' ? '' : `/${marche === 'uk' || marche === 'ca' ? marche : lang}`;
+const lienMarche = (href: string) => ((marche === 'uk' || marche === 'ca') ? href.replace(/^\/en\//, '/' + marche + '/') : href);
+const PIN_LUMENS_ALT: Record<HubLang, string> = {
+  fr: 'Guide pratique : combien de lumens par pièce ? Salon 100-150 lux, cuisine 200-300 lux, bureau 300-500 lux, lumens = m² × lux',
+  en: 'Practical guide: how many lumens per room? Living room 100-150 lux, kitchen 200-300 lux, office 300-500 lux, lumens = m² × lux',
+  uk: 'Practical guide: how many lumens per room? Living room 100-150 lux, kitchen 200-300 lux, office 300-500 lux, lumens = m² × lux',
+  ca: 'Practical guide: how many lumens per room? Living room 100-150 lux, kitchen 200-300 lux, office 300-500 lux, lumens = m² × lux',
+  de: 'Praktischer Leitfaden: Wie viele Lumen pro Raum? Wohnzimmer 100-150 Lux, Küche 200-300 Lux, Büro 300-500 Lux, Lumen = m² × Lux',
+  nl: 'Praktische gids: hoeveel lumen per ruimte? Woonkamer 100-150 lux, keuken 200-300 lux, kantoor 300-500 lux, lumen = m² × lux',
+  es: 'Guía práctica: ¿cuántos lúmenes por estancia? Salón 100-150 lux, cocina 200-300 lux, despacho 300-500 lux, lúmenes = m² × lux',
+  it: 'Guida pratica: quanti lumen per stanza? Soggiorno 100-150 lux, cucina 200-300 lux, ufficio 300-500 lux, lumen = m² × lux',
+};
 const g = t.linksGuide;
 const TOOLS_PICKS: Record<HubLang, {
   toc: string; tocCalc: string; tocPicks: string; tocMethod: string; tocTable: string; tocPartners: string; tocFaq: string;
-  picksTitle: string; buyBtn: string; seeAll: string; methodH: string; methodImgAlt: string;
+  qc: { ourPick: string; product: string; forWhat: string; buy: string }; closeLabel: string; picksTitle: string; buyBtn: string; seeAll: string; methodH: string; methodImgAlt: string;
   m1h: string; m1p: string; m2h: string; m2p: string; m3h: string; m3p: string;
   picks: { asin: string; name: string; detail: string }[];
 }> = {
   fr: {
+    qc: { ourPick: 'Notre choix', product: 'Produit', forWhat: 'Pour quoi / caractéristiques', buy: 'Achat', }, closeLabel: 'Masquer cette suggestion',
     toc: 'Sommaire', tocCalc: 'Calculateur lumens & Kelvin', tocPicks: 'Sélection rapide', tocMethod: 'Méthode de calcul', tocTable: 'Autres outils', tocPartners: 'Partenaires', tocFaq: 'FAQ',
     picksTitle: 'Sélection rapide : 4 références fiables pour appliquer vos calculs', buyBtn: 'Voir le prix Amazon', seeAll: 'Voir la sélection rapide ↓',
     methodH: 'Comment interpréter les résultats du calculateur ?', methodImgAlt: 'Comparaison visuelle des températures de couleur 2700 K, 3000 K et 4000 K',
@@ -38,6 +50,7 @@ const TOOLS_PICKS: Record<HubLang, {
     ],
   },
   en: {
+    qc: { ourPick: 'Our pick', product: 'Product', forWhat: 'Best for & key specs', buy: 'Shop', }, closeLabel: 'Dismiss suggestion',
     toc: 'On this page', tocCalc: 'Lumens & Kelvin calculator', tocPicks: 'Quick picks', tocMethod: 'How to apply results', tocTable: 'All tools', tocPartners: 'Partner stores', tocFaq: 'FAQ',
     picksTitle: 'Quick picks: 4 proven references to match your calculation', buyBtn: 'Check price on Amazon', seeAll: 'See all quick picks ↓',
     methodH: 'How to turn your calculation into the right bulb', methodImgAlt: 'Visual comparison of 2700K warm white versus 4000K neutral white LED lighting',
@@ -52,6 +65,7 @@ const TOOLS_PICKS: Record<HubLang, {
     ],
   },
   de: {
+    qc: { ourPick: 'Unsere Empfehlung', product: 'Produkt', forWhat: 'Geeignet für', buy: 'Kaufen', }, closeLabel: 'Vorschlag ausblenden',
     toc: 'Inhaltsverzeichnis', tocCalc: 'Lumen- & Kelvin-Rechner', tocPicks: 'Schnellauswahl', tocMethod: 'Berechnung anwenden', tocTable: 'Weitere Rechner', tocPartners: 'Partnershops', tocFaq: 'FAQ',
     picksTitle: 'Schnellauswahl: 4 bewährte LED-Referenzen passend zur Berechnung', buyBtn: 'Preis auf Amazon ansehen', seeAll: 'Zur Schnellauswahl ↓',
     methodH: 'So setzen Sie das Rechenergebnis richtig um', methodImgAlt: 'Vergleich der Farbtemperaturen 2700 K Warmweiß und 4000 K Neutralweiß',
@@ -66,6 +80,7 @@ const TOOLS_PICKS: Record<HubLang, {
     ],
   },
   nl: {
+    qc: { ourPick: 'Onze keuze', product: 'Product', forWhat: 'Geschikt voor', buy: 'Kopen', }, closeLabel: 'Suggestie verbergen',
     toc: 'Inhoudsopgave', tocCalc: 'Lumen- & Kelvin-calculator', tocPicks: 'Snelle selectie', tocMethod: 'Resultaat toepassen', tocTable: 'Andere tools', tocPartners: 'Partnershops', tocFaq: 'FAQ',
     picksTitle: 'Snelle selectie: 4 betrouwbare LED-keuzes bij uw berekening', buyBtn: 'Bekijk prijs op Amazon', seeAll: 'Naar snelle selectie ↓',
     methodH: 'Zo vertaalt u de berekening naar de juiste lamp', methodImgAlt: 'Visuele vergelijking tussen 2700K warm wit en 4000K neutraal wit LED-licht',
@@ -80,6 +95,7 @@ const TOOLS_PICKS: Record<HubLang, {
     ],
   },
   es: {
+    qc: { ourPick: 'Nuestra elección', product: 'Producto', forWhat: 'Uso recomendado', buy: 'Comprar', }, closeLabel: 'Ocultar esta sugerencia',
     toc: 'Índice de contenidos', tocCalc: 'Calculadora lúmenes y kelvin', tocPicks: 'Selección rápida', tocMethod: 'Cómo aplicar el cálculo', tocTable: 'Otras herramientas', tocPartners: 'Tiendas asociadas', tocFaq: 'FAQ',
     picksTitle: 'Selección rápida: 4 referencias fiables para aplicar tu cálculo', buyBtn: 'Ver precio en Amazon', seeAll: 'Ver selección rápida ↓',
     methodH: 'Cómo interpretar el resultado de la calculadora', methodImgAlt: 'Comparación visual entre temperatura de color 2700 K blanco cálido y 4000 K neutro',
@@ -90,10 +106,10 @@ const TOOLS_PICKS: Record<HubLang, {
       { asin: 'B09F9MZ4PH', name: 'Philips LED E27 regulable equiv. 100 W (1521 lm · 2700 K)', detail: 'Blanco cálido 2700 K · alta luminosidad para salón y comedor con regulador' },
       { asin: 'B073FT1QT2', name: 'Philips GU10 WarmGlow regulables (pack de 6)', detail: '345 lm · 2200–2700 K · calidez progresiva al atenuar como un halógeno' },
       { asin: 'B073QSXXCH', name: 'Osram Classic A E27 equiv. 100 W 4000 K (pack de 3)', detail: '1521 lm · blanco neutro 4000 K · visibilidad clara en cocina, garaje y taller' },
-      { asin: 'B0B9WSBMH4', name: 'Tira LED COB 24 V 5 m 3000 K IP65 (CRI 90+)', detail: 'Luz continua sin puntos visibles · protección IP65 para cocina y baño' },
     ],
   },
   it: {
+    qc: { ourPick: 'La nostra scelta', product: 'Prodotto', forWhat: 'Uso consigliato', buy: 'Acquista', }, closeLabel: 'Nascondi questo suggerimento',
     toc: 'Indice della pagina', tocCalc: 'Calcolatore lumen e kelvin', tocPicks: 'Selezione rapida', tocMethod: 'Come applicare i calcoli', tocTable: 'Altri strumenti', tocPartners: 'Negozi partner', tocFaq: 'FAQ',
     picksTitle: 'Selezione rapida: 4 riferimenti affidabili per i tuoi calcoli', buyBtn: 'Vedi prezzo su Amazon', seeAll: 'Vai alla selezione rapida ↓',
     methodH: 'Come tradurre il calcolo nella lampadina giusta', methodImgAlt: 'Confronto visivo tra luce calda 2700 K e luce neutra 4000 K',
@@ -124,7 +140,7 @@ const heroAmazonItems = tp.picks.slice(0, 2).map((pick) => ({
       </p>
     </div>
     <figure class="not-prose mb-6 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-      <img src="/pins/lumens.png" alt={t.illuAlt} width="640" height="400" loading="lazy" class="mx-auto max-h-48 w-auto object-contain p-6" />
+      <img src="/pins/lumens.png" alt={PIN_LUMENS_ALT[lang]} width="1000" height="1500" loading="lazy" class="mx-auto max-h-48 w-auto object-contain p-6" />
     </figure>
     <p class="text-sm font-semibold text-amber-700">{t.kicker}</p>
     <h1 class="mt-2 text-3xl text-stone-900 sm:text-4xl">{t.h1}</h1>
@@ -143,14 +159,14 @@ const heroAmazonItems = tp.picks.slice(0, 2).map((pick) => ({
     <p class="mt-3 max-w-3xl text-stone-600">
       {t.lead}
       {' '}
-      <a class="font-semibold text-amber-700" href={g.lumens}>{lang === 'fr' ? 'lumens vs watts' : 'lumens'}</a>,
-      <a class="font-semibold text-amber-700" href={g.kelvin}> Kelvin</a>,
-      <a class="font-semibold text-amber-700" href={g.cri}> {lang === 'fr' ? 'IRC' : 'CRI'}</a>,
-      <a class="font-semibold text-amber-700" href={g.lux}> {lang === 'fr' ? 'calculer l’éclairage d’une pièce' : '…'}</a>.
+      <a class="font-semibold text-amber-700" href={lienMarche(g.lumens)}>{lang === 'fr' ? 'lumens vs watts' : 'lumens'}</a>,
+      <a class="font-semibold text-amber-700" href={lienMarche(g.kelvin)}> Kelvin</a>,
+      <a class="font-semibold text-amber-700" href={lienMarche(g.cri)}> {lang === 'fr' ? 'IRC' : 'CRI'}</a>,
+      <a class="font-semibold text-amber-700" href={lienMarche(g.lux)}> {lang === 'fr' ? 'calculer l’éclairage d’une pièce' : '…'}</a>.
     </p>
     <p class="mt-2 text-xs text-stone-500">
-      {t.affNote} — <a class="font-semibold text-amber-700 underline" href={t.affHref}>{lang === 'fr' ? 'transparence affiliation' : '…'}</a>.
-      {lang === 'fr' ? '' : <> · <a class="font-semibold text-amber-700 underline" href={t.depannageHref}>{t.depannageLabel}</a></>}
+      {t.affNote} — <a class="font-semibold text-amber-700 underline" href={lienMarche(t.affHref)}>{lang === 'fr' ? 'transparence affiliation' : '…'}</a>.
+      {lang === 'fr' ? '' : <> · <a class="font-semibold text-amber-700 underline" href={lienMarche(t.depannageHref)}>{t.depannageLabel}</a></>}
     </p>
   </section>
   {fullIndex && lang === 'fr' && <CrossLinkOutilsDepannage variant="vers-depannage" />}
@@ -166,13 +182,13 @@ const heroAmazonItems = tp.picks.slice(0, 2).map((pick) => ({
       items={tp.picks}
       title={tp.picksTitle}
       placement={lang + '-tools-quick'}
-      labels={{ buyButton: tp.buyBtn }}
+      labels={{ ...tp.qc, buyButton: tp.buyBtn }}
     />
   </section>
   <section id="methode" class="mt-10 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
     <h2 class="text-xl font-bold text-stone-900">{tp.methodH}</h2>
     <figure class="my-4 overflow-hidden rounded-xl border border-stone-100 bg-stone-50">
-      <img src="/pins/2700-4000.png" alt={tp.methodImgAlt} width="640" height="400" loading="lazy" class="mx-auto max-h-48 w-auto object-contain p-4" />
+      <img src="/pins/2700-4000.png" alt={tp.methodImgAlt} width="1000" height="1500" loading="lazy" class="mx-auto max-h-48 w-auto object-contain p-4" />
     </figure>
     <div class="mt-4 grid gap-4 text-sm text-stone-700 md:grid-cols-3">
       <div><h3 class="font-semibold text-stone-900">{tp.m1h}</h3><p class="mt-1">{tp.m1p}</p></div>
@@ -192,7 +208,7 @@ const heroAmazonItems = tp.picks.slice(0, 2).map((pick) => ({
       <tbody>
         {t.tools.map((o) => (
           <tr class="border-t border-stone-100">
-            <td class="p-3"><a class="font-semibold text-amber-800 underline" href={o.href}>{o.title}</a></td>
+            <td class="p-3"><a class="font-semibold text-amber-800 underline" href={lienMarche(o.href)}>{o.title}</a></td>
             <td class="p-3 text-stone-600">{o.desc}</td>
           </tr>
         ))}
@@ -210,7 +226,7 @@ const heroAmazonItems = tp.picks.slice(0, 2).map((pick) => ({
       Voir aussi le <a class="font-semibold text-amber-700 underline" href={`${prefix}/outils/`}>hub outils complet</a> avec la liste détaillée.
     </p>
   )}
-  <PartenairesPertinents theme="outils-eclairage" lang={lang} />
+  <PartenairesPertinents theme="outils-eclairage" lang={marche} />
   <div id="faq"><FaqBlock title={t.faqTitle} items={HIVER_FAQ.outils} /></div>
   {tp.picks[0] && (
     <MobileStickyPick
@@ -218,6 +234,7 @@ const heroAmazonItems = tp.picks.slice(0, 2).map((pick) => ({
       product={tp.picks[0].name}
       label={tp.buyBtn}
       eyebrow={tp.tocPicks}
+      closeLabel={tp.closeLabel}
       placement={lang + '-tools-sticky'}
     />
   )}

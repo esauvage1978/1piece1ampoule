@@ -2,7 +2,7 @@
 import ErrorCodeExtras from './ErrorCodeExtras.astro';
 import LegalPageExtras from './LegalPageExtras.astro';
 import type { HubLang } from '../../content/hub-pages-i18n';
-import { lot1EnrichFor, amzUrlFor } from '../../content/lot1-intl-enrich';
+import { lot1EnrichFor, lot1AmazonHref } from '../../content/lot1-intl-enrich';
 
 interface Props {
   lang: HubLang;
@@ -20,7 +20,6 @@ const isError = /(^|\/)(error-code|fehlercode|foutcode|codigo-error|codice-error
 const tail = path.split('/').pop() ?? path;
 const isPrivacy = legalPrivacy.has(tail) || path.endsWith('privacidad') || path.endsWith('datenschutz') || path === 'privacy';
 const lot1 = lot1EnrichFor(lang, path);
-const lot1FaqSchema = lot1 ? JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: lot1.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) : "";
 const isAff = legalAff.has(tail) || path.includes('werbehinweis') || path.includes('affiliate');
 ---
 
@@ -41,82 +40,20 @@ const isAff = legalAff.has(tail) || path.includes('werbehinweis') || path.includ
   />
 )}
 {lot1 && (
-  <div class="mt-8 space-y-8">
-    <nav id="sommaire" class="article-toc rounded-2xl border border-stone-200 bg-stone-50 p-4 text-sm" aria-label={lot1.tocLabel}>
-      <p class="font-semibold text-stone-900">{lot1.tocLabel}</p>
-      <ol class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-amber-800">
-        {lot1.tocItems.map((it) => (
-          <li><a class="underline hover:text-amber-900" href={'#' + it.id}>{it.label}</a></li>
-        ))}
-      </ol>
-    </nav>
-
-    <div id="visual-check" class="grid gap-4 sm:grid-cols-2">
-      {lot1.images.map((img) => (
-        <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white p-3 shadow-sm">
-          <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="h-44 w-full object-contain" />
-          <figcaption class="mt-2 text-xs text-stone-600">{img.caption}</figcaption>
-        </figure>
+  <section class="mt-8 rounded-2xl border border-amber-200 bg-amber-50/70 p-5 shadow-sm">
+    <h2 class="text-lg font-bold text-stone-900">{lot1.picksTitle}</h2>
+    <div class="mt-3 grid gap-3 sm:grid-cols-2">
+      {lot1.amzPicks.map((pk) => (
+        <div class="flex flex-col justify-between gap-3 rounded-xl border border-amber-200 bg-white p-4">
+          <div>
+            <p class="font-semibold text-stone-900">{pk.label}</p>
+            <p class="mt-1 text-xs text-stone-600">{pk.detail}</p>
+          </div>
+          <a href={lot1AmazonHref(lang, pk.asin)} rel="sponsored nofollow noopener" target="_blank" data-amazon-link data-asin={pk.asin} data-product={pk.label} class="inline-flex min-h-10 items-center justify-center rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 no-underline shadow-sm hover:bg-amber-400">
+            {lot1.cta}
+          </a>
+        </div>
       ))}
     </div>
-
-    {lot1.table && (
-      <section id={lot1.tocItems[0]?.id || 'comparison-table'} class="overflow-x-auto rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h2 class="text-xl font-bold text-stone-900">{lot1.table.title}</h2>
-        <table class="mt-4 w-full min-w-[480px] border-collapse text-left text-sm">
-          <thead class="bg-stone-50">
-            <tr>{lot1.table.headers.map((h) => <th class="border border-stone-200 px-3 py-2 font-semibold text-stone-900">{h}</th>)}</tr>
-          </thead>
-          <tbody>
-            {lot1.table.rows.map((row) => (
-              <tr>{row.map((cell) => <td class="border border-stone-200 px-3 py-2 text-stone-700">{cell}</td>)}</tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-    )}
-
-    {lot1.amzPicks && lot1.amzPicks.length > 0 && (
-      <section class="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 shadow-sm">
-        <div class="grid gap-3 sm:grid-cols-2">
-          {lot1.amzPicks.map((pk) => {
-            const u = amzUrlFor(lang, pk.asin);
-            return (
-              <div class="flex flex-col justify-between gap-3 rounded-xl border border-amber-200 bg-white p-4">
-                <div>
-                  <p class="font-semibold text-stone-900">{pk.label}</p>
-                  <p class="mt-1 text-xs text-stone-600">{pk.detail}</p>
-                </div>
-                <a href={u.href} rel="sponsored nofollow noopener" target="_blank" data-amazon-link data-asin={pk.asin} data-product={pk.label} class="inline-flex min-h-10 items-center justify-center rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 no-underline shadow-sm hover:bg-amber-400">
-                  {u.cta}
-                </a>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-    )}
-
-    <section class="space-y-5 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-      {lot1.sections.map((sec) => (
-        <div id={sec.id}>
-          <h2 class="text-xl font-bold text-stone-900">{sec.h2}</h2>
-          <p class="mt-2 text-sm leading-relaxed text-stone-700">{sec.body}</p>
-        </div>
-      ))}
-    </section>
-
-    <section id="faq" class="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-      <h2 class="text-2xl font-bold text-stone-900">{lot1.faqTitle}</h2>
-      <div class="mt-4 space-y-3">
-        {lot1.faq.map((f) => (
-          <details class="rounded-xl border border-stone-200 bg-stone-50 p-4">
-            <summary class="cursor-pointer font-semibold text-stone-900">{f.q}</summary>
-            <p class="mt-2 text-sm text-stone-600">{f.a}</p>
-          </details>
-        ))}
-      </div>
-      <script type="application/ld+json" set:html={lot1FaqSchema} />
-    </section>
-  </div>
+  </section>
 )}

@@ -5,7 +5,7 @@
 // Pense à mettre à jour SITE_MODIFIED (ou MODIFIED_BY_PATH) quand tu révises une page.
 export const SITE_MODIFIED = '2026-10-18';
 export const MODIFIED_BY_PATH = {
-  // 31/12/2026 : Lot 1 top trafic (audit >= 90 + intégration partenaires)
+  // 31/12/2026 : Lot 1 top trafic (contenu et intégration partenaires)
   '/': '2026-12-31',
   '/en/': '2026-12-31',
   '/uk/': '2026-12-31',

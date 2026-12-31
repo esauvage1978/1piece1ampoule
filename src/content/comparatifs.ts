@@ -9,9 +9,10 @@ export type Comparatif = {
   faq: { q: string; a: string }[];
   methode?: string[];
   enBref?: string;
-  related: string[];
-  illustrations?: { src: string; alt: string; caption?: string; width?: number; height?: number }[];
-  guideSections?: { h2: string; body: string }[]; // slugs de pièces / guides (chemins)
+  related: string[]; // slugs de pièces / guides (chemins)
+  illustrations?: { src: string; alt: string; caption?: string; width: number; height: number }[];
+  /** Sommaire du lot 1, uniquement sur le comparatif qui le déclare. */
+  sommaireLot?: boolean;
 };
 
 export const COMPARATIFS: Comparatif[] = [
@@ -84,24 +85,9 @@ export const COMPARATIFS: Comparatif[] = [
       { q: 'Ça marche dans une cave sans électricité ?', a: 'Oui, c’est même l’usage idéal : recharge-la à l’étage, fixe-la par aimant ou adhésif.' },
     ],
     related: ['/zones/placards-dressing/', '/tutoriels/eclairer-cave-sans-electricite/', '/pieces/couloir/', '/guides/detecteurs-de-mouvement/', '/zones/escaliers/'],
+    sommaireLot: true,
     illustrations: [
-      { src: '/images/illustrations/regler-detecteur-mouvement-1200.webp', alt: 'Schéma de réglage d’un détecteur de mouvement PIR : angle 120 degrés, portée 3 mètres et seuil crépusculaire', caption: 'Un capteur PIR détecte la chaleur corporelle sur environ 120° et 3 m : orientez-le face au passage.', width: 1200, height: 675 },
-      { src: '/pins/detecteur.png', alt: 'Lampe LED rechargeable à détecteur de mouvement pour placard, dressing et couloir', caption: 'En mode détection automatique, la réglette ne s’allume que dans l’obscurité pour préserver la batterie.', width: 640, height: 400 },
-      { src: '/pins/couloir.png', alt: 'Éclairage automatique de couloir et d’escalier sans câblage électrique', caption: 'Idéal pour baliser un couloir, un escalier ou une cave sans tirer de câble 230 V.', width: 640, height: 400 },
-    ],
-    guideSections: [
-      {
-        h2: 'Comment choisir sa lampe LED à détecteur sans fil ?',
-        body: 'Pour éviter les recharges trop fréquentes et les déclenchements intempestifs, cinq critères techniques font réellement la différence entre une réglette fiable et un modèle bas de gamme. Premier critère : la capacité de la batterie lithium intégrée, idéalement entre 1 000 mAh et 2 200 mAh avec un port USB-C universel. Une batterie de plus de 1 500 mAh tient facilement un mois en mode détection automatique à raison d’une dizaine de passages quotidiens de 20 secondes. Deuxième critère : la présence d’un capteur crépusculaire couplé au détecteur infrarouge passif (PIR). Sans ce mode nuit, la lampe s’allume inutilement en plein jour à chaque ouverture de placard et vide sa batterie trois fois plus vite. Troisième critère : le flux lumineux adapté à la longueur. Comptez environ 100 à 180 lumens pour une réglette de 20 cm dans un petit tiroir ou une niche, et 250 à 400 lumens pour une barre de 30 à 40 cm destinée à un dressing profond, un plan de travail d’appoint ou une cave sans électricité.',
-      },
-      {
-        h2: 'Température de couleur, fixation aimantée et durée de temporisation',
-        body: 'La plupart des réglettes rechargeables récentes proposent trois températures de couleur sélectionnables : blanc chaud (3000 K) pour un couloir nocturne ou une chambre afin de ne pas éblouir, blanc neutre (4000 K) pour un dressing où il faut distinguer fidèlement les couleurs des vêtements, et blanc froid (6000 K) pour un cellier ou un établi de cave. La variation d’intensité par appui long est un vrai plus pour prolonger l’autonomie et adapter la lumière la nuit. Côté fixation, privilégiez un système à plaques métalliques adhésives 3M associées à des aimants intégrés dans le boîtier aluminium : vous décrochez la réglette d’une main pour la recharger sur un chargeur USB standard, puis vous la replacez sans outil. Avant de coller la plaque, dégraissez soigneusement la surface à l’alcool ménager et laissez prendre 24 heures sur bois verni, mélaminé ou carrelage.',
-      },
-      {
-        h2: 'Où installer ces lampes rechargeables pour un résultat optimal ?',
-        body: 'Dans un dressing ou une armoire, placez la réglette à 5 cm du bord avant de l’étagère supérieure afin d’éclairer les cintres vers l’intérieur sans créer d’ombre portée. Dans un escalier ou un couloir, installez deux à trois lampes à hauteur de plinthe (25 à 35 cm du sol) en mode blanc chaud : elles guident les pas la nuit sans réveiller le reste du logement. Dans une cave sans électricité, combinez une réglette 40 cm orientée vers les rayonnages avec une seconde près de la porte d’entrée pour obtenir un allumage immédiat dès l’ouverture. Enfin, évitez de placer le capteur PIR face à une source de chaleur directe (radiateur, grille de réfrigérateur, courant d’air chaud) qui risquerait de déclencher l’allumage en continu.',
-      },
+      { src: '/images/illustrations/regler-detecteur-mouvement-1200.webp', alt: 'Détecteur de mouvement mural blanc dans un couloir d’entrée, plafonnier allumé, à la tombée de la nuit', caption: 'Un détecteur de mouvement mural allume la lumière au passage dans un couloir ou une entrée.', width: 1200, height: 904 },
     ],
   },
   {

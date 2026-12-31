@@ -59,6 +59,7 @@ const toc = [
   ...proseToc,
   { id: 'faq', label: guide.faqTitle },
 ];
+const sommaireDejaPresent = (guide.proseHtml ?? '').includes('rl-toc');
 const updatedLabel = fmtDate(modified);
 const icons: Record<string, string> = {
   logo: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/>',
@@ -114,16 +115,16 @@ const svg = (name: string, size = 22) =>
     </figure>
   </div>
 
-  <nav id="sommaire" class="article-toc gp1-toc mb-6" aria-label={ui.tocTitle || 'Sommaire'}>
+  {sommaireDejaPresent ? null : <nav id="sommaire" class="article-toc gp1-toc mb-6" aria-label={ui.toc}>
     <details class="gp1-toc__box" open>
-      <summary>{ui.tocTitle || 'Sommaire'}</summary>
+      <summary>{ui.toc}</summary>
       <ol>
         {toc.map((item) => (
           <li><a href={'#' + item.id}>{item.label}</a></li>
         ))}
       </ol>
     </details>
-  </nav>
+  </nav>}
 
   <div class="gp1-body">
     <div class="gp1-main">

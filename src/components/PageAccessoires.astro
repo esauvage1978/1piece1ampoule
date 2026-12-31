@@ -113,9 +113,9 @@ const ACCES_I18N: Record<string, {
       { href: '/tutoriels/reparer-guirlande-led-partie-eteinte/', label: 'Réparer une guirlande LED' },
     ],
     faq: [
-      { q: 'Comment filtrer les accessoires d’éclairage par besoin ?', a: 'Utilisez les menus catégorie et marque en haut du catalogue pour isoler les ampoules E27, spots GU10, variateurs LED, détecteurs ou rubans.' },
-      { q: 'Un variateur halogène fonctionne-t-il avec des ampoules LED ?', a: 'Rarement : la charge minimale est trop élevée et provoque scintillement ou grésillement. Choisissez un variateur LED à coupure de phase descendante (trailing edge).' },
-      { q: 'Les liens sont-ils des liens affiliés ?', a: 'Oui. Une commission peut nous être versée sans surcoût pour vous ; les détails figurent sur la page affiliation Amazon.' },
+      { q: 'Comment trouver un produit dans le catalogue ?', a: 'Utilise les menus Type et Marque au-dessus de la grille : chaque carte reprend un produit déjà dans le catalogue, avec son ASIN.' },
+      { q: 'D’où viennent les prix affichés ?', a: 'Le prix est le montant renvoyé par Amazon pour ce marché à la date indiquée.' },
+      { q: 'Les liens sont-ils des liens affiliés ?', a: 'Oui. Les détails sont sur la page affiliation Amazon.' },
     ],
   },
   en: {
@@ -196,7 +196,7 @@ const ACCES_I18N: Record<string, {
 };
 const axKey = lang === 'uk' || lang === 'ca' ? 'en' : lang;
 const ax = ACCES_I18N[axKey] || ACCES_I18N.fr;
-const accesTopAsins = ['B09F9MZ4PH', 'B073FT1QT2', 'B073QSXXCH', 'B0B9WSBMH4'];
+const accesTopAsins: readonly string[] = lang === 'fr' ? ACCES_TOP_ASINS : [];
 const accesTopItems = accesTopAsins.map((asin) => PRODUCTS[asin]).filter(Boolean).map((p) => ({ asin: p.asin, name: p.name, detail: p.specs }));
 const accesHeroAmazon = accesTopItems.slice(0, 2).map((p) => ({ asin: p.asin, product: p.name, placement: 'accessoires-' + lang + '-hero' }));
 const accesSticky = accesTopItems[0] || null;
@@ -226,20 +226,17 @@ const ACCES_GUIDE_LINKS = ax.guides;
         </div>
       </div>
     )}
-    {accesTopItems.length > 0 && (
-      <nav id="sommaire" class="article-toc sommaire mt-5 rounded-2xl border border-stone-200 bg-white p-4 text-sm shadow-sm" aria-label={ax.toc}>
+    <nav id="sommaire" class="article-toc sommaire mt-5 rounded-2xl border border-stone-200 bg-white p-4 text-sm shadow-sm" aria-label={ax.toc}>
         <p class="font-semibold text-stone-900">{ax.toc}</p>
         <ol class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-amber-800">
-          <li><a class="font-medium underline hover:text-amber-900" href="#comparatif-rapide">{ax.topTitle}</a></li>
+          {accesTopItems.length > 0 && <li><a class="font-medium underline hover:text-amber-900" href="#comparatif-rapide">{ax.topTitle}</a></li>}
           <li><a class="font-medium underline hover:text-amber-900" href="#guides-lies">{ax.guidesTitle}</a></li>
           <li><a class="font-medium underline hover:text-amber-900" href="#catalogue">{ax.catTitle}</a></li>
           <li><a class="font-medium underline hover:text-amber-900" href="#partenaires-pertinents">{ax.partnersTitle}</a></li>
           <li><a class="font-medium underline hover:text-amber-900" href="#faq">{ax.faqTitle}</a></li>
         </ol>
-      </nav>
-    )}
-    {accesTopItems.length > 0 && (
-      <>
+    </nav>
+    <>
         <QuickCompare
           items={accesTopItems}
           title={ax.topTitle}
@@ -283,8 +280,7 @@ const ACCES_GUIDE_LINKS = ax.guides;
             </div>
           </section>
         )}
-      </>
-    )}
+    </>
     <h2 id="catalogue" class="mt-10 scroll-mt-24 text-2xl font-bold text-stone-900">{ax.catTitle}</h2>
     <form class="mt-4 flex flex-wrap items-end gap-4">
       <label class="grid gap-1 text-sm font-semibold">{t.cat}
@@ -310,7 +306,7 @@ const ACCES_GUIDE_LINKS = ax.guides;
         return (
           <li data-cat={c.type} data-marque={c.brand} class="rounded-2xl border border-stone-200 bg-white p-4">
             <p class="text-xs font-bold uppercase tracking-wide text-amber-700">{libType(c.type)} · {c.brand}</p>
-            {c.fiche?.image && (
+            {c.fiche?.image && ficheLien && (
               <figure class="mt-2">
                 <img class="h-40 w-full object-contain bg-stone-50" src={c.fiche.image} alt={c.nom} width={c.fiche.w || 500} height={c.fiche.h || 500} loading="lazy" decoding="async" />
                 <figcaption class="text-xs text-stone-500">{t.photo} — ASIN {c.asin}</figcaption>

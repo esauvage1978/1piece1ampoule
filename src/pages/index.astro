@@ -18,14 +18,9 @@ const homeFaq = [
   { q: 'Pourquoi privilégier un IRC supérieur ou égal à 90 ?', a: 'Un indice de rendu des couleurs (IRC ou CRI) de 90 ou plus restitue fidèlement les teintes des peintures, aliments et textiles, contrairement aux ampoules d’entrée de gamme à IRC 80.' },
   { q: 'Comment vérifier qu’une ampoule LED fonctionne avec un variateur ?', a: 'Elle doit porter la mention explicite « dimmable » et être associée à un variateur compatible LED (à coupure de phase descendante / trailing edge) dont la charge minimale est respectée.' },
 ];
-const homeFaqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: homeFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
 const problems = ['ampoule-led-qui-clignote', 'ampoule-led-reste-allumee-faiblement', 'ampoule-led-gresille-bourdonne', 'ampoule-dimmable-ou-non', 'ampoule-led-chauffe-duree-de-vie', 'e27-ou-b22'].map((s) => ARTICLES.find((a) => a.slug === s)!);
 ---
-<Layout title="Choisir son ampoule LED : guide pièce par pièce (2026)" description="Quelle ampoule choisir pour chaque pièce ? Zones, lumens, Kelvin, IRC, culots, dépannage et comparatifs 2026 des meilleures ampoules, spots et rubans LED." schema={homeFaqSchema}>
+<Layout title="Choisir son ampoule LED : guide pièce par pièce (2026)" description="Quelle ampoule choisir pour chaque pièce ? Zones, lumens, Kelvin, IRC, culots, dépannage et comparatifs 2026 des meilleures ampoules, spots et rubans LED.">
   <section class="mt-8 overflow-hidden rounded-[2rem] bg-stone-900 text-white shadow-xl">
     <div class="grid items-center gap-8 p-7 sm:p-10 lg:grid-cols-[1fr_1.1fr]">
       <div>
