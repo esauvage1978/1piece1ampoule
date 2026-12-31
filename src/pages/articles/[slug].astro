@@ -18,6 +18,7 @@ import { PRODUCTS } from '../../content/products';
 import GuidePilote from '../../components/guide-pilote/GuidePilote.astro';
 import { GUIDE_PILOTE_FR } from '../../content/guide-pilote';
 import ShareBarVisuel from '../../components/ShareBarVisuel.astro';
+import PartenairesPertinents from '../../components/PartenairesPertinents.astro';
 
 const mods = import.meta.glob('../../articles-md/*.md', { eager: true }) as Record<string, any>;
 export function getStaticPaths() {
@@ -26,6 +27,7 @@ export function getStaticPaths() {
 const a = ARTICLES.find((x) => x.slug === Astro.params.slug)!;
 const mod = mods[`../../articles-md/${a.slug}.md`];
 const Content = mod.Content;
+const articleHeadings = (mod.getHeadings?.() ?? []).filter((h: any) => h.depth === 2);
 const words = (mod.rawContent?.() ?? '').split(/\s+/).length;
 const minutes = Math.max(3, Math.round(words / 220));
 const products = a.asins.map((x) => PRODUCTS[x]).filter(Boolean);
@@ -315,6 +317,16 @@ const showHeroDecision = !!a.heroDecisionTitle && heroCtas.length > 0 && heroCta
         </figure>
       </section>
     )}
+    {articleHeadings.length >= 2 && ctaTopHeadings.length === 0 && sommaireHeadings.length === 0 && (
+      <nav id="sommaire" class="article-toc mt-6 rounded-2xl border border-stone-200 bg-stone-50 p-4 text-sm" aria-label="Sommaire">
+        <p class="font-semibold text-stone-900">Sommaire</p>
+        <ol class="mt-2 list-decimal space-y-1 pl-5 text-amber-800">
+          {articleHeadings.map((h: any) => (
+            <li><a class="underline hover:text-amber-900" href={'#' + h.slug}>{h.text}</a></li>
+          ))}
+        </ol>
+      </nav>
+    )}
     <div class="prose-article mt-8"><Content /></div>
   </article>
 
@@ -325,7 +337,8 @@ const showHeroDecision = !!a.heroDecisionTitle && heroCtas.length > 0 && heroCta
 
   <BrandLinks brands={products.map((p) => p.brand)} />
   <HouseOfLampsPick />
-  <AwinPartner />
+  <PartenairesPertinents lang="fr" />
+    <AwinPartner />
   <div class="mx-auto max-w-5xl">
     {a.faq.length > 0 && (
       <section class="mt-10">

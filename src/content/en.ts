@@ -25,7 +25,7 @@ export type EnPage = { path: string; title: string; description: string; kicker:
 
 export const EN_PAGES: EnPage[] = [
 {
-path: '', kicker: 'English edition', title: 'Lighting guides with real data: bulb bases, lumens, Kelvin, CRI | 1 pièce 1 ampoule',
+path: '', kicker: 'English edition', title: 'LED lighting guides: bulb bases, lumens, Kelvin & CRI',
 description: 'Independent LED lighting guides for the UK and US: B22 vs E26 vs E27 bases, lumens per room, lux and foot-candles, colour temperature, CRI, IP ratings and dimmers.',
 h1: 'Choose the right bulb, with numbers', lead: 'Our French site has helped readers choose bulbs room by room since 2020. This English edition brings together our most useful guides, adapted to the UK (230 V, B22 bayonet, BS 7671) and the US (120 V, E26, NEC).',
 body: `<h2>Start here</h2>

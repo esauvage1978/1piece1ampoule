@@ -12,6 +12,7 @@
  */
 import prixAmazon from '../../data/prix-amazon.json';
 import ShareBarVisuel from '../ShareBarVisuel.astro';
+import PartenairesPertinents from '../PartenairesPertinents.astro';
 import { amazonProductUrl } from '../../lib/amazon';
 import type { PiloteGuide, PiloteMarket } from '../../content/guide-pilote/types';
 
@@ -112,6 +113,17 @@ const svg = (name: string, size = 22) =>
       <figcaption>{guide.illustration.caption}</figcaption>
     </figure>
   </div>
+
+  <nav id="sommaire" class="article-toc gp1-toc mb-6" aria-label={ui.tocTitle || 'Sommaire'}>
+    <details class="gp1-toc__box" open>
+      <summary>{ui.tocTitle || 'Sommaire'}</summary>
+      <ol>
+        {toc.map((item) => (
+          <li><a href={'#' + item.id}>{item.label}</a></li>
+        ))}
+      </ol>
+    </details>
+  </nav>
 
   <div class="gp1-body">
     <div class="gp1-main">
@@ -229,6 +241,8 @@ const svg = (name: string, size = 22) =>
       <div class="gp1-prose prose-article">
         {guide.proseHtml ? <Fragment set:html={guide.proseHtml} /> : <slot />}
       </div>
+
+      <PartenairesPertinents lang={market} />
 
       <section class="gp1-faq" id="faq" aria-labelledby="gp1-faq-title">
         <h2 id="gp1-faq-title" class="gp1-h2">{guide.faqTitle}</h2>

@@ -3,12 +3,61 @@ import { HOME, type Lang } from '../content/home-intl';
 import { awinLink } from '../content/awin';
 import WinterBlock from './WinterBlock.astro';
 import BlackFridayStrip from './BlackFridayStrip.astro';
+import PartenairesPertinents from './PartenairesPertinents.astro';
 interface Props { lang: Lang; pages: { path: string; article?: boolean }[] }
 const { lang, pages } = Astro.props;
 const h = HOME[lang];
 const tutoSeg = ['tutorials/', 'anleitungen/', 'tutorial/', 'tutoriales/', 'handleidingen/'];
 const tutos = pages.filter((p) => p.article && tutoSeg.some((s) => p.path.startsWith(s))).length;
 const guides = pages.filter((p) => p.article).length - tutos;
+const HOME_EXTRAS: Record<Lang, { toc: string; guidesL: string; tableL: string; partnersL: string; faqL: string; faq: { q: string; a: string }[] }> = {
+  en: {
+    toc: 'On this page', guidesL: 'Room & lighting guides', tableL: 'Quick comparison', partnersL: 'Partner stores', faqL: 'Frequently asked questions',
+    faq: [
+      { q: 'How many lumens do I need per room?', a: 'Plan roughly 100–150 lm/m² for bedrooms and living rooms, 250–300 lm/m² for kitchens and bathrooms, and 400 lm/m² on worktops or desks.' },
+      { q: 'Should I choose 2700K, 3000K or 4000K LED bulbs?', a: 'Use 2700K warm white for relaxing spaces, 3000K for versatile living areas, and 4000K neutral white for kitchens, garages and task lighting.' },
+      { q: 'Why does CRI 90+ matter for LED lighting?', a: 'A Color Rendering Index (CRI) of 90 or above shows accurate paint, food and skin tones, avoiding the flat look of standard CRI 80 bulbs.' },
+    ],
+  },
+  de: {
+    toc: 'Inhaltsverzeichnis', guidesL: 'Ratgeber', tableL: 'Schnellvergleich', partnersL: 'Partnershops', faqL: 'Häufige Fragen',
+    faq: [
+      { q: 'Wie viele Lumen brauche ich pro Raum?', a: 'Rechnen Sie etwa 100–150 lm/m² für Wohn- und Schlafzimmer, 250–300 lm/m² für Küche und Bad sowie 400 lm/m² für Arbeitsflächen und Schreibtische.' },
+      { q: '2700 K, 3000 K oder 4000 K – welche Lichtfarbe passt?', a: 'Warmweiß (2700 K) eignet sich zum Entspannen, 3000 K ist vielseitig einsetzbar und Neutralweiß (4000 K) unterstützt konzentriertes Arbeiten in Küche und Werkstatt.' },
+      { q: 'Warum lohnt sich ein CRI-Wert ab 90?', a: 'Ein Farbwiedergabeindex (CRI/Ra) ab 90 stellt Wandfarben, Lebensmittel und Holz deutlich natürlicher dar als einfache CRI-80-Lampen.' },
+    ],
+  },
+  nl: {
+    toc: 'Inhoudsopgave', guidesL: 'Gidsen', tableL: 'Vergelijking', partnersL: 'Partnershops', faqL: 'Veelgestelde vragen',
+    faq: [
+      { q: 'Hoeveel lumen heb ik nodig per ruimte?', a: 'Reken op 100–150 lm/m² voor woon- en slaapkamers, 250–300 lm/m² voor keuken en badkamer en 400 lm/m² boven een werkblad of bureau.' },
+      { q: 'Kies ik 2700K, 3000K of 4000K?', a: 'Warm wit (2700K) geeft sfeer, 3000K is allround en neutraal wit (4000K) biedt helder zicht in keuken, bijkeuken en garage.' },
+      { q: 'Waarom is CRI 90+ belangrijk?', a: 'Een kleurweergave-index (CRI) van 90 of hoger laat verfkleuren, meubels en voedsel natuurgetrouw overkomen.' },
+    ],
+  },
+  es: {
+    toc: 'Índice de contenidos', guidesL: 'Guías', tableL: 'Comparativa rápida', partnersL: 'Tiendas asociadas', faqL: 'Preguntas frecuentes',
+    faq: [
+      { q: '¿Cuántos lúmenes necesito por estancia?', a: 'Calcula entre 100 y 150 lm/m² en salón o dormitorio, 250–300 lm/m² en cocina o baño y unos 400 lm/m² sobre encimeras y escritorios.' },
+      { q: '¿Qué temperatura elegir entre 2700 K, 3000 K y 4000 K?', a: 'El blanco cálido (2700 K) favorece el descanso, 3000 K es versátil y el blanco neutro (4000 K) mejora la precisión visual en cocina, despacho o garaje.' },
+      { q: '¿Por qué conviene un IRC (CRI) igual o superior a 90?', a: 'Un índice de reproducción cromática de 90 o más respeta los tonos reales de pinturas, tejidos y alimentos.' },
+    ],
+  },
+  it: {
+    toc: 'Indice della pagina', guidesL: 'Guide', tableL: 'Confronto rapido', partnersL: 'Negozi partner', faqL: 'Domande frequenti',
+    faq: [
+      { q: 'Quanti lumen servono per ogni stanza?', a: 'Considera 100–150 lm/m² per soggiorno e camera, 250–300 lm/m² per cucina e bagno e circa 400 lm/m² su piani di lavoro e scrivanie.' },
+      { q: 'Meglio 2700 K, 3000 K o 4000 K?', a: 'Il bianco caldo (2700 K) è ideale per il relax, 3000 K è equilibrato e il bianco neutro (4000 K) aiuta la visibilità in cucina, studio e garage.' },
+      { q: 'Perché scegliere un CRI pari o superiore a 90?', a: 'Un indice di resa cromatica (CRI) da 90 in su restituisce fedelmente i colori di pareti, arredi e alimenti.' },
+    ],
+  },
+};
+const hx = HOME_EXTRAS[lang];
+const hxFaqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: hx.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
 ---
 <section class="mt-8 overflow-hidden rounded-[2rem] bg-stone-900 text-white shadow-xl">
   <div class="grid items-center gap-8 p-7 sm:p-10 lg:grid-cols-[1fr_1.1fr]">
@@ -30,6 +79,16 @@ const guides = pages.filter((p) => p.article).length - tutos;
   </div>
 </section>
 
+<nav id="sommaire" class="article-toc mt-6 rounded-2xl border border-stone-200 bg-white p-4 text-sm shadow-sm" aria-label={hx.toc}>
+  <p class="font-semibold text-stone-900">{hx.toc}</p>
+  <ol class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-amber-800">
+    <li><a class="underline hover:text-amber-900" href="#guides">{hx.guidesL}</a></li>
+    <li><a class="underline hover:text-amber-900" href="#home-table">{hx.tableL}</a></li>
+    <li><a class="underline hover:text-amber-900" href="#partenaires-pertinents">{hx.partnersL}</a></li>
+    <li><a class="underline hover:text-amber-900" href="#faq">{hx.faqL}</a></li>
+  </ol>
+</nav>
+
 <div class="mt-8">
   <BlackFridayStrip locale={lang} />
 </div>
@@ -44,7 +103,7 @@ const guides = pages.filter((p) => p.article).length - tutos;
   <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {h.cards.map((c) => (
       <a href={c.href} class="group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-        <img src={c.img} alt="" width="1200" height="640" loading="lazy" class="aspect-[1200/640] w-full object-cover object-top" />
+        <img src={c.img} alt={c.t} width="1200" height="640" loading="lazy" class="aspect-[1200/640] w-full object-cover object-top" />
         <div class="p-4"><p class="font-semibold text-stone-900 group-hover:text-amber-800">{c.t}</p><p class="mt-1 line-clamp-2 text-sm text-stone-500">{c.d}</p></div>
       </a>
     ))}
@@ -57,7 +116,7 @@ const guides = pages.filter((p) => p.article).length - tutos;
   ); })}
 </section>
 
-<section class="mt-14">
+<section id="home-table" class="mt-14">
   <h2 class="text-3xl text-stone-900">{h.tableH}</h2>
   <p class="mt-1 text-stone-600">{h.tableP}</p>
   <div class="mt-5 overflow-x-auto rounded-2xl border border-stone-200 bg-white shadow-sm">
@@ -113,4 +172,18 @@ const guides = pages.filter((p) => p.article).length - tutos;
       </ul>
     </div>
   ))}
+</section>
+
+<PartenairesPertinents theme="accueil-eclairage" lang={lang} />
+<section id="faq" class="mt-12 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+  <h2 class="text-2xl font-bold text-stone-900">{hx.faqL}</h2>
+  <div class="mt-4 space-y-3">
+    {hx.faq.map((f) => (
+      <details class="group rounded-xl border border-stone-200 bg-stone-50 p-4">
+        <summary class="cursor-pointer font-semibold text-stone-900">{f.q}</summary>
+        <p class="mt-2 text-sm text-stone-600">{f.a}</p>
+      </details>
+    ))}
+  </div>
+  <script type="application/ld+json" set:html={hxFaqSchema} />
 </section>

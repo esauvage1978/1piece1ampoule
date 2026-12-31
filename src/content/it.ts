@@ -11,8 +11,8 @@ import { INTENT_IT } from './intentions-gsc';
 import type { EnPage } from './en';
 export const IT_PAGES: EnPage[] = [
 {
-path: '', kicker: 'Edizione italiana', title: 'Guide all’illuminazione con dati reali: attacchi, lumen, kelvin, CRI | 1 pièce 1 ampoule',
-description: 'Guide LED indipendenti per l’Italia: E27/E14/GU10, lumen per ambiente secondo la UNI EN 12464-1, temperatura di colore, CRI, gradi IP e zone del bagno secondo la CEI 64-8 (Sezione 701).',
+path: '', kicker: 'Edizione italiana', title: 'Guide illuminazione LED: attacchi, lumen, kelvin e CRI',
+description: 'Guide LED indipendenti per l’Italia: E27/E14/GU10, lumen per ambiente secondo la UNI EN 12464-1, temperatura di colore, CRI, gradi IP e zone del bagno.',
 h1: 'Scegliere la lampadina giusta, con i numeri', lead: 'Il nostro sito francese aiuta dal 2020 a scegliere le lampadine stanza per stanza. Questa edizione italiana propone le nostre guide più utili, adattate alle norme italiane (CEI 64-8, DM 37/2008, UNI EN 12464-1).',
 body: `<h2>Da dove iniziare</h2>
 <div class="en-grid">

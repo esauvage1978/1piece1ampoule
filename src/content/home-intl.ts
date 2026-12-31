@@ -130,7 +130,7 @@ it: {
 },
 es: {
   badge: '💡 Guías independientes · actualizadas en octubre de 2026', h1a: 'La bombilla adecuada,', h1b: 'en cada estancia.',
-  lead: 'Casquillos, lúmenes, temperatura de color, reguladores: todo lo que necesitas para acertar con tu bombilla LED a la primera.',
+  lead: 'Casquillos, lúmenes, temperatura de color y reguladores: las claves prácticas para acertar con tu bombilla LED a la primera.',
   heroAlt: 'Salón iluminado por zonas: plafón, tira LED detrás de la tele, lámpara de lectura y aplique',
   btn1: ['Prueba el simulador de luz →', '/es/herramientas/'], btn2: ['Ver las guías', '#guides'],
   stats: ['guías prácticas', 'tutoriales paso a paso', 'estancias en el simulador'],

@@ -1,5 +1,6 @@
 ---
 import Tutorial from '../../components/Tutorial.astro';
+import PartenairesPertinents from '../../components/PartenairesPertinents.astro';
 import AmazonButton from '../../components/AmazonButton.astro';
 import { TUTORIELS } from '../../content/tutoriels';
 const t = TUTORIELS.find((x) => x.slug === 'reparer-guirlande-led-partie-eteinte')!;
@@ -81,4 +82,15 @@ const GROUPES = [
       <AmazonButton asin="B0CZ9B4C2B" product="Guirlande guinguette 10 m 24V" label="Guirlande 24 V de remplacement" placement="tuto-guirlande-diag-remplacement" class="text-xs" />
     </div>
   </div>
+  <section class="not-prose mt-8 grid gap-4 sm:grid-cols-2">
+    <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white p-3 shadow-sm">
+      <img src="/pins/terrasse.png" alt="Éclairage guirlande LED extérieure sur terrasse avec protection IP44" width="640" height="400" loading="lazy" class="h-44 w-full object-contain" />
+      <figcaption class="mt-2 text-xs text-stone-600">Vérifiez toujours l’indice IP44 minimum avant de remettre une guirlande en service en extérieur.</figcaption>
+    </figure>
+    <figure class="overflow-hidden rounded-2xl border border-stone-200 bg-white p-3 shadow-sm">
+      <img src="/pins/jardin.png" alt="Installation d’éclairage extérieur de jardin et guirlande LED basse tension" width="640" height="400" loading="lazy" class="h-44 w-full object-contain" />
+      <figcaption class="mt-2 text-xs text-stone-600">Un transformateur basse tension (24 V ou 31 V) protège l’installation contre l’humidité extérieure.</figcaption>
+    </figure>
+  </section>
+  <PartenairesPertinents theme="guirlandes-exterieur" lang="fr" />
 </Tutorial>

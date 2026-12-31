@@ -10,8 +10,8 @@ import { INTENT_DE } from './intentions-gsc';
 import type { EnPage } from './en';
 export const DE_PAGES: EnPage[] = [
 {
-path: '', kicker: 'Deutsche Ausgabe', title: 'Lichtratgeber mit echten Daten: Sockel, Lumen, Kelvin, Farbwiedergabe | 1 pièce 1 ampoule',
-description: 'Unabhängige LED-Ratgeber für Deutschland, Österreich und die Schweiz: E27/E14/GU10, Lumen pro Raum nach DIN EN 12464-1, Farbtemperatur, CRI, IP-Schutzarten und Badzonen nach DIN VDE 0100-701.',
+path: '', kicker: 'Deutsche Ausgabe', title: 'LED-Lichtratgeber: Sockel, Lumen, Kelvin & CRI (2026)',
+description: 'Unabhängige LED-Ratgeber für Deutschland, Österreich und die Schweiz: E27/E14/GU10, Lumen pro Raum nach DIN EN 12464-1, Farbtemperatur, CRI, IP-Schutzarten.',
 h1: 'Die richtige Lampe – mit Zahlen', lead: 'Unsere französische Website hilft seit 2020 bei der Lampenwahl, Raum für Raum. Diese deutsche Ausgabe bündelt unsere nützlichsten Ratgeber, angepasst an die Regeln in Deutschland, Österreich und der Schweiz (230 V, EU-Energielabel, DIN/VDE).',
 body: `<h2>Hier starten</h2>
 <div class="en-grid">

@@ -95,7 +95,7 @@ export const DIMMABLE_ES: PiloteGuide = {
       image: A.gu10.image, imageWidth: A.gu10.w, imageHeight: A.gu10.h, imageAlt: 'Pack de seis focos LED Philips GU10 regulables',
       type: 'Foco GU10 regulable', specs: 'Casquillo GU10, 345 lm, equivalente a 50 W, luz blanca cálida, pack de 6', use: 'Focos empotrados de salón o cocina con regulador',
       forWho: 'Un techo con focos empotrados GU10 conectados a un regulador, típicamente al sustituir halógenos antiguos.',
-      strengths: 'Seis focos idénticos en la caja para un resultado uniforme en todo el techo; 345 lúmenes cada uno, tanto como un foco halógeno de 50 W.',
+      strengths: 'Seis focos idénticos en la caja para un resultado uniforme por el techo completo; 345 lúmenes cada uno, tanto como un foco halógeno de 50 W.',
       toKnow: 'Con 3,8 W por foco, seis focos consumen unos 23 W: compruebe que está por encima de la carga mínima de su regulador. No mezcle marcas en un mismo regulador.',
     },
     {

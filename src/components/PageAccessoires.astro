@@ -4,6 +4,7 @@ import { amazonBtnColorClasses } from '../lib/amazon-btn-classes';
 import HeroAmazonPair from './HeroAmazonPair.astro';
 import QuickCompare from './QuickCompare.astro';
 import MobileStickyPick from './MobileStickyPick.astro';
+import PartenairesPertinents from './PartenairesPertinents.astro';
 import { PRODUCTS } from '../content/products';
 import prix from '../data/prix-amazon.json';
 
@@ -96,66 +97,122 @@ const types = [...new Set(cartes.map((c) => c.type))].sort((a, b) => libType(a).
 const marques = [...new Set(cartes.map((c) => c.brand))].sort((a, b) => a.localeCompare(b, ui));
 
 const ACCES_TOP_ASINS = ['B09TQZVFY7', 'B0F62SG8Z9', 'B01ISAMUA6', 'B08NWLXPMC'] as const;
-const accesTopItems =
-  lang === 'fr'
-    ? ACCES_TOP_ASINS.map((asin) => {
-        const p = PRODUCTS[asin];
-        return p ? { asin, name: p.name, detail: p.usage } : null;
-      }).filter(Boolean)
-    : [];
-const accesSticky = lang === 'fr' && accesTopItems[0] ? accesTopItems[0] : undefined;
-const accesHeroAmazon =
-  lang === 'fr'
-    ? accesTopItems.slice(0, 2).map((item) => ({
-        asin: item.asin,
-        product: item.name,
-        placement: 'accessoires-fr-hero',
-      }))
-    : [];
-const ACCES_FAQ_FR =
-  lang === 'fr'
-    ? [
-        {
-          q: 'Comment trouver un produit dans le catalogue ?',
-          a: 'Utilise les menus Type et Marque au-dessus de la grille : chaque carte reprend un produit déjà dans le catalogue, avec son ASIN.',
-        },
-        {
-          q: 'D’où viennent les prix affichés ?',
-          a: 'Le prix est le montant renvoyé par Amazon pour ce marché à la date indiquée.',
-        },
-        {
-          q: 'Les liens sont-ils des liens affiliés ?',
-          a: 'Oui. Les détails sont sur la page affiliation Amazon.',
-        },
-      ]
-    : [];
-const accesFaqSchema =
-  ACCES_FAQ_FR.length > 0
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: ACCES_FAQ_FR.map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-      }
-    : undefined;
-const ACCES_GUIDE_LINKS =
-  lang === 'fr'
-    ? [
-        { href: '/meilleur/meilleur-ruban-led/', label: 'Comparatif rubans LED' },
-        { href: '/guides/consommables-accessoires-eclairage-led/', label: 'Consommables et accessoires LED' },
-        { href: '/articles/gu10-ou-gu5-3/', label: 'GU10 ou GU5.3 : lequel choisir ?' },
-        { href: '/articles/installer-ruban-led/', label: 'Installer un ruban LED' },
-        { href: '/tutoriels/reparer-guirlande-led-partie-eteinte/', label: 'Réparer une guirlande LED' },
-      ]
-    : [];
+const pfx = lang === 'fr' ? '' : '/' + lang;
+const ACCES_I18N: Record<string, {
+  toc: string; topTitle: string; buyBtn: string; catTitle: string; faqTitle: string; guidesTitle: string; partnersTitle: string;
+  guides: { href: string; label: string }[];
+  faq: { q: string; a: string }[];
+}> = {
+  fr: {
+    toc: 'Sommaire', topTitle: 'Les plus demandés par usage', buyBtn: 'Voir le prix Amazon', catTitle: 'Catalogue complet', faqTitle: 'Questions fréquentes', guidesTitle: 'Guides et comparatifs sur le site', partnersTitle: 'Partenaires spécialisés',
+    guides: [
+      { href: '/meilleur/meilleur-ruban-led/', label: 'Comparatif rubans LED' },
+      { href: '/guides/consommables-accessoires-eclairage-led/', label: 'Consommables et accessoires LED' },
+      { href: '/articles/gu10-ou-gu5-3/', label: 'GU10 ou GU5.3 : lequel choisir ?' },
+      { href: '/articles/installer-ruban-led/', label: 'Installer un ruban LED' },
+      { href: '/tutoriels/reparer-guirlande-led-partie-eteinte/', label: 'Réparer une guirlande LED' },
+    ],
+    faq: [
+      { q: 'Comment filtrer les accessoires d’éclairage par besoin ?', a: 'Utilisez les menus catégorie et marque en haut du catalogue pour isoler les ampoules E27, spots GU10, variateurs LED, détecteurs ou rubans.' },
+      { q: 'Un variateur halogène fonctionne-t-il avec des ampoules LED ?', a: 'Rarement : la charge minimale est trop élevée et provoque scintillement ou grésillement. Choisissez un variateur LED à coupure de phase descendante (trailing edge).' },
+      { q: 'Les liens sont-ils des liens affiliés ?', a: 'Oui. Une commission peut nous être versée sans surcoût pour vous ; les détails figurent sur la page affiliation Amazon.' },
+    ],
+  },
+  en: {
+    toc: 'On this page', topTitle: 'Most requested picks by use', buyBtn: 'Check price on Amazon', catTitle: 'Full catalog', faqTitle: 'Frequently asked questions', guidesTitle: 'Related lighting guides', partnersTitle: 'Specialist partners',
+    guides: [
+      { href: pfx + '/tools/', label: 'Lumens & Kelvin calculator' },
+      { href: pfx + '/articles/dimmable-or-non-dimmable-bulb/', label: 'Dimmable vs non-dimmable LED bulbs' },
+      { href: pfx + '/articles/gu10-or-gu5-3/', label: 'GU10 vs GU5.3 spotlights' },
+      { href: pfx + '/articles/dusk-to-dawn-bulb/', label: 'Dusk-to-dawn outdoor bulbs' },
+      { href: pfx + '/best/rechargeable-motion-sensor-light/', label: 'Best rechargeable motion sensor lights' },
+    ],
+    faq: [
+      { q: 'How do I pick the right dimmer or accessory for LED bulbs?', a: 'Match the base (E27, E14, GU10), confirm the bulb is marked dimmable, and pair it with a trailing-edge LED dimmer rated for low minimum loads.' },
+      { q: 'Can I filter this lighting catalog by category or brand?', a: 'Yes, use the category and brand selectors above the product list to narrow down bulbs, spotlights, dimmers, strips and sensors.' },
+      { q: 'Are these affiliate links?', a: 'Yes. We may earn a commission at no extra cost to you, as explained in our affiliate disclosure.' },
+    ],
+  },
+  de: {
+    toc: 'Inhaltsverzeichnis', topTitle: 'Beliebteste Empfehlungen nach Einsatz', buyBtn: 'Preis auf Amazon', catTitle: 'Gesamtkatalog', faqTitle: 'Häufige Fragen', guidesTitle: 'Passende Ratgeber auf der Website', partnersTitle: 'Spezialisierte Partner',
+    guides: [
+      { href: '/de/werkzeuge/', label: 'Lumen- und Kelvin-Rechner' },
+      { href: '/de/artikel/dimmbare-oder-nicht-dimmbare-lampe/', label: 'Dimmbare vs. nicht dimmbare LED-Lampen' },
+      { href: '/de/artikel/backofen-kuehlschrank-lampe/', label: 'Backofen- und Kühlschranklampe' },
+      { href: '/de/artikel/daemmerungslampe/', label: 'LED-Lampen mit Dämmerungssensor' },
+      { href: '/de/vergleiche/sensor/', label: 'Beste kabellose Sensorleuchten' },
+    ],
+    faq: [
+      { q: 'Welcher Dimmer passt zu LED-Lampen?', a: 'Achten Sie auf dimmbare LED-Lampen und einen Phasenabschnitt-Dimmer (Trailing Edge) mit niedriger Mindestlast ab 3–5 W.' },
+      { q: 'Wie filtere ich den Zubehör-Katalog?', a: 'Über die beiden Auswahlfelder für Kategorie und Marke lassen sich Fassungen, Dimmer, Spots und Sensoren direkt eingrenzen.' },
+      { q: 'Handelt es sich um Affiliate-Links?', a: 'Ja, bei einem Kauf erhalten wir ggf. eine Provision ohne Mehrkosten für Sie.' },
+    ],
+  },
+  nl: {
+    toc: 'Inhoudsopgave', topTitle: 'Meest gevraagde keuzes per toepassing', buyBtn: 'Bekijk prijs op Amazon', catTitle: 'Volledige catalogus', faqTitle: 'Veelgestelde vragen', guidesTitle: 'Gerelateerde verlichtingsgidsen', partnersTitle: 'Gespecialiseerde partners',
+    guides: [
+      { href: '/nl/tools/', label: 'Lumen- en Kelvin-calculator' },
+      { href: '/nl/artikelen/dimbare-of-niet-dimbare-lamp/', label: 'Dimbare of niet-dimbare LED-lamp' },
+      { href: '/nl/artikelen/oven-koelkast-lamp/', label: 'Oven- en koelkastlamp kiezen' },
+      { href: '/nl/artikelen/schemerlamp/', label: 'Schemerlamp met dag-nachtsensor' },
+      { href: '/nl/vergelijkingen/sensor/', label: 'Beste oplaadbare sensorlamp' },
+    ],
+    faq: [
+      { q: 'Welke dimmer werkt goed met LED-lampen?', a: 'Kies een dimbare LED-lamp in combinatie met een fase-afsnijdingsdimmer (trailing edge) met een lage minimale belasting.' },
+      { q: 'Hoe filter ik het assortiment op fitting of merk?', a: 'Gebruik de filters voor categorie en merk boven de productlijst om direct het juiste accessoire te vinden.' },
+      { q: 'Zijn dit affiliate-links?', a: 'Ja, wij kunnen een commissie ontvangen zonder extra kosten voor u.' },
+    ],
+  },
+  es: {
+    toc: 'Índice de contenidos', topTitle: 'Selección destacada por uso', buyBtn: 'Ver precio en Amazon', catTitle: 'Catálogo completo', faqTitle: 'Preguntas frecuentes', guidesTitle: 'Guías y comparativas relacionadas', partnersTitle: 'Tiendas asociadas',
+    guides: [
+      { href: '/es/herramientas/', label: 'Calculadora de lúmenes y kelvin' },
+      { href: '/es/articulos/bombilla-regulable-o-no/', label: 'Bombilla LED regulable o no regulable' },
+      { href: '/es/articulos/bombilla-horno-nevera/', label: 'Bombilla para horno y frigorífico' },
+      { href: '/es/articulos/bombilla-crepusculo/', label: 'Bombilla con sensor crepuscular' },
+      { href: '/es/comparativas/sensor/', label: 'Mejor luz recargable con sensor' },
+    ],
+    faq: [
+      { q: '¿Qué regulador funciona bien con bombillas LED?', a: 'Combina bombillas LED regulables con un regulador LED de corte de fase descendente (trailing edge) apto para bajas potencias.' },
+      { q: '¿Cómo filtrar el catálogo por categoría o marca?', a: 'Utiliza los selectores situados sobre la lista de productos para filtrar casquillos, focos GU10, tiras LED o reguladores.' },
+      { q: '¿Son enlaces de afiliación?', a: 'Sí, podemos recibir una comisión sin coste adicional para ti.' },
+    ],
+  },
+  it: {
+    toc: 'Indice della pagina', topTitle: 'I più richiesti per utilizzo', buyBtn: 'Vedi prezzo su Amazon', catTitle: 'Catalogo completo', faqTitle: 'Domande frequenti', guidesTitle: 'Guide e confronti correlati', partnersTitle: 'Negozi partner',
+    guides: [
+      { href: '/it/strumenti/', label: 'Calcolatore lumen e kelvin' },
+      { href: '/it/articoli/lampadina-dimmerabile-o-no/', label: 'Lampadina LED dimmerabile o no' },
+      { href: '/it/articoli/lampadina-forno-frigo/', label: 'Lampadina per forno e frigorifero' },
+      { href: '/it/articoli/lampadina-creatore/', label: 'Lampadina con sensore crepuscolare' },
+      { href: '/it/confronti/sensor/', label: 'Migliori luci ricaricabili con sensore' },
+    ],
+    faq: [
+      { q: 'Quale dimmer è compatibile con le lampadine LED?', a: 'Abbina lampadine LED dimmerabili a un dimmer LED a taglio di fase discendente (trailing edge) con carico minimo ridotto.' },
+      { q: 'Come filtrare gli accessori per categoria o marca?', a: 'Usa i filtri categoria e marca sopra il catalogo per isolare attacchi E27, faretti GU10, strisce LED e sensori.' },
+      { q: 'I link sono di affiliazione?', a: 'Sì, possiamo ricevere una commissione senza costi aggiuntivi per te.' },
+    ],
+  },
+};
+const axKey = lang === 'uk' || lang === 'ca' ? 'en' : lang;
+const ax = ACCES_I18N[axKey] || ACCES_I18N.fr;
+const accesTopAsins = ['B09F9MZ4PH', 'B073FT1QT2', 'B073QSXXCH', 'B0B9WSBMH4'];
+const accesTopItems = accesTopAsins.map((asin) => PRODUCTS[asin]).filter(Boolean).map((p) => ({ asin: p.asin, name: p.name, detail: p.specs }));
+const accesHeroAmazon = accesTopItems.slice(0, 2).map((p) => ({ asin: p.asin, product: p.name, placement: 'accessoires-' + lang + '-hero' }));
+const accesSticky = accesTopItems[0] || null;
+const ACCES_FAQ_FR = ax.faq;
+const accesFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: ax.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const ACCES_GUIDE_LINKS = ax.guides;
+
 ---
 <Layout title={t.title} description={t.description} schema={accesFaqSchema}>
   <section class="mx-auto max-w-6xl px-4 py-8">
     <h1 class="text-3xl font-extrabold tracking-tight text-stone-900">{t.title}</h1>
-    {lang === 'fr' && <HeroAmazonPair items={accesHeroAmazon} class="mt-3" />}
+    <HeroAmazonPair items={accesHeroAmazon} lang={axKey} class="mt-3" />
     <p class="mt-3 max-w-3xl text-stone-600">{t.intro}</p>
     {lang === 'fr' && (
       <div class="mt-5 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 shadow-sm">
@@ -169,13 +226,15 @@ const ACCES_GUIDE_LINKS =
         </div>
       </div>
     )}
-    {lang === 'fr' && accesTopItems.length > 0 && (
-      <nav class="sommaire" aria-label="Sommaire de la page">
-        <p class="font-semibold text-stone-900">Sommaire</p>
-        <ol class="mt-2 list-decimal space-y-1 pl-5 text-stone-700">
-          <li><a class="font-medium text-amber-800 underline hover:text-amber-900" href="#comparatif-rapide">Les plus demandés par usage</a></li>
-          <li><a class="font-medium text-amber-800 underline hover:text-amber-900" href="#catalogue">Catalogue</a></li>
-          <li><a class="font-medium text-amber-800 underline hover:text-amber-900" href="#faq">Questions fréquentes</a></li>
+    {accesTopItems.length > 0 && (
+      <nav id="sommaire" class="article-toc sommaire mt-5 rounded-2xl border border-stone-200 bg-white p-4 text-sm shadow-sm" aria-label={ax.toc}>
+        <p class="font-semibold text-stone-900">{ax.toc}</p>
+        <ol class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-amber-800">
+          <li><a class="font-medium underline hover:text-amber-900" href="#comparatif-rapide">{ax.topTitle}</a></li>
+          <li><a class="font-medium underline hover:text-amber-900" href="#guides-lies">{ax.guidesTitle}</a></li>
+          <li><a class="font-medium underline hover:text-amber-900" href="#catalogue">{ax.catTitle}</a></li>
+          <li><a class="font-medium underline hover:text-amber-900" href="#partenaires-pertinents">{ax.partnersTitle}</a></li>
+          <li><a class="font-medium underline hover:text-amber-900" href="#faq">{ax.faqTitle}</a></li>
         </ol>
       </nav>
     )}
@@ -183,13 +242,13 @@ const ACCES_GUIDE_LINKS =
       <>
         <QuickCompare
           items={accesTopItems}
-          title="Les plus demandés par usage"
-          placement="accessoires-fr-top"
-          labels={{ buyButton: 'Voir le prix Amazon' }}
+          title={ax.topTitle}
+          placement={'accessoires-' + lang + '-top'}
+          labels={{ buyButton: ax.buyBtn }}
         />
         {ACCES_GUIDE_LINKS.length > 0 && (
-          <nav class="mt-6 rounded-2xl border border-stone-200 bg-stone-50 p-4 text-sm" aria-label="Guides et comparatifs">
-            <p class="font-semibold text-stone-900">Guides et comparatifs sur le site</p>
+          <section id="guides-lies" class="mt-6 rounded-2xl border border-stone-200 bg-stone-50 p-5 text-sm">
+            <h2 class="text-lg font-bold text-stone-900">{ax.guidesTitle}</h2>
             <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
               {ACCES_GUIDE_LINKS.map((l) => (
                 <li>
@@ -197,11 +256,11 @@ const ACCES_GUIDE_LINKS =
                 </li>
               ))}
             </ul>
-          </nav>
+          </section>
         )}
         {ACCES_FAQ_FR.length > 0 && (
           <section id="faq" class="mt-8">
-            <h2 class="text-2xl text-stone-900">Questions fréquentes</h2>
+            <h2 class="text-2xl text-stone-900">{ax.faqTitle}</h2>
             <div class="mt-4 space-y-3">
               {ACCES_FAQ_FR.map((f) => (
                 <details class="group rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
@@ -226,7 +285,7 @@ const ACCES_GUIDE_LINKS =
         )}
       </>
     )}
-    <h2 id="catalogue" class="mt-10 scroll-mt-24 text-2xl font-bold text-stone-900">{lang === 'fr' ? 'Catalogue complet' : 'Full catalog'}</h2>
+    <h2 id="catalogue" class="mt-10 scroll-mt-24 text-2xl font-bold text-stone-900">{ax.catTitle}</h2>
     <form class="mt-4 flex flex-wrap items-end gap-4">
       <label class="grid gap-1 text-sm font-semibold">{t.cat}
         <select id="acc-cat" class="rounded-lg border border-stone-300 px-2 py-1 font-normal">
@@ -251,7 +310,7 @@ const ACCES_GUIDE_LINKS =
         return (
           <li data-cat={c.type} data-marque={c.brand} class="rounded-2xl border border-stone-200 bg-white p-4">
             <p class="text-xs font-bold uppercase tracking-wide text-amber-700">{libType(c.type)} · {c.brand}</p>
-            {c.fiche?.image && ficheLien && (
+            {c.fiche?.image && (
               <figure class="mt-2">
                 <img class="h-40 w-full object-contain bg-stone-50" src={c.fiche.image} alt={c.nom} width={c.fiche.w || 500} height={c.fiche.h || 500} loading="lazy" decoding="async" />
                 <figcaption class="text-xs text-stone-500">{t.photo} — ASIN {c.asin}</figcaption>
@@ -268,6 +327,9 @@ const ACCES_GUIDE_LINKS =
       })}
     </ul>
   </section>
+  <div class="mx-auto max-w-6xl px-4 pb-8">
+    <PartenairesPertinents theme="accessoires-eclairage" lang={lang} />
+  </div>
   {accesSticky && (
     <MobileStickyPick
       asin={accesSticky.asin}

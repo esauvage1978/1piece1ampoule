@@ -51,3 +51,6 @@ Le capteur n’est alimenté que si le circuit l’est. Si quelqu’un éteint l
 ## Notre sélection
 
 La **Lucide ST64 filament crépusculaire** (2200K) combine l’allure vintage d’une ampoule à filament et le capteur jour/nuit. Parfaite dans une lanterne de porche. Pour une autonomie totale sans câble, regarde aussi les [lampes solaires](/meilleur/meilleure-lampe-solaire-exterieur).
+
+
+<figure class="my-6 overflow-hidden rounded-2xl border border-stone-200 bg-white p-3 shadow-sm"><img src="/pins/jardin.png" alt="Éclairage extérieur de jardin avec ampoule LED crépusculaire automatique" width="640" height="400" loading="lazy" class="mx-auto max-h-56 w-auto object-contain" /><figcaption class="mt-2 text-center text-xs text-stone-600">L’ampoule crépusculaire s’allume automatiquement dès que la luminosité ambiante chute sous le seuil du capteur.</figcaption></figure>
