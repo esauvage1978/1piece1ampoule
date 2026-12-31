@@ -2,7 +2,8 @@
 interface Props { lang: string }
 const { lang } = Astro.props;
 import './partenaires.css';
-import { PUBLIES, PREFIX, textes, defautMarche, logoDe, paysDe } from '../../data/partenaires/registre.mjs';
+import LogoPartenaire from './LogoPartenaire.astro';
+import { PUBLIES, PREFIX, textes, defautMarche, paysDe } from '../../data/partenaires/registre.mjs';
 const t = textes(lang);
 const langue = (lang in PREFIX ? lang : 'fr') as keyof typeof PREFIX;
 const base = PREFIX[langue];
@@ -35,15 +36,12 @@ const accueil = lang === 'fr' ? '/' : `/${lang}/`;
         </label>
       </div>
       <div class="pp-grille">
-        {liste.map((p) => {
-          const logo = logoDe(p.slug);
-          return (
-            <a class="pp-carte" href={`${base}${p.slug}/`} data-marche={p.marche} data-famille={p.famille} hidden={!visible(p.marche)}>
-              {logo && <img class="pp-logo" src={logo} alt="" width="72" height="48" />}
-              <span class="pp-nom"><strong>{p.nom}</strong><small>{paysDe(lang, p.marche)}</small></span>
-            </a>
-          );
-        })}
+        {liste.map((p) => (
+          <a class="pp-carte" href={base + p.slug + '/'} data-marche={p.marche} data-famille={p.famille} hidden={!visible(p.marche)}>
+            <LogoPartenaire slug={p.slug} nom={p.nom} lazy />
+            <span class="pp-nom"><strong>{p.nom}</strong><small>{paysDe(lang, p.marche)}</small></span>
+          </a>
+        ))}
       </div>
     </>
   )}
