@@ -1,0 +1,20 @@
+---
+interface Props { slug: string; nom: string; variante?: 'carte' | 'fiche'; lazy?: boolean }
+const { slug, nom, variante = 'carte', lazy = false } = Astro.props;
+import { logoDe } from '../../data/partenaires/registre.mjs';
+const logo = logoDe(slug);
+const initiale = nom.trim().charAt(0).toUpperCase();
+---
+{logo ? (
+  <img
+    class={"pp-logo pp-logo-" + variante}
+    src={logo.src}
+    alt={"Logo " + nom}
+    width={logo.width}
+    height={logo.height}
+    loading={lazy ? 'lazy' : 'eager'}
+    decoding="async"
+  />
+) : (
+  <span class={"pp-logo pp-logo-" + variante + " pp-initiale"} aria-hidden="true">{initiale}</span>
+)}

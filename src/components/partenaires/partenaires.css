@@ -29,19 +29,30 @@
 .pp-carte[hidden] { display: none !important; }
 .pp-nom { display: flex; flex-direction: column; min-width: 0; }
 .pp-nom small { font-size: 0.85rem; opacity: 0.75; }
-.pp-logo { width: 72px; height: 48px; object-fit: contain; flex: none; }
+.pp-logo { object-fit: contain; flex: none; background: #fff; border-radius: 6px; }
+.pp-logo-carte { width: 96px; height: 56px; padding: 4px; box-sizing: border-box; }
+.pp-logo-fiche { width: 160px; height: 80px; padding: 6px; box-sizing: border-box; }
+.pp-initiale { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.4rem; background: color-mix(in srgb, currentColor 8%, transparent); }
+.pp-tete { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0 0 0.6rem; }
+.pp-tete h1 { margin: 0; }
+.pp-produits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; }
+.pp-produit { display: flex; gap: 0.8rem; align-items: center; padding: 0.7rem 0.9rem; border: 1px solid color-mix(in srgb, currentColor 16%, transparent); border-radius: 12px; }
+.pp-produit-image { width: 96px; height: 96px; object-fit: contain; flex: none; background: #fff; border-radius: 8px; }
+.pp-produit-nom { margin: 0 0 0.25rem; font-weight: 650; }
+.pp-produit-nom a { color: inherit; }
+.pp-produit-detail { margin: 0 0 0.5rem; font-size: 0.9rem; opacity: 0.8; }
 .pp-identite {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.55rem;
+  border-collapse: collapse;
   margin: 0 0 1.4rem;
   padding: 1.1rem 1.2rem;
   border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
   border-radius: 16px;
   background: color-mix(in srgb, currentColor 4%, transparent);
 }
-.pp-identite p { margin: 0; }
+.pp-identite th, .pp-identite td { padding: .3rem .6rem .3rem 0; text-align: left; vertical-align: top; font-weight: 400; }
+.pp-identite th { font-weight: 650; white-space: nowrap; padding-right: 1.2rem; }
+.pp-identite a { text-decoration: underline; }
+.pp-identite + p { margin: 0 0 1.4rem; }
 .pp-bouton {
   display: inline-block;
   padding: 0.55rem 1rem;
